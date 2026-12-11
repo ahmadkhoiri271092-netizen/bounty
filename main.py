@@ -132,6 +132,8 @@ def solve_case(items, W):
     if total_w <= W:
         return total_v
     n = len(usable)
+    if n == 1:
+        return usable[0][1]
     if n <= 30:
         return _mitm(usable, W)
     if W <= total_v:
@@ -141,7 +143,8 @@ def solve_case(items, W):
 
 def main():
     names = os.listdir('/input')
-    name = names[0]
+    # Deterministic pick: /input holds exactly one case file.
+    name = sorted(names)[0]
     with open('/input/' + name, 'rb') as f:
         nums = list(map(int, f.read().split()))
     pos = 0
