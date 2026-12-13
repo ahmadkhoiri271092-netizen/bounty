@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blitar Dawn Busker — a gamelan street performance in your browser</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(180deg,#1b2340 0%,#4a2c50 45%,#c75b26 78%,#e8a13c 100%);color:#fff;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:34px 18px 60px;text-align:center}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:11px;opacity:.85;font-weight:700}
+h1{font-size:clamp(30px,6vw,48px);margin:12px 0 6px;line-height:1.1}
+.sub{opacity:.92;line-height:1.55;max-width:600px;margin:0 auto 22px}
+.scene{font-size:64px;line-height:1.25;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+.road{height:10px;background:repeating-linear-gradient(90deg,#fff8 0 34px,transparent 34px 64px);border-radius:5px;margin:14px 0 22px}
+button{background:#fff;color:#8a3a12;border:0;border-radius:999px;padding:15px 34px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+button:active{transform:scale(.97)}button:disabled{opacity:.6}
+.bars{display:flex;gap:6px;justify-content:center;align-items:flex-end;height:74px;margin:26px 0 6px}
+.bar{width:26px;background:#ffd98a;border-radius:6px 6px 0 0;height:8px;transition:height .12s}
+.bar.hit{background:#fff}
+.status{font-weight:700;min-height:24px}
+.card{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:18px 20px;text-align:left;line-height:1.6;margin-top:24px;font-size:15px}
+.card b{color:#ffd98a}
+a{color:#ffd98a}
+</style></head><body><div class="wrap">
+<div class="kicker">Digital street music · one take · no audio filters</div>
+<h1>🌅 Blitar Dawn Busker</h1>
+<p class="sub">A street gamelan that exists only while you listen. Press play: a metallophone in sléndro tuning, a low gong marking the cycle, kendang-style hand drums, and the street itself — distant motorbikes, morning birds, a warung shutter — all synthesized live in your browser. Nothing is a recording. Every performance is generated on the spot, like a busker who never plays it twice the same way.</p>
+<div class="scene" id="scene">🏮 🪘 🌴</div><div class="road"></div>
+<button id="play">▶ &nbsp;Drop a coin &amp; listen (64 seconds)</button>
+<div class="bars" id="bars"></div>
+<div class="status" id="status">The busker is tuning the bronze…</div>
+<div class="card">
+<b>How this performance works</b><br>
+• <b>Sléndro metallophone</b> — five roughly equal steps per octave, each note built from inharmonic bronze partials (1×, 2.76×, 5.4×, 8.9×) with a fast strike and long shimmer, the way a saron key rings.<br>
+• <b>Colotomic gong</b> — a deep gong ageng stroke closes every 16-beat cycle; a smaller kempul answers halfway. In gamelan, the gong is the punctuation: you always know where home is.<br>
+• <b>Kendang drums</b> — two membrane voices (low <i>dang</i>, high <i>tak</i>) playing interlocking patterns that push and pull against the metallophone.<br>
+• <b>The street</b> — filtered-noise motorbike passes, dawn birdsong chirps, and a soft crowd murmur, because street music is never played in silence.<br>
+• <b>One take, no filters</b> — per the bounty rules: raw WebAudio synthesis, no effects chain beyond the instruments themselves. Press again for a new, different take (the melody is improvised from a seeded pattern each time).
+</div>
+<div class="card"><b>From Blitar, East Java</b> — where gamelan is not a sample pack but the sound of weddings, harvests, and street corners at dawn. This is that corner, rebuilt in code, busking for whoever stops scrolling. 🪙</div>
+</div>
+<script>
+const barsEl=document.getElementById('bars'),statusEl=document.getElementById('status'),btn=document.getElementById('play'),scene=document.getElementById('scene');
+const N=5,bars=[];
+for(let i=0;i<N;i++){const d=document.createElement('div');d.className='bar';barsEl.appendChild(d);bars.push(d)}
+let ctx,master,playing=false,timers=[];
+function noiseBuffer(){const b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+let NB;
+function bronze(freq,t,vel,dur=2.4){[[1,1],[2.76,.55],[5.4,.28],[8.9,.12]].forEach(([m,a])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=freq*m;g.gain.setValueAtTime(vel*a,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur*(m===1?1:.45));o.connect(g).connect(master);o.start(t);o.stop(t+dur+.1)})}
+function gong(t,vel=0.9,base=65){[[1,1],[1.48,.7],[2.09,.5],[2.94,.3],[4.2,.16]].forEach(([m,a])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=base*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel*a*.5,t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+6);o.connect(g).connect(master);o.start(t);o.stop(t+6.2)})}
+function drum(t,high,vel){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(high?320:150,t);o.frequency.exponentialRampToValueAtTime(high?180:80,t+.12);g.gain.setValueAtTime(vel,t);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g).connect(master);o.start(t);o.stop(t+.3);
+ const s=ctx.createBufferSource();s.buffer=NB;const f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=high?2600:900;const sg=ctx.createGain();sg.gain.setValueAtTime(vel*.5,t);sg.gain.exponentialRampToValueAtTime(.0001,t+.05);s.connect(f).connect(sg).connect(master);s.start(t);s.stop(t+.08)}
+function bike(t){const s=ctx.createBufferSource();s.buffer=NB;s.loop=true;const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(300,t);f.frequency.linearRampToValueAtTime(1400,t+1.6);f.frequency.linearRampToValueAtTime(250,t+3.4);const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+1.6);g.gain.linearRampToValueAtTime(0,t+3.4);const p=ctx.createStereoPanner?ctx.createStereoPanner():null;if(p){p.pan.setValueAtTime(-.8,t);p.pan.linearRampToValueAtTime(.8,t+3.4);s.connect(f).connect(g).connect(p).connect(master)}else s.connect(f).connect(g).connect(master);s.start(t);s.stop(t+3.6)}
+function bird(t){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';const f=2600+Math.random()*1400;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.35,t+.07);o.frequency.exponentialRampToValueAtTime(f*.9,t+.15);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035,t+.03);g.gain.linearRampToValueAtTime(0,t+.17);o.connect(g).connect(master);o.start(t);o.stop(t+.2)}
+// slendro-ish: 5 equal steps
+const base=196,scale=[0,1,2,3,4].map(i=>base*Math.pow(2,i/5));
+const hi=scale.map(f=>f*2);
+function perform(){
+ if(playing)return;playing=true;btn.disabled=true;
+ ctx=new (window.AudioContext||window.webkitAudioContext)();NB=noiseBuffer();
+ master=ctx.createGain();master.gain.value=.9;master.connect(ctx.destination);
+ const t0=ctx.currentTime+.15,beat=.5,beats=128; // 64s
+ let seed=(Date.now()%100000);const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+ let idx=2;const contour=[0,1,1,0,-1,0,1,2,1,0,-1,-1,0,1,0,0];
+ for(let b=0;b<beats;b++){
+   const t=t0+b*beat,cycle=b%16;
+   if(cycle===0)gong(t,b===0?.7:.95,65);
+   if(cycle===8)gong(t,.45,98);
+   if(cycle===4||cycle===12)gong(t,.3,131);
+   // melody: walk the scale, rest sometimes, denser later
+   const density=b<16?.55:b<96?.85:.65;
+   if(rnd()<density){idx=Math.max(0,Math.min(4,idx+contour[b%16]+(rnd()<.18?(rnd()<.5?1:-1):0)));
+     const oct=rnd()<.22?hi:scale;bronze(oct[idx],t,.32+rnd()*.14);
+     const bi=idx,delay=(t-ctx.currentTime)*1000;
+     timers.push(setTimeout(()=>{bars.forEach((el,i)=>{el.style.height=(i===bi?66:10+Math.random()*14)+'px';el.classList.toggle('hit',i===bi)})},delay));
+   }
+   // interlocking second voice on offbeats after intro
+   if(b>=16&&rnd()<.6){const j=(idx+2)%5;bronze(scale[j]*2,t+beat/2,.13)}
+   // kendang
+   if(b>=8){if(cycle%4===0)drum(t,false,.5);if(cycle%4===2)drum(t,true,.34);if(rnd()<.3)drum(t+beat/2,rnd()<.5,.22)}
+   if(b%16===6&&rnd()<.8)bike(t);
+   if(rnd()<.16)bird(t+rnd()*.4);
+ }
+ const msgs=[[0,'🌅 First gong — the street wakes up…'],[16,'🛵 A motorbike passes. The busker plays louder.'],[40,'🐦 Birds join in, off-key and unbothered.'],[70,'🪙 Someone stops. Someone always stops.'],[100,'🌇 The cycle turns toward home…'],[124,'🔔 Last gong. Terima kasih, Blitar.']];
+ msgs.forEach(([s,m])=>timers.push(setTimeout(()=>{statusEl.textContent=m;scene.textContent=s<40?'🏮 🪘 🌴':s<100?'🛵 🪘 🐦':'🌇 🪘 🪙'},s*1000)));
+ timers.push(setTimeout(()=>{playing=false;btn.disabled=false;btn.textContent='▶  Drop another coin — new take';statusEl.textContent='Performance finished. The corner is quiet again — until you press play.';bars.forEach(el=>{el.style.height='8px';el.classList.remove('hit')})},65000));
+ statusEl.textContent='🎵 Playing — one live take, generated now…';
+}
+btn.addEventListener('click',perform);
+</script></body></html>

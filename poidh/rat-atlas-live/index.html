@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>US Rat Atlas — Live: 311 rodent complaints, queried from the source every time you load</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#101418;color:#e8edf2}
+.wrap{max-width:1060px;margin:0 auto;padding:28px 18px 60px}
+.kicker{letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:#ffb454;font-weight:800}
+h1{font-size:clamp(28px,5vw,44px);margin:10px 0 8px;line-height:1.12}
+.sub{color:#aeb9c4;line-height:1.6;max-width:820px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+.card{background:#1a2129;border:1px solid #2b3542;border-radius:16px;padding:18px}
+.card .city{font-weight:800;font-size:18px}.card .num{font-size:34px;font-weight:900;color:#ffb454;margin:6px 0}
+.card .meta{color:#93a2b1;font-size:13px;line-height:1.5}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#1a2129;border:1px solid #2b3542;border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.controls label{font-size:13px;color:#aeb9c4;font-weight:700}
+select,input{background:#0d1116;color:#e8edf2;border:1px solid #374454;border-radius:9px;padding:8px 10px}
+button{background:#ffb454;color:#241300;border:0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer}
+button:active{transform:scale(.97)}
+canvas{width:100%;height:auto;background:#0d1116;border:1px solid #2b3542;border-radius:16px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#aeb9c4;margin:10px 2px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.status{font-size:14px;color:#ffd98a;min-height:22px;margin:8px 2px}
+section{background:#1a2129;border:1px solid #2b3542;border-radius:16px;padding:20px 22px;margin-top:16px;line-height:1.65;font-size:15px}
+section h2{margin:0 0 10px;font-size:20px}code{background:#0d1116;padding:2px 6px;border-radius:6px;font-size:12.5px;word-break:break-all}
+a{color:#ffb454}li{margin:5px 0}.small{color:#93a2b1;font-size:13px}
+</style></head><body><div class="wrap">
+<div class="kicker">Open data · Live query · No stale snapshots</div>
+<h1>🐀 US Rat Atlas — Live</h1>
+<p class="sub">Most rat maps are photographs: a dataset downloaded once, already aging. This atlas is a window. Every time you load this page, your browser queries the official municipal 311 APIs directly — New York City, Chicago, and San Francisco — counts every rodent complaint on record, plots the most recent geolocated reports, and lets you filter and export. The numbers below were true <b>seconds ago</b>, because they were fetched seconds ago.</p>
+
+<div class="cards" id="cards"></div>
+
+<div class="controls">
+<label>City <select id="city"><option value="all">All cities</option><option value="nyc">New York City</option><option value="chi">Chicago</option><option value="sf">San Francisco</option></select></label>
+<label>From <input type="date" id="from"></label>
+<label>To <input type="date" id="to"></label>
+<button id="reload">↻ Re-query live</button>
+<button id="csv">⬇ Download CSV (plotted records)</button>
+</div>
+<div class="status" id="status">Querying city APIs…</div>
+<canvas id="map" width="1024" height="560"></canvas>
+<div class="legend"><span><span class="dot" style="background:#ffb454"></span>NYC</span><span><span class="dot" style="background:#4cc9f0"></span>Chicago</span><span><span class="dot" style="background:#f72585"></span>San Francisco</span><span>Each dot = one geolocated 311 rodent complaint (most recent sample per city; full counts in cards above).</span></div>
+
+<section><h2>How it works — the repeatable process</h2>
+<p>There is no backend and no frozen extract to go stale. The page issues Socrata SoQL queries to each city's official open-data portal at load time:</p>
+<ul>
+<li><b>NYC</b> — <code>data.cityofnewyork.us/resource/erm2-nwe9.json</code>, filter <code>complaint_type='Rodent'</code>; original classification preserved in <code>descriptor</code> (Rat Sighting, Mouse Sighting, Signs of Rodents…).</li>
+<li><b>Chicago</b> — <code>data.cityofchicago.org/resource/v6vf-nfxy.json</code>, filter <code>sr_type='Rodent Baiting/Rat Complaint'</code>.</li>
+<li><b>San Francisco</b> — <code>data.sfgov.org/resource/vw6y-z8j6.json</code>, filter <code>service_subtype</code> containing <code>rodent</code> (see limitation below).</li>
+</ul>
+<p>Standardized schema for every record: <code>city, date, latitude, longitude, standardized_type (=rodent_complaint), original_classification, source_dataset</code>. Date and city filters are pushed into the SoQL <code>$where</code> clause, so filtering re-queries the source rather than slicing a local copy. CSV export contains exactly the plotted records with latitude/longitude, ready for GIS tools.</p>
+<p class="small">Source code: this single HTML file is the entire application — view source. It is hosted in the public repository <a href="https://github.com/ahmadkhoiri271092-netizen/bounty/tree/main/poidh/rat-atlas-live">ahmadkhoiri271092-netizen/bounty · poidh/rat-atlas-live</a>.</p></section>
+
+<section><h2>Coverage &amp; limitations — read before citing</h2>
+<ul>
+<li><b>Complaint volume ≠ rat population.</b> 311 reports measure reporting behavior, awareness, and trust in city services as much as rodents. A quiet neighborhood may be rat-free or simply resigned.</li>
+<li><b>San Francisco's category is combined:</b> <code>infestation_rodent_insect</code> merges rodent and insect infestations; SF counts therefore overstate purely-rodent complaints and are not directly comparable to NYC/Chicago.</li>
+<li><b>Chicago's type is service-oriented:</b> “Rodent Baiting/Rat Complaint” includes baiting requests, not only sightings.</li>
+<li><b>Geolocation gaps:</b> records without coordinates are counted in the city totals but cannot be plotted; the status line reports how many plotted records were returned.</li>
+<li><b>Sample vs. total:</b> the map plots the most recent records per city (API page size), while card totals are full historical counts from <code>count(*)</code> queries. Use the date filter to pull a specific window into the plot and CSV.</li>
+<li><b>Historical depth differs by city</b> (each portal's 311 archive start differs), so cross-city totals are not like-for-like without date filtering.</li>
+</ul></section>
+
+<section><h2>Why live?</h2>
+<p>A researcher, journalist, or public-health official citing a rat map needs to know <i>as of when</i>. Static extracts silently expire; this page cannot. If a city portal is down, the card says so instead of showing old numbers dressed as new. That honesty — fresh data or an explicit error, never a stale snapshot — is the design.</p></section>
+</div>
+<script>
+const CITIES={
+ nyc:{name:'New York City',color:'#ffb454',base:'https://data.cityofnewyork.us/resource/erm2-nwe9.json',
+   where:"complaint_type='Rodent'",dateField:'created_date',
+   map:r=>({city:'NYC',date:r.created_date,lat:+r.latitude,lng:+r.longitude,orig:r.descriptor||r.complaint_type,src:'NYC 311 erm2-nwe9'}),
+   note:'NYC Open Data · 311 Service Requests · descriptor preserved (Rat/Mouse Sighting, Signs of Rodents)'},
+ chi:{name:'Chicago',color:'#4cc9f0',base:'https://data.cityofchicago.org/resource/v6vf-nfxy.json',
+   where:"sr_type='Rodent Baiting/Rat Complaint'",dateField:'created_date',
+   map:r=>({city:'Chicago',date:r.created_date,lat:+r.latitude,lng:+r.longitude,orig:r.sr_type,src:'Chicago 311 v6vf-nfxy'}),
+   note:'Chicago Data Portal · 311 Service Requests · baiting + rat complaints'},
+ sf:{name:'San Francisco',color:'#f72585',base:'https://data.sfgov.org/resource/vw6y-z8j6.json',
+   where:"upper(service_subtype) like '%RODENT%'",dateField:'requested_datetime',
+   map:r=>({city:'San Francisco',date:r.requested_datetime,lat:+(r.lat??r.latitude),lng:+(r.long??r.longitude),orig:r.service_subtype,src:'SF 311 vw6y-z8j6'}),
+   note:'DataSF · 311 Cases · ⚠ rodent+insect combined category'}
+};
+let records=[];
+const $=id=>document.getElementById(id);
+function whereClause(c){let w=c.where;const f=$('from').value,t=$('to').value;
+ if(f)w+=` AND ${c.dateField} >= '${f}T00:00:00'`; if(t)w+=` AND ${c.dateField} <= '${t}T23:59:59'`; return w}
+async function fetchCity(key){
+ const c=CITIES[key],w=encodeURIComponent(whereClause(c));
+ const countUrl=`${c.base}?$select=count(*)&$where=${w}`;
+ const dataUrl=`${c.base}?$limit=4000&$order=${c.dateField} DESC&$where=${w}`;
+ const [cr,dr]=await Promise.all([fetch(countUrl),fetch(dataUrl)]);
+ if(!cr.ok||!dr.ok)throw new Error('HTTP '+(cr.ok?dr.status:cr.status));
+ const count=+(await cr.json())[0].count;
+ const rows=(await dr.json()).map(c.map).filter(r=>isFinite(r.lat)&&isFinite(r.lng)&&r.lat!==0);
+ return {key,count,rows};
+}
+function draw(){
+ const cv=$('map'),x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);
+ x.strokeStyle='#22303f';for(let i=1;i<8;i++){x.beginPath();x.moveTo(cv.width*i/8,0);x.lineTo(cv.width*i/8,cv.height);x.stroke();x.beginPath();x.moveTo(0,cv.height*i/8);x.lineTo(cv.width,cv.height*i/8);x.stroke()}
+ if(!records.length){x.fillStyle='#93a2b1';x.font='20px system-ui';x.fillText('No geolocated records returned for this filter.',30,60);return}
+ const lats=records.map(r=>r.lat),lngs=records.map(r=>r.lng);
+ let minLa=Math.min(...lats),maxLa=Math.max(...lats),minLn=Math.min(...lngs),maxLn=Math.max(...lngs);
+ const padLa=(maxLa-minLa)*.06+.01,padLn=(maxLn-minLn)*.06+.01;minLa-=padLa;maxLa+=padLa;minLn-=padLn;maxLn+=padLn;
+ const colorOf={NYC:CITIES.nyc.color,Chicago:CITIES.chi.color,'San Francisco':CITIES.sf.color};
+ for(const r of records){const px=(r.lng-minLn)/(maxLn-minLn)*cv.width,py=cv.height-(r.lat-minLa)/(maxLa-minLa)*cv.height;
+  x.fillStyle=colorOf[r.city]+'cc';x.beginPath();x.arc(px,py,2.1,0,7);x.fill()}
+ x.fillStyle='#93a2b1';x.font='13px system-ui';
+ x.fillText(`lng ${minLn.toFixed(2)} … ${maxLn.toFixed(2)} · lat ${minLa.toFixed(2)} … ${maxLa.toFixed(2)} · ${records.length.toLocaleString()} plotted`,14,cv.height-12);
+}
+async function load(){
+ $('status').textContent='Querying city APIs live…';records=[];$('cards').innerHTML='';
+ const sel=$('city').value,keys=sel==='all'?Object.keys(CITIES):[sel];
+ const results=await Promise.allSettled(keys.map(fetchCity));
+ let total=0,plotted=0;
+ results.forEach((res,i)=>{const key=keys[i],c=CITIES[key];const div=document.createElement('div');div.className='card';
+  if(res.status==='fulfilled'){total+=res.value.count;plotted+=res.value.rows.length;records.push(...res.value.rows);
+   div.innerHTML=`<div class="city" style="color:${c.color}">${c.name}</div><div class="num">${res.value.count.toLocaleString()}</div><div class="meta">rodent complaints on record (live count)<br>${res.value.rows.length.toLocaleString()} most-recent geolocated plotted<br>${c.note}</div>`;
+  }else{div.innerHTML=`<div class="city" style="color:${c.color}">${c.name}</div><div class="num">—</div><div class="meta">⚠ Live query failed (${res.reason.message}). No stale numbers shown — try Re-query.</div>`}
+  $('cards').appendChild(div)});
+ draw();
+ $('status').textContent=`Live as of ${new Date().toLocaleString()}: ${total.toLocaleString()} total complaints across ${keys.length} ${keys.length>1?'cities':'city'} · ${plotted.toLocaleString()} geolocated records plotted.`;
+}
+$('reload').onclick=load;$('city').onchange=load;
+$('csv').onclick=()=>{const head='city,date,latitude,longitude,standardized_type,original_classification,source_dataset\n';
+ const body=records.map(r=>[r.city,r.date,r.lat,r.lng,'rodent_complaint',JSON.stringify(r.orig||''),JSON.stringify(r.src)].join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([head+body],{type:'text/csv'}));a.download='us-rat-atlas-live.csv';a.click()};
+load();
+</script></body></html>
