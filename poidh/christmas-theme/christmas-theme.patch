@@ -1,0 +1,700 @@
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index 615afc2..3b78b1b 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -116,11 +116,12 @@ export default function RootLayout({
+               try {
+                 t = localStorage.getItem('theme');
+               } catch(e) {}
+-              if(t !== 'light' && t !== 'dark' && t !== 'cyber') {
++              if(t !== 'light' && t !== 'dark' && t !== 'cyber' && t !== 'christmas') {
+                 t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+               }
+-              document.documentElement.classList.toggle('dark', t === 'dark' || t === 'cyber');
++              document.documentElement.classList.toggle('dark', t === 'dark' || t === 'cyber' || t === 'christmas');
+               document.documentElement.classList.toggle('cyber', t === 'cyber');
++              document.documentElement.classList.toggle('christmas', t === 'christmas');
+             })();`,
+           }}
+         />
+diff --git a/src/components/global/DarkModeToggle.tsx b/src/components/global/DarkModeToggle.tsx
+index 5fde7bb..6de2e92 100644
+--- a/src/components/global/DarkModeToggle.tsx
++++ b/src/components/global/DarkModeToggle.tsx
+@@ -42,11 +42,37 @@ function MoonIcon({ size = 24 }: { size?: number }) {
+   );
+ }
+ 
++function PresentIcon({ size = 24 }: { size?: number }) {
++  return (
++    <svg
++      xmlns='http://www.w3.org/2000/svg'
++      fill='none'
++      width={size}
++      height={size}
++      viewBox='0 0 24 24'
++      strokeWidth={1.5}
++      stroke='currentColor'
++    >
++      <path
++        strokeLinecap='round'
++        strokeLinejoin='round'
++        d='M21 11.25v8.25a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5v-8.25M12 4.875A2.625 2.625 0 1 0 9.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1 1 14.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z'
++      />
++    </svg>
++  );
++}
++
+ export default function DarkModeToggle() {
+   const { theme, toggleTheme } = useTheme();
+ 
+   const nextTheme =
+-    theme === 'light' ? 'night' : theme === 'dark' ? 'cyber' : 'day';
++    theme === 'light'
++      ? 'night'
++      : theme === 'dark'
++      ? 'cyber'
++      : theme === 'cyber'
++      ? 'christmas'
++      : 'day';
+   const label = `switch to ${nextTheme} mode`;
+ 
+   return (
+@@ -63,6 +89,8 @@ export default function DarkModeToggle() {
+         <span aria-hidden='true' className='font-mono text-lg'>
+           &gt;_
+         </span>
++      ) : theme === 'cyber' ? (
++        <PresentIcon />
+       ) : (
+         <SunIcon />
+       )}
+diff --git a/src/components/global/GameButton.tsx b/src/components/global/GameButton.tsx
+index 761355c..f13227f 100644
+--- a/src/components/global/GameButton.tsx
++++ b/src/components/global/GameButton.tsx
+@@ -3,6 +3,192 @@
+ import { useId } from 'react';
+ import { useTheme } from '@/context/ThemeContext';
+ 
++/* Christmas variation of the create-bounty button: a wrapped gift box in
++   the same 125x125 footprint, with the same normal/press hover states
++   (.button .normal / .press in globals.css). Decorative only. */
++function ChristmasGiftButton({
++  pressed = false,
++  hideGradient = false,
++}: {
++  pressed?: boolean;
++  hideGradient?: boolean;
++}) {
++  const giftId = useId();
++
++  return (
++    <svg
++      className={pressed ? 'press' : 'normal'}
++      width='125'
++      height='125'
++      viewBox='0 0 157 157'
++      fill='none'
++      xmlns='http://www.w3.org/2000/svg'
++      aria-hidden='true'
++    >
++      <defs>
++        <linearGradient
++          id={`${giftId}-box`}
++          x1='79'
++          y1='58'
++          x2='79'
++          y2='126'
++          gradientUnits='userSpaceOnUse'
++        >
++          <stop stopColor='#128a4a' />
++          <stop offset='1' stopColor='#0a4d2a' />
++        </linearGradient>
++        <linearGradient
++          id={`${giftId}-lid`}
++          x1='79'
++          y1='54'
++          x2='79'
++          y2='78'
++          gradientUnits='userSpaceOnUse'
++        >
++          <stop stopColor='#e63946' />
++          <stop offset='1' stopColor='#b91c2e' />
++        </linearGradient>
++      </defs>
++      {!hideGradient && (
++        <>
++          <circle cx='79' cy='79.5' r='58' fill='#fff7e6' fillOpacity='0.92' />
++          <rect
++            x='16.5'
++            y='17'
++            width='125'
++            height='125'
++            rx='62.5'
++            fill='#fff7e6'
++            fillOpacity='0.35'
++          />
++          <rect
++            x='16.9687'
++            y='17.4687'
++            width='124.062'
++            height='124.062'
++            rx='62.0312'
++            stroke='#f4c95d'
++            strokeWidth='0.9375'
++          />
++        </>
++      )}
++      <ellipse
++        cx='79'
++        cy='129'
++        rx='38'
++        ry='6.5'
++        fill='#041f13'
++        fillOpacity='0.28'
++      />
++      {/* box body */}
++      <rect
++        x='38'
++        y='74'
++        width='82'
++        height='52'
++        rx='6'
++        fill={`url(#${giftId}-box)`}
++      />
++      <rect
++        x='38'
++        y='74'
++        width='14'
++        height='52'
++        rx='6'
++        fill='#ffffff'
++        fillOpacity='0.08'
++      />
++      {/* ribbon down the body */}
++      <rect x='72' y='74' width='14' height='52' fill='#e63946' />
++      <rect
++        x='72'
++        y='74'
++        width='4'
++        height='52'
++        fill='#ffffff'
++        fillOpacity='0.18'
++      />
++      {/* snow dots on the wrapping */}
++      <circle cx='52' cy='90' r='2.4' fill='#fff7e6' fillOpacity='0.85' />
++      <circle cx='104' cy='96' r='2.8' fill='#fff7e6' fillOpacity='0.85' />
++      <circle cx='58' cy='112' r='2' fill='#fff7e6' fillOpacity='0.7' />
++      <circle cx='100' cy='116' r='2' fill='#f4c95d' fillOpacity='0.9' />
++      {/* lid + bow lift and tilt on hover/press */}
++      <g transform={pressed ? 'translate(0 -11) rotate(-7 79 66)' : undefined}>
++        <ellipse
++          cx='62'
++          cy='50'
++          rx='15'
++          ry='8.5'
++          transform='rotate(-28 62 50)'
++          fill='#f4c95d'
++          stroke='#c9962e'
++          strokeWidth='2'
++        />
++        <ellipse
++          cx='96'
++          cy='50'
++          rx='15'
++          ry='8.5'
++          transform='rotate(28 96 50)'
++          fill='#f4c95d'
++          stroke='#c9962e'
++          strokeWidth='2'
++        />
++        <rect
++          x='31'
++          y='58'
++          width='96'
++          height='19'
++          rx='6'
++          fill={`url(#${giftId}-lid)`}
++        />
++        <rect
++          x='31'
++          y='58'
++          width='96'
++          height='6'
++          rx='3'
++          fill='#ffffff'
++          fillOpacity='0.16'
++        />
++        <rect x='72' y='58' width='14' height='19' fill='#0f6b3a' />
++        <circle
++          cx='79'
++          cy='53'
++          r='7'
++          fill='#e63946'
++          stroke='#b91c2e'
++          strokeWidth='2'
++        />
++      </g>
++      {pressed && (
++        <g fill='#f4c95d'>
++          <path d='M34 44l2.2 5.4L41.6 51.6l-5.4 2.2L34 59.2l-2.2-5.4-5.4-2.2 5.4-2.2Z' />
++          <path d='M122 38l1.8 4.4 4.4 1.8-4.4 1.8-1.8 4.4-1.8-4.4-4.4-1.8 4.4-1.8Z' />
++          <circle cx='118' cy='66' r='2.6' />
++          <circle cx='40' cy='70' r='2.2' />
++        </g>
++      )}
++      {/* create affordance badge */}
++      <circle
++        cx='117'
++        cy='117'
++        r='15'
++        fill='#e63946'
++        stroke='#fff7e6'
++        strokeWidth='3'
++      />
++      <path
++        d='M117 109v16M109 117h16'
++        stroke='#fff7e6'
++        strokeWidth='4'
++        strokeLinecap='round'
++      />
++    </svg>
++  );
++}
++
+ export default function GameButton({
+   hideShadow: hideGradient = false,
+ }: {
+@@ -13,6 +199,15 @@ export default function GameButton({
+   const normalId = useId();
+   const pressedId = useId();
+ 
++  if (theme === 'christmas') {
++    return (
++      <div className='flex justify-center items-center'>
++        <ChristmasGiftButton hideGradient={hideGradient} />
++        <ChristmasGiftButton pressed hideGradient={hideGradient} />
++      </div>
++    );
++  }
++
+   return (
+     <div className='flex justify-center items-center'>
+       <svg
+@@ -1210,6 +1405,14 @@ export function PlainGameButton({
+   const isCyber = theme === 'cyber';
+   const normalId = useId();
+ 
++  if (theme === 'christmas') {
++    return (
++      <div className='flex justify-center items-center'>
++        <ChristmasGiftButton hideGradient={hideGradient} />
++      </div>
++    );
++  }
++
+   return (
+     <div className='flex justify-center items-center'>
+       <svg
+diff --git a/src/components/global/Logo.tsx b/src/components/global/Logo.tsx
+index 94182b1..d5cbda9 100644
+--- a/src/components/global/Logo.tsx
++++ b/src/components/global/Logo.tsx
+@@ -1,6 +1,33 @@
+ export default function Logo() {
+   return (
+-    <div className='w-[100px]'>
++    <div className='relative w-[100px]'>
++      {/* Christmas theme only (see html.christmas .christmas-santa-hat in
++          globals.css); absolutely positioned so layout never shifts. */}
++      <svg
++        aria-hidden='true'
++        className='christmas-santa-hat pointer-events-none absolute z-10'
++        style={{
++          left: '34px',
++          top: '-15px',
++          width: '38px',
++          transform: 'rotate(-14deg)',
++          display: 'none',
++        }}
++        viewBox='0 0 48 40'
++        fill='none'
++        xmlns='http://www.w3.org/2000/svg'
++      >
++        <path
++          d='M8 30C10 16 20 6 34 3c3-.6 5 2 4 5-1.8 5.4-6 8.6-6 14l1 8H8Z'
++          fill='#d62828'
++        />
++        <path
++          d='M8 30C10 16 20 6 34 3c1.4-.3 2.6.2 3.4 1.2C26 8 17 17 14.5 30H8Z'
++          fill='#e63946'
++        />
++        <rect x='4' y='28' width='34' height='8' rx='4' fill='#fff7e6' />
++        <circle cx='40' cy='9' r='5.5' fill='#fff7e6' />
++      </svg>
+       <svg
+         className='w-full'
+         viewBox='0 0 100 38'
+diff --git a/src/components/global/WalletProvider.tsx b/src/components/global/WalletProvider.tsx
+index 8ca26a9..693ad1a 100644
+--- a/src/components/global/WalletProvider.tsx
++++ b/src/components/global/WalletProvider.tsx
+@@ -36,6 +36,11 @@ export function WalletProvider({
+                 accentColor: '#42d77b',
+                 accentColorForeground: '#03180f',
+               })
++            : theme === 'christmas'
++            ? darkTheme({
++                accentColor: '#e63946',
++                accentColorForeground: '#fff7e6',
++              })
+             : undefined
+         }
+       >
+diff --git a/src/context/ThemeContext.tsx b/src/context/ThemeContext.tsx
+index 274087f..0d92337 100644
+--- a/src/context/ThemeContext.tsx
++++ b/src/context/ThemeContext.tsx
+@@ -8,11 +8,12 @@ import {
+   type ReactNode,
+ } from 'react';
+ 
+-type Theme = 'light' | 'dark' | 'cyber';
++type Theme = 'light' | 'dark' | 'cyber' | 'christmas';
+ 
+ function applyTheme(theme: Theme) {
+   document.documentElement.classList.toggle('dark', theme !== 'light');
+   document.documentElement.classList.toggle('cyber', theme === 'cyber');
++  document.documentElement.classList.toggle('christmas', theme === 'christmas');
+ }
+ 
+ interface ThemeContextType {
+@@ -38,11 +39,14 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
+     }
+ 
+     const initial: Theme =
+-      stored === 'light' || stored === 'dark' || stored === 'cyber'
++      stored === 'light' ||
++      stored === 'dark' ||
++      stored === 'cyber' ||
++      stored === 'christmas'
+         ? stored
+         : window.matchMedia('(prefers-color-scheme: dark)').matches
+-          ? 'dark'
+-          : 'light';
++        ? 'dark'
++        : 'light';
+ 
+     setTheme(initial);
+     applyTheme(initial);
+@@ -50,7 +54,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
+ 
+   const toggleTheme = () => {
+     const next: Theme =
+-      theme === 'light' ? 'dark' : theme === 'dark' ? 'cyber' : 'light';
++      theme === 'light'
++        ? 'dark'
++        : theme === 'dark'
++        ? 'cyber'
++        : theme === 'cyber'
++        ? 'christmas'
++        : 'light';
+     applyTheme(next);
+     setTheme(next);
+     try {
+diff --git a/src/styles/globals.css b/src/styles/globals.css
+index 41cc0b2..680ef2a 100644
+--- a/src/styles/globals.css
++++ b/src/styles/globals.css
+@@ -144,6 +144,10 @@ html.cyber .poidh-funding-gradient {
+   @apply from-poidhRed/35 to-[#20964d]/50 hover:from-poidhRed/45 hover:to-[#20964d]/60;
+ }
+ 
++html.christmas .poidh-funding-gradient {
++  @apply from-poidhRed/35 to-[#128a4a]/50 hover:from-poidhRed/45 hover:to-[#128a4a]/60;
++}
++
+ .otherClaims .submitForVote {
+   display: none;
+ }
+@@ -912,3 +916,279 @@ html.cyber .feed-comment-body {
+ .poidh-comment-section .whitespace-pre-wrap {
+   text-transform: none;
+ }
++
++/* Christmas is a dark theme variant; all overrides are scoped to this
++   selection, mirroring the cyber block above. Palette: deep pine green
++   surfaces, Christmas red accent, warm cream text, sparing gold. The
++   --cyber-accent* names are reused so the logo and game-button gradients
++   recolor without touching their markup. */
++html.christmas {
++  color-scheme: dark;
++  --poidh-red: 230 57 70;
++  --poidh-blue: 10 61 36;
++  --cyber-accent: #e63946;
++  --cyber-nav-shadow: rgb(230 57 70 / 0.18);
++  --cyber-accent-deep: #b91c2e;
++  --cyber-accent-soft: #ffd9d2;
++  --christmas-gold: #f4c95d;
++  --christmas-cream: #fff7e6;
++}
++
++html.christmas body {
++  color: var(--christmas-cream);
++  background: radial-gradient(
++      ellipse 90% 45% at 50% -10%,
++      rgb(230 57 70 / 0.22),
++      transparent 70%
++    ),
++    linear-gradient(to bottom, #041f13, #0a3d24 35%, #072e1c 70%, #041f13);
++}
++
++/* CSS-only snowfall: two fixed, click-through dot layers drifting down.
++   Tile heights (200/300/150 and 240/360/180) share a common multiple so
++   the background-position loop is seamless. */
++html.christmas body::before,
++html.christmas body::after {
++  content: '';
++  position: fixed;
++  inset: 0;
++  z-index: 60;
++  pointer-events: none;
++}
++
++html.christmas body::before {
++  opacity: 0.55;
++  background-image: radial-gradient(circle, #fff 1.6px, transparent 1.7px),
++    radial-gradient(circle, #fff 1.1px, transparent 1.2px),
++    radial-gradient(circle, #fff7e6 2.2px, transparent 2.3px);
++  background-size: 200px 200px, 300px 300px, 150px 150px;
++  background-position: 20px 0, 90px 0, 60px 0;
++  animation: christmas-snow-fall 22s linear infinite;
++}
++
++html.christmas body::after {
++  opacity: 0.35;
++  background-image: radial-gradient(circle, #fff 2.6px, transparent 2.7px),
++    radial-gradient(circle, #fff 1.8px, transparent 1.9px),
++    radial-gradient(circle, #ffe9c9 3.2px, transparent 3.3px);
++  background-size: 240px 240px, 360px 360px, 180px 180px;
++  background-position: 130px 0, 40px 0, 100px 0;
++  animation: christmas-snow-fall-large 34s linear infinite;
++}
++
++@keyframes christmas-snow-fall {
++  to {
++    background-position: 20px 600px, 90px 600px, 60px 600px;
++  }
++}
++
++@keyframes christmas-snow-fall-large {
++  to {
++    background-position: 130px 720px, 40px 720px, 100px 720px;
++  }
++}
++
++@media (prefers-reduced-motion: reduce) {
++  html.christmas body::before,
++  html.christmas body::after {
++    animation: none;
++  }
++}
++
++/* Santa hat rendered by Logo.tsx; hidden in every other theme. */
++html.christmas .christmas-santa-hat {
++  display: block !important;
++}
++
++html.christmas .bg-whiteblue,
++html.christmas [class~='dark:bg-[#132b47]'],
++html.christmas [class~='dark:bg-[#0d1b2e]'],
++html.christmas [class~='dark:bg-[#0d1b2e]/50'] {
++  background-color: #0a3d24;
++}
++
++html.christmas .recent-payout-price {
++  background-color: #0f5233;
++}
++
++/* Existing dialog classes use !important to override Material UI. */
++html.christmas [class~='dark:!bg-[#132b47]'] {
++  background-color: #0a3d24 !important;
++}
++
++html.christmas [class~='dark:bg-[#2a4a6b]'] {
++  background-color: #0f5233;
++}
++
++html.christmas [class~='dark:from-[#0d1b2e]'],
++html.christmas [class~='from-[#7db3e0]'] {
++  --tw-gradient-from: #06281a var(--tw-gradient-from-position);
++  --tw-gradient-to: rgb(6 40 26 / 0) var(--tw-gradient-to-position);
++  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
++}
++
++html.christmas [class~='dark:via-[#1a3a5c]'] {
++  --tw-gradient-stops: var(--tw-gradient-from),
++    #0f5233 var(--tw-gradient-via-position), var(--tw-gradient-to);
++}
++
++html.christmas [class~='dark:to-[#0d1b2e]'],
++html.christmas [class~='dark:to-[#132b47]'],
++html.christmas [class~='dark:to-[#15304f]'],
++html.christmas [class~='dark:to-[#1a3a5c]'],
++html.christmas [class~='to-[#b3d8f7]'] {
++  --tw-gradient-to: #0a3d24 var(--tw-gradient-to-position);
++}
++
++html.christmas .border-white,
++html.christmas [class~='border-[#D1ECFF]'],
++html.christmas [class~='dark:border-[#4a7ab5]'] {
++  border-color: #2e6b4a;
++}
++
++html.christmas .text-white {
++  color: var(--christmas-cream);
++}
++
++html.christmas .bg-blur,
++html.christmas .bg-blur-white,
++html.christmas [class~='bg-white/30'],
++html.christmas [class~='bg-white/20'],
++html.christmas [class~='bg-[#D1ECFF]/20'] {
++  background-color: rgb(255 247 230 / 0.09);
++}
++
++html.christmas [class~='hover:bg-white/20']:hover,
++html.christmas [class~='hover:bg-[#D1ECFF]/20']:hover {
++  background-color: rgb(230 57 70 / 0.22);
++}
++
++/* Candy-cane progress: red into pine green. */
++html.christmas .bountyItem.pendingClaims .bg-gradient {
++  background: linear-gradient(to right, #b91c2e, #e63946 45%, #128a4a);
++}
++
++html.christmas .bountyItem.pendingClaims:hover .bg-gradient {
++  background: linear-gradient(to left, #b91c2e, #e63946 45%, #128a4a);
++}
++
++html.christmas .bountyItem .borderBox {
++  border: 1px solid #2e6b4a !important;
++}
++
++html.christmas .bountyItem:hover .borderBox {
++  background-color: #0f5233;
++  border-color: var(--christmas-gold) !important;
++  box-shadow: 0 0 14px rgb(244 201 93 / 0.16);
++}
++
++html.christmas .bountyItem p {
++  color: #b9d6c2;
++}
++
++html.christmas :is(button, a, input, textarea, select):focus-visible {
++  outline: 2px solid var(--christmas-gold);
++  outline-offset: 3px;
++}
++
++html.christmas ::selection {
++  background: #e63946;
++  color: var(--christmas-cream);
++}
++
++/* These surfaces can be rendered in portals outside the page container. */
++html.christmas .MuiDialog-paper,
++html.christmas .MuiDrawer-paper,
++html.christmas .MuiMenu-paper {
++  background: #0a3d24 !important;
++  color: var(--christmas-cream) !important;
++  border-color: #2e6b4a !important;
++}
++
++html.christmas .MuiSwitch-colorPrimary.Mui-checked {
++  color: #e63946;
++}
++
++html.christmas .Toastify__toast-theme--light {
++  background-color: #0a3d24 !important;
++  border-color: #2e6b4a !important;
++  color: var(--christmas-cream) !important;
++}
++
++html.christmas * {
++  scrollbar-color: #2e6b4a transparent;
++}
++
++html.christmas ::-webkit-scrollbar-thumb {
++  background-color: #2e6b4a;
++}
++
++/* Red surfaces keep cream foregrounds (unlike cyber's dark-on-green). */
++html.christmas #btn-container button[aria-pressed='true'],
++html.christmas .bg-poidhRed.text-white {
++  color: var(--christmas-cream);
++}
++
++html.christmas .text-poidhRed {
++  color: #ff8a80 !important;
++}
++
++html.christmas .border-poidhRed {
++  border-color: var(--cyber-accent) !important;
++}
++
++html.christmas .bg-poidhRed {
++  background-color: var(--cyber-accent) !important;
++  color: var(--christmas-cream) !important;
++}
++
++html.christmas .bg-poidhRed,
++html.christmas .bg-poidhRed *,
++html.christmas [class~='bg-[#f15e5f]'],
++html.christmas [class~='bg-[#f15e5f]'] * {
++  color: var(--christmas-cream) !important;
++}
++
++/* Keep feed claim loading overlays readable in christmas mode. */
++html.christmas .bg-poidhRed [class~='bg-black/35'],
++html.christmas .bg-poidhRed [class~='bg-black/35'] * {
++  color: var(--christmas-cream) !important;
++}
++
++html.christmas [class~='text-[#f15e5f]'] {
++  color: #ff8a80 !important;
++}
++
++html.christmas [class~='bg-[#f15e5f]'] {
++  background-color: var(--cyber-accent) !important;
++  color: var(--christmas-cream) !important;
++}
++
++html.christmas [class~='bg-[#cf5d5d]'] {
++  background-color: #b91c2e;
++}
++html.christmas [class~='bg-[#102A43]'] {
++  background-color: #0a3d24;
++}
++html.christmas [class~='border-t-[#ff6e6e]'],
++html.christmas [class~='border-l-[#ff6e6e]'] {
++  border-top-color: var(--christmas-gold);
++  border-left-color: var(--christmas-gold);
++}
++html.christmas [class~='border-r-[#cf5d5d]'],
++html.christmas [class~='border-b-[#cf5d5d]'] {
++  border-right-color: #b91c2e;
++  border-bottom-color: #b91c2e;
++}
++html.christmas [class~='hover:bg-[#FF3737]']:hover {
++  background-color: #ff5964;
++  color: var(--christmas-cream);
++}
++
++/* Christmas mode feed comment surface */
++html.christmas .feed-comment-body {
++  background: #0f5233;
++  border-color: rgb(244 201 93 / 0.3);
++  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22),
++    inset 0 0 0 1px rgb(255 247 230 / 0.05);
++}

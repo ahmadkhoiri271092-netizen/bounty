@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en" class="dark christmas">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>poidh — Christmas theme demo</title>
+<meta name="description" content="Static demo of the poidh Christmas theme: pine green + red, snowfall, Santa-hat logo, gift-box create button.">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg1:#2a81d5;--bg2:#70aae2;--panel:rgba(128,180,235,.85);--panel2:rgba(255,255,255,.16);
+    --text:#fff;--muted:rgba(255,255,255,.82);--border:rgba(255,255,255,.55);
+    --accent:#f15e5f;--accent-deep:#d8393a;--accent-soft:#f89798;--gold:#f4c95d;
+    --card-hover:rgba(255,255,255,.22);--shadow:rgba(20,70,120,.35);
+  }
+  html.dark{--bg1:#0d1b2e;--bg2:#1a3a5c;--panel:#132b47;--panel2:rgba(255,255,255,.08);--muted:#b9cfe6;--border:#4a7ab5;--card-hover:#1a3a5c;--shadow:rgba(0,0,0,.4)}
+  html.cyber{--bg1:#03180f;--bg2:#09291c;--panel:#09291c;--panel2:rgba(66,215,123,.12);--text:#dbebdc;--muted:#91aa99;--border:#315342;--accent:#42d77b;--accent-deep:#20964d;--accent-soft:#a1f4bc;--card-hover:#123b29;--shadow:rgba(0,0,0,.45)}
+  html.christmas{--bg1:#041f13;--bg2:#0a3d24;--panel:#0a3d24;--panel2:rgba(255,247,230,.09);--text:#fff7e6;--muted:#b9d6c2;--border:#2e6b4a;--accent:#e63946;--accent-deep:#b91c2e;--accent-soft:#ffd9d2;--card-hover:#0f5233;--shadow:rgba(0,0,0,.45)}
+  html{color-scheme:dark}
+  html:not(.dark){color-scheme:light}
+  body{
+    margin:0;min-height:100vh;color:var(--text);
+    font-family:ui-monospace,'GeistMono-Regular',SFMono-Regular,Menlo,Consolas,monospace;
+    text-transform:lowercase;
+    background:linear-gradient(to bottom,var(--bg1),var(--bg2),var(--bg1));
+    transition:background .35s ease,color .35s ease;
+    overflow-x:hidden;
+  }
+  html.christmas body{
+    background:
+      radial-gradient(ellipse 90% 45% at 50% -10%,rgba(230,57,70,.22),transparent 70%),
+      linear-gradient(to bottom,#041f13,#0a3d24 35%,#072e1c 70%,#041f13);
+  }
+  /* CSS-only snowfall (christmas only), click-through, seamless loop */
+  html.christmas body::before,html.christmas body::after{
+    content:'';position:fixed;inset:0;z-index:60;pointer-events:none;
+  }
+  html.christmas body::before{
+    opacity:.55;
+    background-image:radial-gradient(circle,#fff 1.6px,transparent 1.7px),radial-gradient(circle,#fff 1.1px,transparent 1.2px),radial-gradient(circle,#fff7e6 2.2px,transparent 2.3px);
+    background-size:200px 200px,300px 300px,150px 150px;
+    background-position:20px 0,90px 0,60px 0;
+    animation:snow 22s linear infinite;
+  }
+  html.christmas body::after{
+    opacity:.35;
+    background-image:radial-gradient(circle,#fff 2.6px,transparent 2.7px),radial-gradient(circle,#fff 1.8px,transparent 1.9px),radial-gradient(circle,#ffe9c9 3.2px,transparent 3.3px);
+    background-size:240px 240px,360px 360px,180px 180px;
+    background-position:130px 0,40px 0,100px 0;
+    animation:snow-large 34s linear infinite;
+  }
+  @keyframes snow{to{background-position:20px 600px,90px 600px,60px 600px}}
+  @keyframes snow-large{to{background-position:130px 720px,40px 720px,100px 720px}}
+  @media (prefers-reduced-motion:reduce){
+    html.christmas body::before,html.christmas body::after{animation:none}
+    *{transition:none!important}
+  }
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;text-transform:lowercase;cursor:pointer}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  ::selection{background:var(--accent);color:#fff7e6}
+
+  header{
+    position:relative;display:flex;justify-content:space-between;align-items:center;
+    height:4.5rem;padding:0 1rem;border-bottom:1px solid var(--border);
+  }
+  @media(min-width:1024px){header{padding:0 5rem}}
+  .left,.right{display:flex;align-items:center;gap:.5rem}
+  .icon-btn{
+    width:2.5rem;height:2.5rem;border:0;border-radius:.5rem;display:flex;align-items:center;justify-content:center;
+    background:var(--panel2);backdrop-filter:blur(4px);
+  }
+  .icon-btn:hover{background:rgba(230,57,70,.22)}
+  html:not(.christmas) .icon-btn:hover{background:rgba(255,255,255,.2)}
+  .logo{position:relative;width:100px;line-height:0}
+  .logo .word{width:100%;height:auto}
+  .santa-hat{position:absolute;left:34px;top:-15px;width:38px;transform:rotate(-14deg);display:none;pointer-events:none;z-index:2}
+  html.christmas .santa-hat{display:block}
+  .connect{
+    border:0;border-radius:.65rem;padding:.55rem 1rem;background:var(--accent);color:#fff7e6;font-weight:700;
+    box-shadow:0 4px 16px var(--shadow);
+  }
+  html.cyber .connect{color:#03180f}
+  .ticker{display:none;color:var(--muted);font-size:.8rem}
+  @media(min-width:1024px){.ticker{display:block}}
+
+  main{max-width:68.75rem;width:92%;margin:0 auto;padding:1.4rem 0 11rem}
+  .demo-note{
+    border:1px solid var(--border);background:var(--panel2);border-radius:1rem;
+    padding:.8rem 1rem;font-size:.85rem;color:var(--muted);margin-bottom:1.2rem;text-transform:none;
+  }
+  .demo-note strong{color:var(--text)}
+  .demo-note a{color:var(--accent-soft);text-decoration:underline}
+  html.christmas .demo-note a{color:var(--gold)}
+  h1{font-size:clamp(1.5rem,4vw,2.4rem);margin:.2rem 0 .4rem}
+  .sub{color:var(--muted);margin:0 0 1.2rem}
+  .pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+  .pill{border:1px solid var(--border);background:var(--panel2);border-radius:999px;padding:.45rem .95rem}
+  .pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff7e6;font-weight:700}
+  html.cyber .pill[aria-pressed="true"]{color:#03180f}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+  .card{
+    background:var(--panel);border:1px solid var(--border);border-radius:1.1rem;padding:1rem;
+    box-shadow:0 10px 28px var(--shadow);transition:background .2s ease,border-color .2s ease,transform .2s ease;
+  }
+  .card:hover{background:var(--card-hover);transform:translateY(-2px)}
+  html.christmas .card:hover{border-color:var(--gold);box-shadow:0 0 16px rgba(244,201,93,.18)}
+  .card .top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.6rem}
+  .chain{font-size:.72rem;border:1px solid var(--border);border-radius:999px;padding:.18rem .55rem;color:var(--muted)}
+  .prize{font-weight:800;color:var(--accent-soft)}
+  html.christmas .prize{color:var(--gold)}
+  .card h2{font-size:1.02rem;margin:.1rem 0 .45rem;line-height:1.35}
+  .card p{color:var(--muted);font-size:.86rem;line-height:1.5;margin:0 0 .9rem;text-transform:none}
+  .meta{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:.6rem}
+  .bar{height:.5rem;border-radius:999px;background:rgba(0,0,0,.28);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(to right,#2582d9,#f15e5f)}
+  html.cyber .bar i{background:linear-gradient(to right,#20964d,#42d77b)}
+  html.christmas .bar i{background:linear-gradient(to right,#b91c2e,#e63946 45%,#128a4a)}
+  .card .cta{margin-top:.9rem;width:100%;border:0;border-radius:.7rem;padding:.6rem;background:var(--accent);color:#fff7e6;font-weight:700}
+  html.cyber .card .cta{color:#03180f}
+  .card .cta:hover{filter:brightness(1.08)}
+
+  /* floating create-bounty button: gift box in christmas, joystick otherwise */
+  .create-wrap{
+    position:fixed;left:50%;bottom:2.2rem;transform:translateX(-50%);z-index:40;
+    display:flex;flex-direction:column;align-items:center;gap:.15rem;background:none;border:0;padding:0;
+  }
+  .create-wrap .label{
+    background:var(--panel);border:1px solid var(--border);color:var(--text);
+    border-radius:999px;padding:.3rem .9rem;font-size:.82rem;box-shadow:0 6px 18px var(--shadow);
+  }
+  .create-wrap svg{width:125px;height:125px;display:block}
+  .gift{display:none}
+  html.christmas .gift{display:block}
+  html.christmas .joystick{display:none}
+  .gift .press{display:none}
+  .create-wrap:hover .gift .press,.create-wrap:active .gift .press{display:block}
+  .create-wrap:hover .gift .normal,.create-wrap:active .gift .normal{display:none}
+  .create-wrap:active{transform:translateX(-50%) scale(.96)}
+
+  .mobile-nav{display:none}
+  @media(max-width:640px){
+    main{padding-bottom:13rem}
+    .connect{padding:.5rem .7rem}
+    .create-wrap{bottom:4.6rem}
+    .create-wrap svg{width:94px;height:94px}
+    .mobile-nav{
+      display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr 1fr;align-items:center;
+      position:fixed;left:0;right:0;bottom:0;height:5rem;z-index:39;padding-bottom:1rem;
+      background:linear-gradient(to bottom,var(--bg2),var(--panel));
+      border-top:1px solid var(--border);border-radius:1.4rem 1.4rem 0 0;
+      font-size:.65rem;text-align:center;color:var(--muted);
+    }
+    .mobile-nav b{color:var(--text);font-weight:600}
+  }
+  footer{max-width:68.75rem;width:92%;margin:0 auto;padding:0 0 2rem;color:var(--muted);font-size:.8rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="left">
+    <button class="icon-btn" aria-label="menu">☰</button>
+    <a class="logo" href="#" aria-label="poidh home">
+      <svg class="santa-hat" viewBox="0 0 48 40" aria-hidden="true">
+        <path d="M8 30C10 16 20 6 34 3c3-.6 5 2 4 5-1.8 5.4-6 8.6-6 14l1 8H8Z" fill="#d62828"/>
+        <path d="M8 30C10 16 20 6 34 3c1.4-.3 2.6.2 3.4 1.2C26 8 17 17 14.5 30H8Z" fill="#e63946"/>
+        <rect x="4" y="28" width="34" height="8" rx="4" fill="#fff7e6"/>
+        <circle cx="40" cy="9" r="5.5" fill="#fff7e6"/>
+      </svg>
+      <svg class="word" viewBox="0 0 100 38" aria-hidden="true">
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color:var(--accent)"/>
+            <stop offset="1" style="stop-color:var(--accent-deep)"/>
+          </linearGradient>
+        </defs>
+        <text x="0" y="30" font-size="30" font-weight="800" letter-spacing="-1.5"
+              font-family="ui-monospace,Menlo,Consolas,monospace" fill="url(#logoGrad)">poıdh</text>
+        <circle cx="49.5" cy="7.6" r="3.6" fill="url(#logoGrad)"/>
+      </svg>
+    </a>
+  </div>
+  <div class="ticker">🎄 christmas theme · try the toggle →</div>
+  <div class="right">
+    <button class="icon-btn" aria-label="how it works">ⓘ</button>
+    <button class="icon-btn" id="themeToggle" aria-label="switch to day mode" title="switch to day mode"></button>
+    <button class="connect">connect wallet</button>
+  </div>
+</header>
+
+<main>
+  <div class="demo-note">
+    <strong>Live demo — poidh Christmas theme.</strong>
+    This is a faithful static demo of the theme in the pull request
+    (<a href="https://raw.githack.com/ahmadkhoiri271092-netizen/bounty/main/poidh/christmas-theme/christmas-theme.patch">https://raw.githack.com/ahmadkhoiri271092-netizen/bounty/main/poidh/christmas-theme/christmas-theme.patch</a>): same palette, snowfall, Santa-hat logo,
+    gift-box create button and header toggle cycle
+    (light → dark → cyber → <strong>christmas</strong>). Tap the present/sun/moon
+    toggle in the header to cycle every theme. Reskin only — no layout or
+    functionality changes in the PR.
+  </div>
+
+  <h1>open bounties 🎁</h1>
+  <p class="sub">pics or it didn't happen — claim a bounty, post the proof, get paid.</p>
+
+  <div class="pills" role="group" aria-label="filter bounties">
+    <button class="pill" aria-pressed="true">all</button>
+    <button class="pill" aria-pressed="false">base</button>
+    <button class="pill" aria-pressed="false">arbitrum</button>
+    <button class="pill" aria-pressed="false">ethereum</button>
+    <button class="pill" aria-pressed="false">ending soon</button>
+  </div>
+
+  <section class="grid" aria-label="bounties">
+    <article class="card">
+      <div class="top"><span class="chain">base</span><span class="prize">0.012 eth</span></div>
+      <h2>christmas theme for poidh 🎄</h2>
+      <p>Green and red primary colors, snowflakes, a Santa hat on the logo, and a gift-box create button. First good submission wins.</p>
+      <div class="meta"><span>0 claims</span><span>pending claims</span></div>
+      <div class="bar"><i style="width:18%"></i></div>
+      <button class="cta">claim bounty</button>
+    </article>
+    <article class="card">
+      <div class="top"><span class="chain">arbitrum</span><span class="prize">0.008 eth</span></div>
+      <h2>photo of your local christmas market</h2>
+      <p>Post a photo of a christmas market stall near you, with something red and something green in frame.</p>
+      <div class="meta"><span>3 claims</span><span>2 days left</span></div>
+      <div class="bar"><i style="width:46%"></i></div>
+      <button class="cta">claim bounty</button>
+    </article>
+    <article class="card">
+      <div class="top"><span class="chain">base</span><span class="prize">0.005 eth</span></div>
+      <h2>build a snowman, any size</h2>
+      <p>Real snow, sand, or marshmallows — build a snowman and post the pic. Bonus points for a carrot nose.</p>
+      <div class="meta"><span>7 claims</span><span>5 days left</span></div>
+      <div class="bar"><i style="width:72%"></i></div>
+      <button class="cta">claim bounty</button>
+    </article>
+    <article class="card">
+      <div class="top"><span class="chain">ethereum</span><span class="prize">0.02 eth</span></div>
+      <h2>ugliest christmas sweater wins</h2>
+      <p>Wear your ugliest christmas sweater in public and post the proof. Judged on pure festive chaos.</p>
+      <div class="meta"><span>12 claims</span><span>voting soon</span></div>
+      <div class="bar"><i style="width:88%"></i></div>
+      <button class="cta">claim bounty</button>
+    </article>
+    <article class="card">
+      <div class="top"><span class="chain">base</span><span class="prize">0.003 eth</span></div>
+      <h2>wrap a gift with one hand</h2>
+      <p>Video or photo proof of a neatly wrapped gift, wrapped one-handed. Tape is allowed, help is not.</p>
+      <div class="meta"><span>1 claim</span><span>1 day left</span></div>
+      <div class="bar"><i style="width:30%"></i></div>
+      <button class="cta">claim bounty</button>
+    </article>
+    <article class="card">
+      <div class="top"><span class="chain">arbitrum</span><span class="prize">0.006 eth</span></div>
+      <h2>christmas lights on your street</h2>
+      <p>Night photo of the best christmas lights display on your street. No filters, pics or it didn't happen.</p>
+      <div class="meta"><span>4 claims</span><span>3 days left</span></div>
+      <div class="bar"><i style="width:58%"></i></div>
+      <button class="cta">claim bounty</button>
+    </article>
+  </section>
+</main>
+
+<footer>poidh christmas theme demo · reskin only · snow respects prefers-reduced-motion</footer>
+
+<button class="create-wrap" aria-label="create bounty">
+  <!-- gift box (christmas) -->
+  <svg class="gift" viewBox="0 0 157 157" aria-hidden="true">
+    <defs>
+      <linearGradient id="giftBox" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#128a4a"/><stop offset="1" stop-color="#0a4d2a"/>
+      </linearGradient>
+      <linearGradient id="giftLid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e63946"/><stop offset="1" stop-color="#b91c2e"/>
+      </linearGradient>
+    </defs>
+    <g class="normal">
+      <circle cx="79" cy="79.5" r="58" fill="#fff7e6" fill-opacity=".92"/>
+      <circle cx="79" cy="79.5" r="62" fill="none" stroke="#f4c95d"/>
+      <ellipse cx="79" cy="129" rx="38" ry="6.5" fill="#041f13" fill-opacity=".28"/>
+      <rect x="38" y="74" width="82" height="52" rx="6" fill="url(#giftBox)"/>
+      <rect x="72" y="74" width="14" height="52" fill="#e63946"/>
+      <circle cx="52" cy="90" r="2.4" fill="#fff7e6" fill-opacity=".85"/>
+      <circle cx="104" cy="96" r="2.8" fill="#fff7e6" fill-opacity=".85"/>
+      <circle cx="58" cy="112" r="2" fill="#fff7e6" fill-opacity=".7"/>
+      <ellipse cx="62" cy="50" rx="15" ry="8.5" transform="rotate(-28 62 50)" fill="#f4c95d" stroke="#c9962e" stroke-width="2"/>
+      <ellipse cx="96" cy="50" rx="15" ry="8.5" transform="rotate(28 96 50)" fill="#f4c95d" stroke="#c9962e" stroke-width="2"/>
+      <rect x="31" y="58" width="96" height="19" rx="6" fill="url(#giftLid)"/>
+      <rect x="72" y="58" width="14" height="19" fill="#0f6b3a"/>
+      <circle cx="79" cy="53" r="7" fill="#e63946" stroke="#b91c2e" stroke-width="2"/>
+      <circle cx="117" cy="117" r="15" fill="#e63946" stroke="#fff7e6" stroke-width="3"/>
+      <path d="M117 109v16M109 117h16" stroke="#fff7e6" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g class="press">
+      <circle cx="79" cy="79.5" r="58" fill="#fff7e6" fill-opacity=".92"/>
+      <circle cx="79" cy="79.5" r="62" fill="none" stroke="#f4c95d"/>
+      <ellipse cx="79" cy="129" rx="38" ry="6.5" fill="#041f13" fill-opacity=".28"/>
+      <rect x="38" y="74" width="82" height="52" rx="6" fill="url(#giftBox)"/>
+      <rect x="72" y="74" width="14" height="52" fill="#e63946"/>
+      <g transform="translate(0 -11) rotate(-7 79 66)">
+        <ellipse cx="62" cy="50" rx="15" ry="8.5" transform="rotate(-28 62 50)" fill="#f4c95d" stroke="#c9962e" stroke-width="2"/>
+        <ellipse cx="96" cy="50" rx="15" ry="8.5" transform="rotate(28 96 50)" fill="#f4c95d" stroke="#c9962e" stroke-width="2"/>
+        <rect x="31" y="58" width="96" height="19" rx="6" fill="url(#giftLid)"/>
+        <rect x="72" y="58" width="14" height="19" fill="#0f6b3a"/>
+        <circle cx="79" cy="53" r="7" fill="#e63946" stroke="#b91c2e" stroke-width="2"/>
+      </g>
+      <g fill="#f4c95d">
+        <path d="M34 44l2.2 5.4 5.4 2.2-5.4 2.2L34 59.2l-2.2-5.4-5.4-2.2 5.4-2.2Z"/>
+        <path d="M122 38l1.8 4.4 4.4 1.8-4.4 1.8-1.8 4.4-1.8-4.4-4.4-1.8 4.4-1.8Z"/>
+      </g>
+      <circle cx="117" cy="117" r="15" fill="#e63946" stroke="#fff7e6" stroke-width="3"/>
+      <path d="M117 109v16M109 117h16" stroke="#fff7e6" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <!-- joystick (other themes, simplified) -->
+  <svg class="joystick" viewBox="0 0 157 157" aria-hidden="true">
+    <circle cx="79" cy="79.5" r="58" fill="var(--accent-soft)" fill-opacity=".5"/>
+    <circle cx="79" cy="79.5" r="46" fill="var(--accent)"/>
+    <circle cx="79" cy="79.5" r="38" fill="var(--accent-deep)"/>
+    <rect x="74" y="52" width="10" height="34" rx="5" fill="#fff" fill-opacity=".85"/>
+    <circle cx="79" cy="48" r="15" fill="#fff"/>
+    <circle cx="79" cy="48" r="15" fill="var(--accent)" fill-opacity=".25"/>
+  </svg>
+  <span class="label">create bounty</span>
+</button>
+
+<nav class="mobile-nav" aria-hidden="true">
+  <span>profile</span><span>scores</span><b>create bounty</b><span>feed</span><span>explore</span>
+</nav>
+
+<script>
+  // Same cycle + icon semantics as the PR: the icon shows the NEXT theme.
+  // light -> dark (moon) -> cyber (>_) -> christmas (present) -> light (sun)
+  var order = ['light','dark','cyber','christmas'];
+  var nextLabel = {light:'night',dark:'cyber',cyber:'christmas',christmas:'day'};
+  var icons = {
+    light:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/></svg>',
+    dark:'<span aria-hidden="true" style="font-family:monospace;font-size:1.1rem">&gt;_</span>',
+    cyber:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5v-8.25M12 4.875A2.625 2.625 0 1 0 9.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1 1 14.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"/></svg>',
+    christmas:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/></svg>'
+  };
+  var theme = 'christmas';
+  try {
+    var stored = localStorage.getItem('poidh-christmas-demo-theme');
+    if (order.indexOf(stored) >= 0) theme = stored;
+  } catch (e) {}
+  var btn = document.getElementById('themeToggle');
+  function apply() {
+    var el = document.documentElement;
+    el.classList.toggle('dark', theme !== 'light');
+    el.classList.toggle('cyber', theme === 'cyber');
+    el.classList.toggle('christmas', theme === 'christmas');
+    btn.innerHTML = icons[theme];
+    var label = 'switch to ' + nextLabel[theme] + ' mode';
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+  }
+  btn.addEventListener('click', function () {
+    theme = order[(order.indexOf(theme) + 1) % order.length];
+    try { localStorage.setItem('poidh-christmas-demo-theme', theme); } catch (e) {}
+    apply();
+  });
+  apply();
+</script>
+</body>
+</html>
