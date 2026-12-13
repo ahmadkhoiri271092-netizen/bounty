@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pass-the-Deck — A Proof-of-Set Relay for DJ ZAO</title>
+<meta name="description" content="A weekly 15-minute relay where every DJ must start from the last DJ's final track. Handoffs, not followers, get unknown DJs discovered. $DJZAO tips unlock tools for the next DJ.">
+<meta property="og:title" content="Pass-the-Deck — Proof-of-Set Relay for DJ ZAO">
+<meta property="og:description" content="End on a track. The next DJ must start there. Keep the chain alive, get discovered.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://raw.githack.com/ahmadkhoiri271092-netizen/bounty/main/poidh/dj-zao-idea/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://raw.githack.com/ahmadkhoiri271092-netizen/bounty/main/poidh/dj-zao-idea/og.svg">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#08070d;color:#f4f1ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55}
+a{color:#7df9d4;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#aaa3c7;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.hero{padding:54px 0 34px;text-align:center}
+.kicker{color:#ff4ecd;font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(44px,8vw,88px);line-height:.92;margin:14px 0 16px;letter-spacing:-.04em}
+h1 em{font-style:normal;background:linear-gradient(90deg,#ff4ecd,#7c5cff,#2ee6a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:760px;margin:0 auto;color:#d8d2f2;font-size:clamp(17px,2.4vw,21px)}
+.decks{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;max-width:760px;margin:36px auto 8px}
+.deck{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#171327 0 18%,#2a214d 19% 34%,#0e0b1c 35% 58%,#241b45 59% 62%,#0b0816 63%);border:1px solid #3a2f6b;box-shadow:0 0 0 10px #100d1f,0 24px 60px #0009,inset 0 0 40px #7c5cff33;position:relative;animation:spin 9s linear infinite}
+.deck.b{animation-direction:reverse;animation-duration:11s}
+.deck:after{content:"";position:absolute;inset:42%;border-radius:50%;background:linear-gradient(135deg,#ff4ecd,#7c5cff)}
+.deck.b:after{background:linear-gradient(135deg,#2ee6a8,#2ea8ff)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.deck{animation:none}}
+.handoff{text-align:center;color:#fff;font-weight:900}.handoff span{display:block;color:#aaa3c7;font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-top:6px}
+.arrow{font-size:34px;color:#2ee6a8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0}
+.card{background:linear-gradient(180deg,#151126,#100d1f);border:1px solid #2c2452;border-radius:18px;padding:22px}
+.card h3{margin:0 0 8px;font-size:18px}.card p,.card li{color:#cfc9ea}.card ul{padding-left:18px;margin:8px 0}
+.num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ff4ecd;color:#160a1d;font-weight:900;margin-bottom:12px}
+.num.g{background:#2ee6a8}.num.v{background:#8b7bff}.num.b{background:#35b6ff}
+h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.03em;margin:48px 0 8px}
+.sub{color:#aaa3c7;max-width:760px;margin:0 0 18px}
+.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.step{position:relative;background:#0f0c1e;border:1px solid #2c2452;border-radius:16px;padding:18px}
+.step b{display:block;margin:10px 0 6px}.step p{color:#cfc9ea;margin:0;font-size:15px}
+.tag{display:inline-block;padding:4px 9px;border-radius:999px;background:#211a42;color:#bdb2ff;font-size:12px;font-weight:700}
+.callout{border:1px solid #2ee6a866;background:linear-gradient(135deg,#0d2a24,#171126);border-radius:20px;padding:24px;margin:24px 0}
+.callout strong{color:#7df9d4}
+table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px;background:#100d1f;border:1px solid #2c2452}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid #241d45;vertical-align:top}th{color:#fff;background:#191334}td{color:#cfc9ea}tr:last-child td{border-bottom:0}
+.metric{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.metric .big{font-size:38px;font-weight:900;letter-spacing:-.03em;color:#fff}
+.cta{text-align:center;padding:38px 20px;border:1px solid #3a2f6b;border-radius:24px;background:radial-gradient(circle at 50% 0,#34236b,#100d1f 62%);margin-top:44px}
+.btn{display:inline-block;margin:8px;padding:13px 20px;border-radius:999px;background:#ff4ecd;color:#1a0714;font-weight:900}
+.btn.alt{background:transparent;color:#7df9d4;border:1px solid #2ee6a8}
+footer{color:#8f87b3;text-align:center;font-size:13px;margin-top:34px}
+code{background:#211a42;padding:2px 6px;border-radius:6px;color:#e7e1ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>DJ ZAO × $DJZAO</span><span>Organic growth idea</span><span>60-second pitch</span></div>
+
+  <header class="hero">
+    <div class="kicker">Proof-of-Set Relay</div>
+    <h1>Pass<br><em>the Deck.</em></h1>
+    <p class="lede">A weekly relay where a DJ’s 15-minute set must <strong>end on a track the next DJ starts with</strong>. Every handoff becomes a public proof page. Unknown DJs get discovered by keeping the chain alive — not by having followers.</p>
+
+    <div class="decks" aria-label="Two decks passing one track between them">
+      <div class="deck"></div>
+      <div class="handoff"><div class="arrow">⟶</div>ONE TRACK<span>the handoff</span></div>
+      <div class="deck b"></div>
+    </div>
+    <p class="sub" style="margin:18px auto 0">Deck A ends. Deck B begins in the same place. The constraint is the content.</p>
+  </header>
+
+  <section>
+    <h2>The exact loop</h2>
+    <p class="sub">One chain, one week, no paid promo. Each DJ creates the next DJ’s audience.</p>
+    <div class="loop">
+      <div class="step"><span class="tag">1 · CLAIM</span><b>Take a slot</b><p>A DJ claims the next open 15-minute leg in DJ ZAO and sees only the incoming track: title, BPM, key, and the exact handoff timestamp.</p></div>
+      <div class="step"><span class="tag">2 · MIX</span><b>Start where they ended</b><p>They must open from that track, mix live with two decks + effects, or pre-record offline in travel mode on a plane/train and sync later.</p></div>
+      <div class="step"><span class="tag">3 · PROVE</span><b>Publish the handoff</b><p>DJ ZAO auto-builds a proof page: tracklist, waveform, handoff timestamp, one 20-second crowd/reaction clip, and the outgoing track.</p></div>
+      <div class="step"><span class="tag">4 · PASS</span><b>Tag the next DJ</b><p>The outgoing track is now a public challenge. Any DJ can claim it. The previous DJ shares it because their set only “counts” when someone completes the pass.</p></div>
+      <div class="step"><span class="tag">5 · TIP</span><b>Listeners unlock tools</b><p>Listeners tip small amounts of $DJZAO on a handoff. Tips pool to unlock a stems/effects pack the <em>next</em> DJ must use in their leg.</p></div>
+    </div>
+  </section>
+
+  <div class="callout"><strong>Why this spreads organically:</strong> every participant has a selfish reason to recruit the next person. A DJ does not share an ad — they share an unfinished chain with their name on it, and a track only another DJ can answer. Listeners return to hear whether the chain survived, not to watch another isolated mix.</div>
+
+  <section>
+    <h2>Who it’s for</h2>
+    <div class="grid">
+      <div class="card"><div class="num">DJ</div><h3>Bedroom &amp; travelling DJs</h3><p>No audience required. A clean handoff under a constraint is proof of skill that travels better than a follower count. Offline travel mode turns dead time into a leg of the chain.</p></div>
+      <div class="card"><div class="num g">♪</div><h3>Listeners who like a story</h3><p>They follow one evolving set across genres and countries: “How did we get from amapiano in Lagos to jungle in Bristol in four passes?”</p></div>
+      <div class="card"><div class="num v">Z</div><h3>The ZAO community</h3><p>Each proof page is a permanent, shareable artefact with DJ ZAO built into the format — the app is the referee, studio, and scoreboard.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>$DJZAO as utility, not speculation</h2>
+    <p class="sub">The token buys participation and tools inside the set. It never buys rank.</p>
+    <table>
+      <tr><th>Use</th><th>How it works</th><th>Why it’s healthy</th></tr>
+      <tr><td><strong>Tip a handoff</strong></td><td>Small $DJZAO tips on a proof page pool toward the next leg.</td><td>Money follows a moment people actually heard.</td></tr>
+      <tr><td><strong>Unlock the next pack</strong></td><td>At a threshold, tips unlock a stems/effects pack the next DJ must use at least once.</td><td>Listeners shape the next set; DJs get new tools.</td></tr>
+      <tr><td><strong>Claim priority</strong></td><td>Holding/spending a tiny amount can reserve a future slot when a chain is hot.</td><td>Scarce slots, not pay-to-win visibility.</td></tr>
+      <tr><td><strong>Reward completion</strong></td><td>A completed pass earns both DJs a non-transferable Proof-of-Set badge; pooled tips split between them.</td><td>Both sides win only if the chain continues.</td></tr>
+    </table>
+    <p class="sub" style="margin-top:14px">Leaderboard = <strong style="color:#fff">completed handoffs, longest chain kept alive, hardest genre jump landed</strong>. Never token balance. Never follower count.</p>
+  </section>
+
+  <section>
+    <h2>30-day pilot</h2>
+    <div class="grid">
+      <div class="card"><div class="num">1</div><h3>Days 1–7 · Seed one chain</h3><ul><li>Invite 8 DJs across 4 genres/time zones.</li><li>One starter track, 15 minutes each.</li><li>Manual proof pages are fine; ship the format, not infra.</li></ul></div>
+      <div class="card"><div class="num g">2</div><h3>Days 8–14 · Open the pass</h3><ul><li>Anyone can claim the outgoing track.</li><li>48-hour claim window, then it reopens.</li><li>Post only handoff clips — no generic promo.</li></ul></div>
+      <div class="card"><div class="num v">3</div><h3>Days 15–21 · Add $DJZAO tips</h3><ul><li>One unlockable effects/stems pack per leg.</li><li>Show the pool filling on the proof page.</li><li>Split pooled tips between both DJs on completion.</li></ul></div>
+      <div class="card"><div class="num b">4</div><h3>Days 22–30 · Finale set</h3><ul><li>Top handoff DJs play one back-to-back live stream.</li><li>Publish the full chain as one continuous set.</li><li>Start Chain #2 from the finale’s last track.</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How we’ll know it worked</h2>
+    <div class="metric">
+      <div class="card"><div class="big">≥ 20</div><p>completed handoffs in Chain #1 without paid promotion</p></div>
+      <div class="card"><div class="big">≥ 40%</div><p>of DJs are first-time DJ ZAO users recruited by the previous DJ</p></div>
+      <div class="card"><div class="big">≥ 1</div><p>effects/stems pack unlocked by listener $DJZAO tips per week</p></div>
+      <div class="card"><div class="big">Return</div><p>listeners who hear one handoff come back for the next pass</p></div>
+    </div>
+    <p class="sub" style="margin-top:16px">North-star metric: <strong style="color:#fff">completed handoffs per week</strong>. If the chain keeps moving, discovery, content, and token utility all happen as side effects.</p>
+  </section>
+
+  <section>
+    <h2>Risks, handled simply</h2>
+    <div class="grid">
+      <div class="card"><h3>Chain stalls</h3><p>48-hour claim window, then the track reopens and ZAO DJs can rescue it. A rescued chain still counts — drama is content.</p></div>
+      <div class="card"><h3>Copyright / uploads</h3><p>Proof pages show tracklist + short reaction clip + timestamps, linking to the set in DJ ZAO rather than re-hosting full tracks.</p></div>
+      <div class="card"><h3>Token turns into hype</h3><p>Tips are capped small, unlock tools for someone else, and never affect ranking. Utility first, price nowhere in the UI.</p></div>
+      <div class="card"><h3>Quality drops</h3><p>The constraint is the filter: start on their track, land the handoff cleanly, or the pass does not complete.</p></div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h2 style="margin-top:0">Don’t buy attention.<br>Pass it.</h2>
+    <p class="sub" style="margin:0 auto 10px">One track hands the audience from one DJ to the next — and DJ ZAO is the only place the chain can live.</p>
+    <a class="btn" href="https://dj.thezao.com">Try DJ ZAO</a>
+    <a class="btn alt" href="https://poidh.xyz/base/bounty/1588">View the bounty</a>
+  </div>
+
+  <footer>Pass-the-Deck · Proof-of-Set Relay for DJ ZAO &amp; $DJZAO<br>Made with AI help</footer>
+</div>
+<script>
+// Tiny delight: clicking a deck flips the handoff arrow direction.
+document.querySelectorAll('.deck').forEach(function(d){d.addEventListener('click',function(){var a=document.querySelector('.arrow');a.textContent=a.textContent==='⟶'?'⟵':'⟶';});});
+</script>
+</body>
+</html>

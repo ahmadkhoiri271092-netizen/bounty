@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Pass-the-Deck: a Proof-of-Set relay for DJ ZAO">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17102e"/><stop offset=".55" stop-color="#08070d"/><stop offset="1" stop-color="#0b2420"/>
+    </linearGradient>
+    <linearGradient id="hot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff4ecd"/><stop offset=".52" stop-color="#8b7bff"/><stop offset="1" stop-color="#2ee6a8"/>
+    </linearGradient>
+    <radialGradient id="deckA"><stop offset="0" stop-color="#ff4ecd"/><stop offset=".22" stop-color="#2a214d"/><stop offset=".58" stop-color="#0e0b1c"/><stop offset=".82" stop-color="#241b45"/><stop offset="1" stop-color="#0b0816"/></radialGradient>
+    <radialGradient id="deckB"><stop offset="0" stop-color="#2ee6a8"/><stop offset=".22" stop-color="#17324a"/><stop offset=".58" stop-color="#0b1620"/><stop offset=".82" stop-color="#173a34"/><stop offset="1" stop-color="#07120f"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="230" cy="330" r="178" fill="url(#deckA)" stroke="#3a2f6b" stroke-width="3"/>
+  <circle cx="230" cy="330" r="118" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"/>
+  <circle cx="230" cy="330" r="34" fill="#ff4ecd"/>
+  <circle cx="970" cy="330" r="178" fill="url(#deckB)" stroke="#24584e" stroke-width="3"/>
+  <circle cx="970" cy="330" r="118" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"/>
+  <circle cx="970" cy="330" r="34" fill="#2ee6a8"/>
+  <path d="M445 330 H735" stroke="url(#hot)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M705 298 L752 330 L705 362" fill="none" stroke="#2ee6a8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="600" y="105" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700" letter-spacing="8" fill="#ff8fe0">PROOF-OF-SET RELAY</text>
+  <text x="600" y="218" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="96" font-weight="900" letter-spacing="-3" fill="#ffffff">PASS THE DECK</text>
+  <text x="600" y="292" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="34" fill="#d8d2f2">End on a track. The next DJ starts there.</text>
+  <text x="600" y="478" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="29" fill="#cfc9ea">Handoffs, not followers, get unknown DJs discovered.</text>
+  <text x="600" y="535" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700" fill="#7df9d4">DJ ZAO × $DJZAO tips unlock tools for the next DJ</text>
+  <text x="600" y="590" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#8f87b3">dj.thezao.com · Made with AI help</text>
+</svg>

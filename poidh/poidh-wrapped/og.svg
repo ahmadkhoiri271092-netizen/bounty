@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="poidh Wrapped 2026 — your year in proof receipts, built for bounty 1592">
+  <rect width="1200" height="630" fill="#14100d"/>
+  <circle cx="150" cy="60" r="260" fill="#3a2413" opacity="0.55"/>
+  <circle cx="1120" cy="90" r="220" fill="#122a4d" opacity="0.6"/>
+  <!-- film sprockets -->
+  <g fill="#fff6e3">
+    <circle cx="60" cy="34" r="13"/><circle cx="150" cy="34" r="13"/><circle cx="240" cy="34" r="13"/><circle cx="330" cy="34" r="13"/><circle cx="420" cy="34" r="13"/><circle cx="510" cy="34" r="13"/><circle cx="600" cy="34" r="13"/><circle cx="690" cy="34" r="13"/><circle cx="780" cy="34" r="13"/><circle cx="870" cy="34" r="13"/><circle cx="960" cy="34" r="13"/><circle cx="1050" cy="34" r="13"/><circle cx="1140" cy="34" r="13"/>
+    <circle cx="60" cy="596" r="13"/><circle cx="150" cy="596" r="13"/><circle cx="240" cy="596" r="13"/><circle cx="330" cy="596" r="13"/><circle cx="420" cy="596" r="13"/><circle cx="510" cy="596" r="13"/><circle cx="600" cy="596" r="13"/><circle cx="690" cy="596" r="13"/><circle cx="780" cy="596" r="13"/><circle cx="870" cy="596" r="13"/><circle cx="960" cy="596" r="13"/><circle cx="1050" cy="596" r="13"/><circle cx="1140" cy="596" r="13"/>
+  </g>
+  <!-- receipt -->
+  <g transform="rotate(-1.2 600 315)">
+    <rect x="150" y="82" width="900" height="466" rx="8" fill="#fff6e3"/>
+    <rect x="150" y="82" width="900" height="466" rx="8" fill="none" stroke="#191512" stroke-width="7"/>
+    <rect x="176" y="108" width="848" height="414" rx="5" fill="none" stroke="#c9b48a" stroke-width="3" stroke-dasharray="14 10"/>
+    <text x="600" y="168" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="27" font-weight="700" letter-spacing="8" fill="#e63b2e">P O I D H · P R O O F R E C E I P T S</text>
+    <text x="600" y="282" text-anchor="middle" font-family="'Arial Narrow',Arial,sans-serif" font-size="128" font-weight="900" fill="#191512">WRAPPED <tspan fill="#ff8a1e">2026</tspan></text>
+    <text x="600" y="348" text-anchor="middle" font-family="Verdana,Geneva,sans-serif" font-size="31" fill="#4a3f30">Your year on poidh, developed like a camera roll 📸</text>
+    <text x="600" y="396" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="25" font-weight="700" fill="#2456e6">BOUNTIES · CLAIMS · WINS · ETH · ONE VERDICT</text>
+    <g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="23" font-weight="700">
+      <rect x="300" y="430" width="600" height="58" fill="#191512"/>
+      <text x="600" y="468" text-anchor="middle" fill="#fff6e3">pics or it didn't happen</text>
+    </g>
+  </g>
+  <!-- stamp -->
+  <g transform="rotate(-9 1010 470)">
+    <rect x="872" y="424" width="276" height="92" rx="12" fill="none" stroke="#e63b2e" stroke-width="6"/>
+    <rect x="886" y="436" width="248" height="68" rx="8" fill="none" stroke="#e63b2e" stroke-width="3"/>
+    <text x="1010" y="466" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="25" font-weight="900" letter-spacing="2" fill="#e63b2e">BOUNTY #1592</text>
+    <text x="1010" y="494" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="700" letter-spacing="3" fill="#e63b2e">BASE · poidh.xyz</text>
+  </g>
+  <text x="86" y="500" font-size="74">🎞️</text>
+  <text x="86" y="170" font-size="64">🏆</text>
+</svg>
