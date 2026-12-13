@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FARCASTER — The Movie | Official Fan Trailer (72s)</title>
+<meta name="description" content="A 72-second AI-made sci-fi trailer for FARCASTER, inspired by Dan Simmons' Hyperion: instantaneous portals between worlds, seven pilgrims, and the Shrike. Plays in your browser, exports to WebM.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04060d;color:#e8ecf6;font-family:Georgia,'Times New Roman',serif}
+.wrap{max-width:1060px;margin:0 auto;padding:22px 16px 60px}
+h1{letter-spacing:.42em;font-weight:400;text-align:center;margin:14px 0 2px;font-size:clamp(26px,5vw,46px)}
+.sub{text-align:center;color:#9fb0cf;letter-spacing:.18em;font-size:12px;text-transform:uppercase;margin-bottom:18px}
+.stage{position:relative;background:#000;border:1px solid #26345c;border-radius:14px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.65)}
+canvas{display:block;width:100%;aspect-ratio:16/9}
+.bar{height:6px;background:#141d38}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6ea8ff,#c9a7ff,#ffb86e)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+button{background:#101a36;color:#e8ecf6;border:1px solid #35508f;border-radius:999px;padding:10px 18px;font:inherit;font-size:15px;cursor:pointer}
+button:hover{background:#182650}button:disabled{opacity:.45;cursor:default}
+#play{background:linear-gradient(135deg,#274b9f,#6d3fb8);border:none;font-size:17px;padding:12px 26px}
+#clock{color:#9fb0cf;font-variant-numeric:tabular-nums}
+#vo{min-height:52px;text-align:center;font-size:clamp(17px,2.6vw,23px);font-style:italic;color:#f4e9d4;padding:8px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px}
+.card{background:#0a1122;border:1px solid #1e2c52;border-radius:12px;padding:16px}
+.card h3{margin:0 0 8px;letter-spacing:.14em;font-size:13px;text-transform:uppercase;color:#9fc0ff}
+.card p,.card li{color:#c6d2ea;font-size:15px;line-height:1.55}.card ul{margin:0;padding-left:18px}
+.small{color:#7f8fb3;font-size:13px;line-height:1.6}
+a{color:#9fc0ff}
+</style></head><body><div class="wrap">
+<h1>FARCASTER</h1><div class="sub">The Movie &middot; Official Fan Trailer &middot; 72 seconds</div>
+<div class="stage"><canvas id="c" width="1280" height="720"></canvas><div class="bar"><i id="prog"></i></div></div>
+<div id="vo">Press play. Sound on. One step is all it takes.</div>
+<div class="controls">
+<button id="play">&#9654; Play trailer</button>
+<button id="voice">Voiceover: off</button>
+<button id="export">Export WebM video</button>
+<span id="clock">0:00 / 1:12</span><span id="status" class="small"></span>
+</div>
+<div class="grid">
+<div class="card"><h3>The film</h3><p>Centuries from now, humanity does not travel between worlds. It <em>steps</em>. The farcaster network folds a thousand planets into one civilisation &mdash; a doorway in your house opens on an ocean moon, a desert capital, a forest that has never seen your sun.</p><p>Then the portals begin to close. And on Hyperion, the Time Tombs are opening, moving backwards through time, guarded by the Shrike: a creature of blades that lives outside the flow of years.</p></div>
+<div class="card"><h3>Seven pilgrims</h3><ul><li>A priest who carries a parasite that will not let him die</li><li>A soldier who loved a woman from the future</li><li>A poet who sold his soul for one true poem</li><li>A scholar carrying his daughter, ageing backwards</li><li>A detective hunting her own murderer</li><li>A consul with a secret that could end the Web</li><li>And one of them is not human at all</li></ul></div>
+<div class="card"><h3>About this trailer</h3><p>An original, AI-made fan trailer inspired by Dan Simmons&rsquo; <em>Hyperion</em> &mdash; every frame is drawn live by code in your browser, and the score (drones, braams, a rising choir) is synthesised in WebAudio. No footage, no stock, no downloads.</p><p>Use <strong>Export WebM</strong> to record the full 72 seconds as a shareable video file. This is an unofficial fan work, made to imagine the film &mdash; and to send people looking for the real Farcaster.</p></div>
+</div>
+<p class="small">FARCASTER &mdash; coming soon. Everywhere. Instantly. &middot; One step. Any world.</p>
+</div>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d'),W=1280,H=720,DUR=72;
+const voEl=document.getElementById('vo'),prog=document.getElementById('prog'),clock=document.getElementById('clock'),statusEl=document.getElementById('status');
+let playing=false,startT=0,raf=0,voiceOn=false,spoken=new Set(),exporting=false;
+// deterministic stars
+const stars=[];let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+for(let i=0;i<340;i++)stars.push({x:rnd()*W,y:rnd()*H,r:rnd()*1.7+.3,p:rnd()*6.28});
+const scenes=[
+ {t:0,vo:"In a world where distance died..."},
+ {t:7,vo:"...humanity built doorways between the stars."},
+ {t:15,vo:"A thousand worlds. One step apart."},
+ {t:23,vo:"Then the portals began to close."},
+ {t:31,vo:"Seven pilgrims. One forbidden planet."},
+ {t:39,vo:"The Time Tombs are opening. Backwards."},
+ {t:47,vo:"And something with blades is waiting outside of time."},
+ {t:55,vo:"One step. Any world."},
+ {t:62,vo:"FARCASTER."},
+ {t:67,vo:"Coming soon. Everywhere. Instantly."}
+];
+function fmt(s){return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,'0')}
+function lerp(a,b,k){return a+(b-a)*k}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function fade(t,a,b,c,d){return clamp((t-a)/(b-a),0,1)*clamp((d-t)/(d-c),0,1)}
+function bg(t,top,bot){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(1,bot);x.fillStyle=g;x.fillRect(0,0,W,H);
+ for(const s of stars){x.globalAlpha=.35+.65*Math.abs(Math.sin(t*.7+s.p));x.fillStyle='#dfe9ff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}x.globalAlpha=1}
+function planet(cx,cy,r,c1,c2){const g=x.createRadialGradient(cx-r*.4,cy-r*.4,r*.1,cx,cy,r);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
+ x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();x.globalAlpha=.16;x.fillStyle='#fff';
+ for(let i=0;i<5;i++){x.beginPath();x.ellipse(cx-r*.3+i*14,cy-r*.45+i*r*.24,r*.75,r*.1,-.25,0,7);x.fill()}x.restore();x.globalAlpha=1}
+function portal(cx,cy,r,t,hue){for(let i=0;i<4;i++){const rr=r*(1-i*.17),a=t*(.5+i*.22)*(i%2?-1:1);
+ x.save();x.translate(cx,cy);x.rotate(a);x.strokeStyle=`hsla(${hue+i*26},95%,${72-i*7}%,${.95-i*.16})`;x.lineWidth=5-i*.7;
+ x.setLineDash([rr*1.15,rr*.55]);x.beginPath();x.arc(0,0,rr,0,7);x.stroke();x.restore()}
+ const g=x.createRadialGradient(cx,cy,0,cx,cy,r*.8);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.35,`hsla(${hue},95%,70%,.55)`);g.addColorStop(1,'rgba(0,0,0,0)');
+ x.fillStyle=g;x.beginPath();x.arc(cx,cy,r*.8,0,7);x.fill()}
+function figure(cx,gy,h,col){x.fillStyle=col;x.strokeStyle=col;x.lineWidth=h*.09;x.lineCap='round';
+ x.beginPath();x.arc(cx,gy-h*.92,h*.11,0,7);x.fill();
+ x.beginPath();x.moveTo(cx,gy-h*.8);x.lineTo(cx,gy-h*.42);x.moveTo(cx,gy-h*.42);x.lineTo(cx-h*.16,gy);x.moveTo(cx,gy-h*.42);x.lineTo(cx+h*.18,gy);
+ x.moveTo(cx,gy-h*.72);x.lineTo(cx-h*.24,gy-h*.45);x.moveTo(cx,gy-h*.72);x.lineTo(cx+h*.24,gy-h*.5);x.stroke()}
+function shrike(cx,cy,s,t){x.save();x.translate(cx,cy);x.strokeStyle='#0a0d16';x.fillStyle='#0a0d16';x.lineWidth=7*s;x.lineCap='round';
+ // spiked body
+ x.beginPath();x.ellipse(0,0,44*s,86*s,0,0,7);x.fill();
+ for(let i=0;i<26;i++){const a=i/26*6.28,r1=58*s,r2=(105+38*Math.sin(i*2.7+t*2))*s;
+  x.beginPath();x.moveTo(Math.cos(a)*r1*.55,Math.sin(a)*r1);x.lineTo(Math.cos(a)*r2*.7,Math.sin(a)*r2);x.stroke()}
+ // long arms with blade fingers
+ for(const d of[-1,1]){x.beginPath();x.moveTo(d*34*s,-30*s);x.lineTo(d*118*s,66*s);x.stroke();
+  for(let f=0;f<4;f++){x.beginPath();x.moveTo(d*118*s,66*s);x.lineTo(d*(138+f*13)*s,(112+f*9)*s);x.stroke()}}
+ // head + red eyes
+ x.beginPath();x.ellipse(0,-104*s,30*s,38*s,0,0,7);x.fill();
+ x.fillStyle='#ff2a1e';x.shadowColor='#ff2a1e';x.shadowBlur=26;
+ for(const d of[-1,1]){x.beginPath();x.arc(d*12*s,-108*s,5.2*s,0,7);x.fill()}
+ x.restore()}
+function bigText(txt,y,size,alpha,spacing,col){x.save();x.globalAlpha=alpha;x.fillStyle=col||'#f2f5ff';x.textAlign='center';
+ x.font='400 '+size+'px Georgia,serif';try{x.letterSpacing=(spacing||0)+'px'}catch(e){}
+ x.shadowColor='rgba(120,170,255,.8)';x.shadowBlur=28;x.fillText(txt,W/2,y);x.restore()}
+function draw(t){
+ // scene windows
+ if(t<7){bg(t,'#02030a','#0a1030');const k=clamp(t/5,0,1);portal(W/2,H/2,60+230*k*k,t,222);
+  bigText('IN A WORLD WHERE DISTANCE DIED',H-92,30,fade(t,1,2.2,5.6,7),6)}
+ else if(t<15){const k=(t-7)/8;bg(t,'#050a24','#1b2a5e');planet(lerp(980,860,k),lerp(210,250,k),150,'#9fd0ff','#274b9f');
+  planet(240,520,74,'#ffd9a0','#9f5a27');portal(lerp(180,430,k),lerp(560,330,k),86,t,190);
+  figure(lerp(150,398,k),lerp(640,408,k),86,'#05070f');
+  bigText('DOORWAYS BETWEEN THE STARS',H-70,30,fade(t,8,9.2,13.6,15),6)}
+ else if(t<23){const k=(t-15)/8;bg(t,'#040818','#14224d');
+  const pts=[[210,190],[520,120],[850,190],[1080,330],[700,470],[360,500],[640,300]];
+  x.strokeStyle='rgba(140,190,255,.5)';x.lineWidth=2;
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){x.globalAlpha=.16+.3*Math.abs(Math.sin(t+i+j));x.beginPath();x.moveTo(...pts[i]);x.lineTo(...pts[j]);x.stroke()}
+  x.globalAlpha=1;pts.forEach((p,i)=>{planet(p[0],p[1],34+((i*13)%26),['#9fd0ff','#ffd9a0','#b7ffc9','#ffc2dd'][i%4],'#1c2c5e');portal(p[0],p[1],20,t+i*2,200+i*18)});
+  bigText('A THOUSAND WORLDS. ONE STEP APART.',H-66,30,fade(t,16,17.2,21.6,23),5)}
+ else if(t<31){const k=(t-23)/8;bg(t,'#0d0616','#2a1030');planet(640,330,215,'#c9a7ff','#3a1c66');
+  const open=1-clamp(k*1.25,0,1);portal(640,330,40+170*open,t,275);
+  if(k>.72){x.fillStyle='rgba(255,60,40,'+((k-.72)*2.4)+')';x.fillRect(0,0,W,H)}
+  bigText('THEN THE PORTALS BEGAN TO CLOSE',H-70,30,fade(t,24,25.2,29.6,31),5,'#ffd9d2')}
+ else if(t<39){const k=(t-31)/8;bg(t,'#1a0f08','#4a2410');planet(1080,150,92,'#ffe2b0','#a85a20');
+  x.fillStyle='#241108';x.beginPath();x.moveTo(0,H);for(let i=0;i<=16;i++)x.lineTo(i*W/16,H-120-70*Math.sin(i*1.7)-((i*37)%50));x.lineTo(W,H);x.fill();
+  // Time Tombs: dark monoliths
+  x.fillStyle='#0d0705';[[150,300,66,300],[270,250,52,350],[980,270,60,330]].forEach(m=>x.fillRect(m[0],m[1],m[2],m[3]));
+  for(let i=0;i<7;i++){const px=lerp(120,760,k)+i*64+Math.sin(t*3+i)*3;figure(px,618-(i%3)*10,104-i*4,'#050302')}
+  bigText('SEVEN PILGRIMS. ONE FORBIDDEN PLANET.',H-52,29,fade(t,32,33.2,37.6,39),4,'#ffe9cf')}
+ else if(t<47){const k=(t-39)/8;bg(t,'#060a18','#101c3d');
+  // backwards clock
+  x.save();x.translate(640,330);x.strokeStyle='rgba(180,205,255,.85)';x.lineWidth=5;x.beginPath();x.arc(0,0,215,0,7);x.stroke();
+  for(let i=0;i<12;i++){const a=i/12*6.28;x.beginPath();x.moveTo(Math.cos(a)*188,Math.sin(a)*188);x.lineTo(Math.cos(a)*210,Math.sin(a)*210);x.stroke()}
+  const ha=-t*.55,ma=-t*3.4;x.lineCap='round';
+  x.lineWidth=11;x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(ha)*118,Math.sin(ha)*118);x.stroke();
+  x.lineWidth=7;x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(ma)*178,Math.sin(ma)*178);x.stroke();x.restore();
+  portal(640,330,66+26*Math.sin(t*2),t,205);
+  bigText('THE TIME TOMBS ARE OPENING. BACKWARDS.',H-64,29,fade(t,40,41.2,45.6,47),4)}
+ else if(t<55){const k=(t-47)/8;bg(t,'#0a0410','#20082a');
+  const s=lerp(.55,1.25,k*k);shrike(640,360,s,t);
+  x.fillStyle='rgba(0,0,0,'+(.25+.2*Math.sin(t*9))+')';x.fillRect(0,0,W,54);x.fillRect(0,H-54,W,54);
+  bigText('SOMETHING WITH BLADES IS WAITING',H-84,30,fade(t,48.4,49.6,53.6,55),5,'#ffd2cc')}
+ else if(t<62){const cols=[['#06263d','#0e5a7a',195],['#3d2406','#a86a20',32],['#0a2e1c','#1e7a4a',140],['#2a0a3d','#6d3fb8',268]];
+  const idx=Math.min(3,Math.floor((t-55)/1.75)),c=cols[idx];bg(t,c[0],c[1]);planet(640,320,190,'#ffffff',c[1]);portal(640,320,150,t,c[2]);
+  bigText(idx%2?'ANY WORLD.':'ONE STEP.',H-86,52,fade(t,55+idx*1.75,55.4+idx*1.75,56.5+idx*1.75,56.9+idx*1.75),14)}
+ else{const k=clamp((t-62)/3,0,1);bg(t,'#02030a','#0a1030');portal(640,300,120+60*Math.sin(t*.8),t,222);
+  bigText('FARCASTER',392,96*k+10,clamp(k*1.4,0,1),26);
+  if(t>66.5)bigText('COMING SOON. EVERYWHERE. INSTANTLY.',486,27,fade(t,66.5,67.6,71.2,72),6,'#ffe9cf');
+  if(t>68.5)bigText('one step · any world',548,20,fade(t,68.5,69.4,71.4,72),4,'#9fb0cf')}
+ // letterbox + vignette
+ x.fillStyle='#000';x.fillRect(0,0,W,44);x.fillRect(0,H-44,W,44);
+ const v=x.createRadialGradient(640,360,320,640,360,820);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=v;x.fillRect(0,0,W,H);
+}
+// ---- WebAudio score ----
+let AC=null,master=null,audioDest=null;
+function audio(){if(AC)return;AC=new (window.AudioContext||window.webkitAudioContext)();
+ master=AC.createGain();master.gain.value=.8;master.connect(AC.destination);
+ audioDest=AC.createMediaStreamDestination();master.connect(audioDest)}
+function tone(f0,f1,at,dur,type,g){const o=AC.createOscillator(),gn=AC.createGain();o.type=type;
+ o.frequency.setValueAtTime(f0,at);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),at+dur);
+ gn.gain.setValueAtTime(0,at);gn.gain.linearRampToValueAtTime(g,at+Math.min(.4,dur*.2));gn.gain.exponentialRampToValueAtTime(.0001,at+dur);
+ o.connect(gn);gn.connect(master);o.start(at);o.stop(at+dur+.1)}
+function noise(at,dur,g,fq){const len=AC.sampleRate*dur,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);
+ for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+ const src=AC.createBufferSource();src.buffer=buf;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=fq;
+ const gn=AC.createGain();gn.gain.value=g;src.connect(f);f.connect(gn);gn.connect(master);src.start(at)}
+function score(){audio();const t0=AC.currentTime+.05;
+ tone(55,55,t0,72,'sine',.16);tone(82.4,82.4,t0,72,'sine',.07);            // drone
+ [7,15,23,31,39,47,55,62].forEach(s=>{tone(110,38,t0+s,2.6,'sawtooth',.20);noise(t0+s,2.2,.16,420)}); // braams
+ tone(220,1760,t0+52,9,'sawtooth',.035);                                    // riser
+ [55,58,61,64,67].forEach((s,i)=>{[261.6,329.6,392,523.3].forEach(f=>tone(f*(1+i*.0),f,t0+s,4.6,'triangle',.028))}); // choir swells
+ for(let s=39;s<55;s+=1.0)tone(64,40,t0+s,.32,'sine',.30);                    // heartbeat
+ tone(130.8,130.8,t0+62,9,'triangle',.10);tone(196,196,t0+62,9,'triangle',.08);tone(261.6,261.6,t0+62,9,'triangle',.07);
+}
+function speak(txt){if(!voiceOn||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(txt);u.rate=.88;u.pitch=.7;speechSynthesis.speak(u)}
+function tick(now){if(!playing)return;const t=(now-startT)/1000;
+ if(t>=DUR){draw(DUR-.01);stop(true);return}
+ draw(t);prog.style.width=(t/DUR*100)+'%';clock.textContent=fmt(t)+' / 1:12';
+ let cur=scenes[0];for(const s of scenes)if(t>=s.t)cur=s;
+ if(voEl.textContent!==cur.vo){voEl.textContent=cur.vo;if(!spoken.has(cur.t)){spoken.add(cur.t);speak(cur.vo)}}
+ raf=requestAnimationFrame(tick)}
+function stop(done){playing=false;cancelAnimationFrame(raf);document.getElementById('play').innerHTML='&#9654; Play trailer';
+ if(done){prog.style.width='100%';clock.textContent='1:12 / 1:12';voEl.textContent='FARCASTER — coming soon. Everywhere. Instantly.';statusEl.textContent='Trailer finished.'}
+ if(exporting&&window._rec&&window._rec.state!=='inactive')window._rec.stop()}
+function play(){audio();AC.resume();spoken=new Set();playing=true;startT=performance.now();
+ document.getElementById('play').innerHTML='&#10073;&#10073; Restart';score();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+document.getElementById('play').onclick=play;
+document.getElementById('voice').onclick=e=>{voiceOn=!voiceOn;e.target.textContent='Voiceover: '+(voiceOn?'on':'off');if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel()};
+document.getElementById('export').onclick=()=>{
+ if(!window.MediaRecorder||!cv.captureStream){statusEl.textContent='Export not supported in this browser — play it here instead.';return}
+ audio();const stream=new MediaStream([...cv.captureStream(30).getVideoTracks(),...audioDest.stream.getAudioTracks()]);
+ const rec=new MediaRecorder(stream,{mimeType:MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')?'video/webm;codecs=vp9,opus':'video/webm'});
+ const chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
+ rec.onstop=()=>{exporting=false;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));
+  a.download='farcaster-the-movie-trailer.webm';a.click();statusEl.textContent='WebM exported — share it anywhere.'};
+ window._rec=rec;exporting=true;statusEl.textContent='Recording the full 72s trailer…';rec.start(500);play()};
+draw(3.2);
+</script></body></html>
