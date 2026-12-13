@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Pic? It's Fan Fiction — a poidh meme</title>
+<meta name="description" content="An original poidh meme: a legendary group-chat claim meets an empty photo frame. No pic? It's fan fiction.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --ink:#141414; --paper:#fff7df; --yellow:#ffd21f; --red:#e63229;
+    --blue:#2b6cff; --chat:#dcf8c6;
+  }
+  html,body{height:100%}
+  body{
+    font-family:"Arial Black",Arial,Helvetica,sans-serif;
+    background:
+      radial-gradient(circle at 88% 8%, rgba(255,210,31,.55) 0 9rem, transparent 9.2rem),
+      radial-gradient(circle at 6% 92%, rgba(43,108,255,.35) 0 11rem, transparent 11.2rem),
+      repeating-linear-gradient(-45deg,#191919 0 26px,#151515 26px 52px);
+    color:var(--paper);
+    overflow:hidden;
+  }
+  .meme{
+    min-height:100svh; width:100%;
+    display:flex; flex-direction:column; justify-content:space-between;
+    padding:clamp(14px,3vmin,34px) clamp(16px,4vmin,48px);
+    gap:clamp(8px,2vmin,22px);
+  }
+  /* ---------- top: the claim ---------- */
+  .top{display:flex; align-items:flex-start; justify-content:space-between; gap:4vmin}
+  .chat{max-width:min(680px,62vw)}
+  .meta{
+    font-family:Arial,Helvetica,sans-serif; font-weight:700; letter-spacing:.14em;
+    font-size:clamp(10px,1.6vmin,15px); color:#cfcfcf; text-transform:uppercase;
+    margin:0 0 10px 6px;
+  }
+  .meta b{color:var(--yellow)}
+  .bubble{
+    position:relative; background:var(--chat); color:var(--ink);
+    border:4px solid var(--ink); border-radius:26px;
+    box-shadow:8px 8px 0 var(--ink);
+    padding:clamp(14px,2.6vmin,28px) clamp(16px,3vmin,32px);
+    font-size:clamp(19px,3.6vmin,40px); line-height:1.16; letter-spacing:-.01em;
+    transform:rotate(-1.2deg);
+  }
+  .bubble::after{
+    content:""; position:absolute; left:44px; bottom:-22px; width:34px; height:34px;
+    background:var(--chat); border-right:4px solid var(--ink); border-bottom:4px solid var(--ink);
+    transform:rotate(48deg) skew(12deg,12deg); border-bottom-right-radius:8px;
+  }
+  .bubble .trust{color:var(--red); white-space:nowrap}
+  .bubble .ticks{
+    display:block; text-align:right; margin-top:8px;
+    font-family:Arial,Helvetica,sans-serif; font-weight:700;
+    font-size:clamp(11px,1.7vmin,16px); color:#3f7d2c; letter-spacing:.06em;
+  }
+  /* ---------- the empty proof ---------- */
+  .proof{flex:none; text-align:center; transform:rotate(3deg); margin-top:6px}
+  .polaroid{
+    background:#fff; color:var(--ink); border:4px solid var(--ink);
+    box-shadow:10px 10px 0 rgba(0,0,0,.85);
+    padding:14px 14px 10px; width:clamp(190px,30vmin,330px);
+    position:relative;
+  }
+  .polaroid::before{ /* tape */
+    content:""; position:absolute; top:-16px; left:50%; width:96px; height:28px;
+    transform:translateX(-50%) rotate(-4deg);
+    background:rgba(255,230,140,.85); border-left:2px dashed rgba(0,0,0,.25); border-right:2px dashed rgba(0,0,0,.25);
+  }
+  .frame{
+    aspect-ratio:1/1; display:grid; place-items:center; position:relative;
+    background:
+      repeating-linear-gradient(45deg,#f1f1f1 0 14px,#e4e4e4 14px 28px);
+    border:3px dashed #9a9a9a;
+  }
+  .frame .q{
+    font-size:clamp(74px,14vmin,150px); line-height:1; color:#b9b9b9;
+    -webkit-text-stroke:3px #8c8c8c; transform:rotate(-6deg);
+  }
+  .frame .cam{
+    position:absolute; bottom:12px; right:12px; width:52px; height:38px;
+    border:4px solid #8c8c8c; border-radius:8px; background:#fafafa;
+  }
+  .frame .cam::before{
+    content:""; position:absolute; top:-13px; left:8px; width:18px; height:9px;
+    border:4px solid #8c8c8c; border-bottom:none; border-radius:5px 5px 0 0; background:#fafafa;
+  }
+  .frame .cam::after{
+    content:""; position:absolute; inset:0; margin:auto; width:17px; height:17px;
+    border:4px solid #8c8c8c; border-radius:50%;
+  }
+  .frame .slash{
+    position:absolute; width:118%; height:9px; background:var(--red);
+    transform:rotate(-32deg); border-radius:99px; opacity:.92;
+  }
+  .caption{
+    font-family:"Comic Sans MS","Segoe Print",cursive; font-weight:700;
+    font-size:clamp(15px,2.4vmin,24px); padding:10px 2px 4px; color:#333;
+  }
+  /* ---------- punchline ---------- */
+  .punch{position:relative; text-align:center}
+  h1{
+    text-transform:uppercase; line-height:.92; letter-spacing:-.015em;
+    font-size:clamp(44px,11.5vmin,138px);
+    text-shadow:6px 6px 0 var(--ink);
+  }
+  h1 .no{color:var(--yellow)}
+  h1 .fic{
+    color:#fff;
+    background:var(--red); padding:0 .14em; display:inline-block; transform:rotate(-1.4deg);
+    box-shadow:7px 7px 0 var(--ink); text-shadow:none;
+  }
+  .stamp{
+    position:absolute; right:clamp(0px,4vw,70px); top:-.4em;
+    transform:rotate(11deg);
+    border:5px solid var(--red); border-radius:10px; color:var(--red);
+    background:rgba(20,20,20,.55);
+    padding:.18em .5em; font-size:clamp(15px,3vmin,32px); letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  footer{
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+    font-family:Arial,Helvetica,sans-serif; font-weight:700;
+    font-size:clamp(11px,1.9vmin,18px); letter-spacing:.1em; text-transform:uppercase; color:#d8d8d8;
+  }
+  footer .brand{color:var(--ink); background:var(--yellow); padding:.32em .7em; border:3px solid var(--ink); box-shadow:4px 4px 0 var(--ink); transform:rotate(-1deg)}
+  @media (max-width:680px){
+    body{overflow:auto}
+    .top{flex-direction:column; align-items:center}
+    .chat{max-width:100%}
+    .stamp{position:static; display:inline-block; margin-bottom:12px}
+    footer{flex-direction:column; text-align:center}
+  }
+</style>
+</head>
+<body>
+<main class="meme" aria-label="Meme: a friend makes a huge claim in the group chat, but the photo frame is empty. No pic? It's fan fiction.">
+  <section class="top">
+    <div class="chat">
+      <p class="meta">Group chat · 2:47 AM · <b>Legendary_claims_only</b></p>
+      <div class="bubble">
+        bro I ran a marathon before sunrise, caught a fish <u>THIS</u> big, and touched grass. <span class="trust">trust me.</span>
+        <span class="ticks">2:47 AM ✓✓</span>
+      </div>
+    </div>
+
+    <figure class="proof">
+      <div class="polaroid">
+        <div class="frame" aria-hidden="true">
+          <span class="q">?</span>
+          <span class="slash"></span>
+          <span class="cam"></span>
+        </div>
+        <figcaption class="caption">the pic:</figcaption>
+      </div>
+    </figure>
+  </section>
+
+  <section class="punch">
+    <div class="stamp">Didn't happen</div>
+    <h1><span class="no">No pic?</span><br>It's <span class="fic">fan fiction.</span></h1>
+  </section>
+
+  <footer>
+    <span class="brand">poidh</span>
+    <span>Pics or it didn't happen</span>
+    <span>Proof &gt; promises</span>
+  </footer>
+</main>
+</body>
+</html>

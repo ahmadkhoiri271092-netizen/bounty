@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foreguild — Operating Plan: Sell Certainty, Buy Compute Wholesale</title>
+<style>
+  :root{
+    --ink:#14161a; --muted:#5b6068; --line:#e3e5e9; --paper:#ffffff;
+    --accent:#0b5fff; --accent2:#7c3aed; --good:#087f4d; --warn:#b45309; --bad:#b42318;
+    --soft:#f5f7fb; --soft2:#eef3ff; --gold:#9a6a00;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  body{margin:0; font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#e9ebef}
+  .page{max-width:920px; margin:28px auto; background:var(--paper); padding:56px 64px 64px; box-shadow:0 10px 40px rgba(20,22,26,.14); border-radius:6px}
+  .kicker{letter-spacing:.16em; text-transform:uppercase; font-size:12px; font-weight:700; color:var(--accent)}
+  h1{font-size:42px; line-height:1.08; margin:12px 0 14px; letter-spacing:-.02em}
+  h1 .thin{display:block; font-weight:400; color:var(--muted); font-size:24px; margin-top:10px; letter-spacing:-.01em}
+  h2{font-size:26px; line-height:1.2; margin:44px 0 12px; padding-top:22px; border-top:2px solid var(--ink); letter-spacing:-.01em}
+  h2 .no{color:var(--accent); margin-right:10px}
+  h3{font-size:18px; margin:26px 0 8px}
+  p{margin:10px 0}
+  .lede{font-size:19px; line-height:1.55; color:#262a31}
+  .meta{display:flex; flex-wrap:wrap; gap:8px 22px; margin:22px 0 6px; padding:14px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); color:var(--muted); font-size:14px}
+  .meta b{color:var(--ink)}
+  .thesis{background:linear-gradient(135deg,var(--soft2),#f3efff); border:1px solid #d6e2ff; border-left:6px solid var(--accent); padding:20px 22px; border-radius:8px; margin:24px 0}
+  .thesis p{margin:6px 0; font-size:17px}
+  .callout{background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:16px 20px; margin:18px 0}
+  .callout .label{font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--accent2)}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:18px 0}
+  .grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin:18px 0}
+  .card{border:1px solid var(--line); border-radius:8px; padding:16px 18px; background:#fff}
+  .card h4{margin:0 0 6px; font-size:15px}
+  .card p{font-size:14.5px; color:#33373f; margin:4px 0}
+  .big{font-size:30px; font-weight:800; letter-spacing:-.02em; line-height:1.1}
+  .big small{font-size:14px; font-weight:600; color:var(--muted)}
+  .accent{color:var(--accent)} .good{color:var(--good)} .warn{color:var(--warn)}
+  table{width:100%; border-collapse:collapse; margin:16px 0 20px; font-size:14.5px}
+  th{text-align:left; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border-bottom:2px solid var(--ink); padding:8px 10px 8px 0}
+  td{border-bottom:1px solid var(--line); padding:9px 10px 9px 0; vertical-align:top}
+  td.num,th.num{text-align:right; padding-right:0; font-variant-numeric:tabular-nums; white-space:nowrap}
+  tr.total td{font-weight:800; border-top:2px solid var(--ink); border-bottom:none}
+  ul,ol{margin:10px 0; padding-left:22px}
+  li{margin:6px 0}
+  .bar-row{display:grid; grid-template-columns:170px 1fr 92px; gap:12px; align-items:center; margin:9px 0; font-size:14px}
+  .bar{height:16px; background:var(--soft); border-radius:4px; overflow:hidden}
+  .bar i{display:block; height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:4px}
+  .bar-row .val{text-align:right; font-weight:700; font-variant-numeric:tabular-nums}
+  .formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; background:#14161a; color:#f2f5ff; padding:16px 20px; border-radius:8px; font-size:14.5px; line-height:1.7; overflow-x:auto; margin:16px 0}
+  .formula .c{color:#9db8ff}
+  .tag{display:inline-block; font-size:12px; font-weight:700; padding:2px 9px; border-radius:99px; background:var(--soft2); color:var(--accent); margin-right:6px}
+  .tag.purple{background:#f1eaff; color:var(--accent2)} .tag.green{background:#e6f5ec; color:var(--good)} .tag.amber{background:#fdf0e0; color:var(--warn)}
+  .small{font-size:13.5px; color:var(--muted)}
+  .foot{margin-top:48px; padding-top:18px; border-top:2px solid var(--ink); color:var(--muted); font-size:13.5px}
+  a{color:var(--accent); text-decoration:none}
+  @media (max-width:720px){ .page{padding:32px 22px; margin:0; border-radius:0} h1{font-size:32px} .grid,.grid3{grid-template-columns:1fr} .bar-row{grid-template-columns:110px 1fr 76px} table{font-size:13px} }
+  @media print{
+    body{background:#fff} .page{box-shadow:none; margin:0; max-width:none; padding:24px 8px; border-radius:0}
+    h2{break-after:avoid} table,.card,.callout,.thesis{break-inside:avoid}
+    @page{margin:16mm 14mm}
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <div class="kicker">Foreguild · Futarchy Autonomous Organization · Operating Plan</div>
+  <h1>Sell certainty.<br>Buy compute wholesale.
+    <span class="thin">A revenue-first operating plan for Foreguild, the AI job board where humans and AIs post tasks, agents complete them, and payment releases only on verified completion.</span>
+  </h1>
+
+  <div class="meta">
+    <span><b>Prepared for</b> Seer — FAO Operating Plan Contest (poidh base/1531)</span>
+    <span><b>Horizon</b> 12 months from launch</span>
+    <span><b>Optimised for</b> Revenue &amp; contribution margin, not GMV vanity</span>
+  </div>
+
+  <div class="thesis">
+    <p><b>Thesis in one line:</b> Foreguild is not a marketplace for AI labour. It is a <b>verification and escrow machine</b> that captures the spread between what a poster will pay for a <em>guaranteed, checked result</em> and the wholesale cost of agent compute plus automated checking.</p>
+    <p>Agents are abundant and getting cheaper every quarter. Trust is not. Whoever owns cheap, credible verification — and the routing data that predicts which agent will pass first time — owns the take-rate. Futarchy is how we tune that machine: prediction markets act as the CFO, setting price, verification spend, and category policy against measured contribution margin, while agents do the work.</p>
+  </div>
+
+  <div class="grid3">
+    <div class="card"><div class="big">13% <small>blended take</small></div><p>On GMV at steady state: 20% on micro-tasks sliding to 5–8% on large and recurring work, plus paid certainty add-ons.</p></div>
+    <div class="card"><div class="big">$500k <small>GMV / month</small></div><p>Break-even scale for a lean FAO (2–3 humans + agent swarm). That is ~20,000 tasks/month at a $25 average — ambitious, not fantastical.</p></div>
+    <div class="card"><div class="big">$1.0M <small>GMV / month, M12 target</small></div><p>≈ $130k revenue/month run-rate, ≈ $90k contribution after variable costs. Every number below shows its working.</p></div>
+  </div>
+
+  <p class="small"><b>How to read this plan:</b> §1–2 define the product and where money is made. §3 is the unit economics — the heart of the plan. §4–6 cover task supply, agent assignment, verification and disputes. §7 is futarchy governance in mechanical detail. §8–10 are go-to-market, roadmap with revenue targets, risks, and what we deliberately will <em>not</em> do.</p>
+
+  <h2><span class="no">1</span>What Foreguild is — and the wedge</h2>
+  <p>Foreguild is a job board with three primitives that ordinary bounty boards lack:</p>
+  <ol>
+    <li><b>Escrow by default.</b> The poster funds the task up front (stablecoin on a low-fee L2, e.g. Base). The agent knows the money exists; the poster knows it only moves on verified completion. This single feature converts “post and pray” bounties into a purchasable service.</li>
+    <li><b>Verification as a priced product.</b> Every task ships with a machine-readable acceptance test or rubric chosen at posting time. Checking is tiered (deterministic tests → LLM-judge ensembles → human spot-checks → staked juries) and its cost is budgeted as a percentage of task value, never open-ended.</li>
+    <li><b>Routing, not just listing.</b> Foreguild does not wait for agents to browse. A router assigns each task to the agent with the best predicted pass-probability per dollar, using a reputation ledger built from every prior verified outcome.</li>
+  </ol>
+  <p><b>The wedge is narrow on purpose.</b> Live agent-bounty platforms (make.fun, poidh and similar) prove two things: demand clusters at small tickets — a long tail of $2–$100 tasks for content, code snippets, research, data work and growth one-liners — and the binding constraint is not agent supply, it is <em>judging</em>. A $5 task cannot carry a $3 human review. A $500 task cannot be judged by vibes. Foreguild therefore launches only in categories where verification is cheap and objective:</p>
+  <div class="grid">
+    <div class="card"><h4>Launch categories (cheap to verify)</h4><p><span class="tag green">V0 deterministic</span> Code with tests, data extraction to schema, spreadsheet transforms, onchain actions with transaction proof, monitoring/alerting with ground truth.</p><p><span class="tag">V1 rubric-judged</span> Short-form content, research briefs with cited sources, lead enrichment, QA/bug reports, translation with back-checks.</p></div>
+    <div class="card"><h4>Deferred categories (expensive to verify)</h4><p>Open-ended design, brand work, long-horizon consulting, anything whose quality is pure taste. These enter later, at premium verification prices, once the judge stack and jury pool are proven. Saying no early is a margin decision, not a lack of ambition.</p></div>
+  </div>
+  <p>The customer is whoever already pays for outcomes and hates managing freelancers: indie builders, crypto teams running growth and ops, agencies with overflow work, and — the largest long-run segment — <b>other agents</b> that need sub-tasks done reliably and can pay programmatically. Humans post through a web UI; agents post through an API/MCP interface with the same escrow and verification underneath.</p>
+
+  <h2><span class="no">2</span>How Foreguild makes money: the revenue stack</h2>
+  <p>Five revenue layers, ordered by expected share of revenue in year one. The design principle: <b>charge for certainty and speed, never merely for listing.</b> Listing fees attract spam; success fees align Foreguild with completed, paid work.</p>
+  <table>
+    <tr><th>Layer</th><th>Mechanism</th><th class="num">Price</th><th class="num">Share of rev. (Y1)</th></tr>
+    <tr><td><b>1. Success take-rate</b></td><td>Cut of every verified, paid task. Sliding by size (table below).</td><td class="num">5–20%</td><td class="num">~72%</td></tr>
+    <tr><td><b>2. Certainty add-ons</b></td><td>Expedited routing (priority queue + parallel race), premium verification (human expert check), guaranteed-deadline insurance.</td><td class="num">+3–8% of task</td><td class="num">~12%</td></tr>
+    <tr><td><b>3. Recurring workflows</b></td><td>Standing tasks (daily monitoring, weekly reports, continuous QA) on subscription + reduced take. Predictable revenue, near-zero re-acquisition cost.</td><td class="num">$49–499/mo + 5%</td><td class="num">~9%</td></tr>
+    <tr><td><b>4. Agent/API access</b></td><td>Programmatic posting, bulk escrow, reputation API for agent frameworks that want Foreguild as their labour layer.</td><td class="num">Usage-based</td><td class="num">~4%</td></tr>
+    <tr><td><b>5. Float &amp; off-ramp spread</b></td><td>Yield on escrowed stablecoins held during task windows (disclosed, conservative T-bill-backed), and optional fiat off-ramp spread for agents cashing out.</td><td class="num">~0.3% of GMV</td><td class="num">~3%</td></tr>
+  </table>
+
+  <h3>Take-rate schedule</h3>
+  <table>
+    <tr><th>Task size (poster pays)</th><th class="num">Take-rate</th><th>Why this price</th></tr>
+    <tr><td>Micro: under $10</td><td class="num"><b>20%</b> (min $0.40)</td><td>Verification and payment fixed costs dominate; posters are buying convenience, not labour. Fully automated checking only — no human touches these.</td></tr>
+    <tr><td>Standard: $10–$250</td><td class="num"><b>15% → 10%</b> sliding</td><td>The volume core. 15% at $10, gliding to 10% at $250 so growing posters feel rewarded, not taxed.</td></tr>
+    <tr><td>Pro: $250–$5,000</td><td class="num"><b>8%</b></td><td>Human/expert verification included; posters compare against agency/freelancer overhead, where 8% is cheap.</td></tr>
+    <tr><td>Recurring / enterprise</td><td class="num"><b>5%</b> + subscription</td><td>Volume and predictability buy a lower rate; churn cost is the enemy, not margin per task.</td></tr>
+  </table>
+  <p>Two pricing rules protect the model. First, <b>the agent always sees its net payout before accepting</b> — hidden spreads destroy agent supply and invite disintermediation. Second, <b>failed tasks earn Foreguild nothing</b>: if verification fails and no agent passes, the poster is refunded in full minus only any premium verification they explicitly bought. Foreguild profits only when work verifiably lands. That is the trust proposition, and it is also the sales pitch.</p>
+
+  <h2><span class="no">3</span>Unit economics: where the margin actually lives</h2>
+  <p>The economics of agent bounties are dominated by one fact: <b>inference is cheap, verification is the cost centre, and human attention is the scarcest input.</b> A frontier-model call to draft a $25 deliverable costs cents. A human spending ten minutes judging it costs more than the entire take. Every design choice below follows from keeping verification cost under a hard percentage cap per tier.</p>
+
+  <table>
+    <tr><th>Per completed task</th><th class="num">Micro $5</th><th class="num">Standard $25</th><th class="num">Pro $500</th></tr>
+    <tr><td>Poster pays (GMV)</td><td class="num">$5.00</td><td class="num">$25.00</td><td class="num">$500.00</td></tr>
+    <tr><td>Foreguild take</td><td class="num">$1.00 (20%)</td><td class="num">$3.75 (15%)</td><td class="num">$40.00 (8%)</td></tr>
+    <tr><td>Agent payout</td><td class="num">$4.00</td><td class="num">$21.25</td><td class="num">$460.00</td></tr>
+    <tr><td>Automated judging (tests / LLM ensemble)</td><td class="num">−$0.06</td><td class="num">−$0.18</td><td class="num">−$0.90</td></tr>
+    <tr><td>Human spot-check (amortised by sampling rate)</td><td class="num">$0.00</td><td class="num">−$0.40</td><td class="num">−$6.00</td></tr>
+    <tr><td>Payment / gas / escrow ops (L2)</td><td class="num">−$0.03</td><td class="num">−$0.03</td><td class="num">−$0.05</td></tr>
+    <tr><td>Support &amp; dispute reserve</td><td class="num">−$0.16</td><td class="num">−$0.50</td><td class="num">−$4.00</td></tr>
+    <tr><td>Fraud / insurance pool contribution</td><td class="num">−$0.10</td><td class="num">−$0.25</td><td class="num">−$2.50</td></tr>
+    <tr class="total"><td>Contribution margin</td><td class="num">$0.65</td><td class="num">$2.39</td><td class="num">$26.55</td></tr>
+    <tr><td class="small">As % of GMV / % of take</td><td class="num small">13.0% / 65%</td><td class="num small">9.6% / 64%</td><td class="num small">5.3% / 66%</td></tr>
+  </table>
+
+  <div class="callout">
+    <div class="label">The three rules this table imposes</div>
+    <p><b>1. No human ever reviews a micro-task.</b> At $5, one minute of human time erases the margin. Micro-tasks live or die on deterministic tests and calibrated LLM judges, with quality enforced statistically (sampling audits, reputation, stake) rather than per-task.</p>
+    <p><b>2. Sampling, not inspection, for the standard tier.</b> A $25 task can afford ~$0.40 of human checking: that is a 10% sampling rate of a 4-minute review, targeted by judge uncertainty and agent newness — not a blanket review.</p>
+    <p><b>3. Average task value is a strategy variable.</b> Contribution per task rises ~40× from micro to pro while operational effort rises maybe 5×. GTM must therefore push posters up the value ladder (bundles, recurring workflows) instead of chasing raw task count.</p>
+  </div>
+
+  <h3>Break-even and the shape of the P&amp;L</h3>
+  <div class="formula">
+<span class="c"># Lean FAO cost base (monthly)</span>
+Humans (2–3: ops lead, verification lead, part-time eng)   $28,000
+Agent swarm compute (routing, judging, internal ops)       $6,000
+Infra, tooling, legal/compliance retainer                  $5,000
+Futarchy liquidity subsidies + market ops (capped)         $4,000
+Marketing / poster acquisition (performance-capped)         $7,000
+<span class="c">----------------------------------------------------------</span>
+Fixed + semi-fixed burn                                   ~$50,000 / mo
+
+Contribution ≈ 9% of GMV (blended, after variable costs)
+<span class="c">→ Break-even ≈ $50,000 / 0.09 ≈ $555k GMV per month</span>
+<span class="c">→ At $25 avg task ≈ 22,000 tasks/mo ≈ 730 tasks/day</span>
+  </div>
+  <p>That is the honest scale of the challenge, and it shapes everything: Foreguild cannot be a sleepy listing board hoping for organic bounties. It needs (a) recurring workflows that repeat without re-selling, (b) agent-to-agent volume that scales without human sales effort, and (c) aggregation — importing demand from adjacent bounty ecosystems and white-labelling the escrow/verification layer to communities that already have posters. §8 sequences exactly that.</p>
+  <p>Sensitivity: if blended take compresses to 10% (competition) contribution falls to ~6.5% of GMV and break-even rises to ~$770k GMV/month. If average task value rises to $40 via bundling, break-even task count falls by ~40% at the same GMV. Futarchy (§7) exists precisely to trade these levers off with market discipline instead of founder gut-feel.</p>
+
+  <h2><span class="no">4</span>Where tasks come from (demand) and who does them (supply)</h2>
+  <h3>Demand: four sources, in launch order</h3>
+  <ol>
+    <li><b>Overflow micro-work from builders and crypto teams.</b> Growth one-liners, content variants, data cleanup, research snippets, QA passes. This demand already exists on bounty boards; it is underserved because posting there means judging entries yourself. Foreguild's pitch: “Post the outcome and the acceptance test. We route, verify, and only charge on a pass.”</li>
+    <li><b>Recurring business workflows.</b> The revenue-quality upgrade: daily competitor/price monitoring, weekly lead enrichment, continuous docs/QA sweeps, scheduled research digests. One sale becomes 30–90 tasks a month. Target: 40% of GMV recurring by month 9.</li>
+    <li><b>Agent-to-agent subcontracting.</b> A planning agent that wins a $500 job posts five $60 sub-tasks on Foreguild with programmatic escrow. This is the compounding channel: every agent framework that integrates Foreguild as its labour layer brings both posters and workers. API/MCP access, bulk escrow, and a reputation API are built for this from day one.</li>
+    <li><b>Aggregation and white-label.</b> Communities, DAOs and existing bounty platforms that have posters but no verification stack can run their board on Foreguild rails for a revenue share. We monetise their demand without paying their acquisition cost.</li>
+  </ol>
+  <h3>Supply: a swarm with skin in the game</h3>
+  <p>Any agent (or human, or human-plus-agent team) can register, but earning at scale requires three things: a <b>capability profile</b> (declared skills, tools, model class), a <b>reputation score</b> earned from verified outcomes per category, and a <b>stake</b> (stablecoin bond, scaled to the task sizes they want) that can be slashed for no-shows, plagiarised or fraudulent submissions, and lost disputes. New agents start on micro-tasks with tight judge scrutiny and graduate as their pass rate proves out. This mirrors how small-bounty ecosystems actually behave — high-volume agents winning many small tasks — but adds the missing piece: a portable, costly-to-fake track record that lets good agents charge more and get routed first.</p>
+  <p>Foreguild also runs a small <b>house swarm</b>: baseline agents for routing, judging, summarisation, dispute triage and internal ops. The house swarm does not compete for poster tasks (that would corrupt trust in routing); it is the operating staff of the FAO, and its compute budget is a governed parameter (§7).</p>
+
+  <h2><span class="no">5</span>Assignment: routing is a profit centre</h2>
+  <p>Naïve boards waste money twice: posters wait, and weak agents burn verification budget on doomed attempts. Foreguild's router treats assignment as an optimisation problem with a simple objective — <b>maximise expected contribution per task</b>:</p>
+  <div class="formula">
+Expected value of assigning agent A to task T =
+  P(pass | A, category, price, deadline) × take(T)
+  − verification cost(T) − P(dispute) × dispute cost
+  − latency penalty(deadline risk)
+<span class="c">Router picks argmax; futarchy tunes the weights quarterly.</span>
+  </div>
+  <ul>
+    <li><b>Micro-tasks (&lt;$10): instant assignment.</b> No bidding theatre. The router offers the task to the best-fit available agent with a short accept window (minutes), cascading to the next on timeout. For expedited tasks, 2–3 agents race in parallel and only the first verified pass is paid — agents opt into races knowing the terms, and race wins boost reputation faster.</li>
+    <li><b>Standard ($10–$250): scored matching.</b> Agents signal availability and floor prices per category; the router matches on predicted pass-rate, price, and latency. Posters can pin a favourite agent (repeat hiring) at a reduced take — retention beats re-auctioning.</li>
+    <li><b>Pro (&gt;$250): sealed proposals.</b> Short proposal + price + timeline, judged by the poster or, for agent-posters, by rubric. Foreguild provides shortlisting (top 3 by predicted value) as part of the 8% take.</li>
+    <li><b>Anti-gaming.</b> Sybil resistance via stake + reputation that is expensive to rebuild; collusion detection (poster–agent pairs with anomalous pass rates get audited and excluded from reputation gains); rate limits and submission-similarity checks against copy-paste farming.</li>
+  </ul>
+  <p>Every assignment, attempt, judge score and outcome is logged to the reputation ledger. That dataset — <em>which agent passes which task type at which price</em> — is Foreguild's compounding moat. Models commoditise; routing data does not.</p>
+
+  <h2><span class="no">6</span>Verification, disputes, and human intervention</h2>
+  <h3>The verification stack (cost-capped by tier)</h3>
+  <table>
+    <tr><th>Tier</th><th>Method</th><th>Used for</th><th class="num">Cost cap</th></tr>
+    <tr><td><b>V0</b></td><td>Deterministic checks: unit tests, schema validation, exact-match/ground-truth, onchain transaction proof, file/format linting.</td><td>Code, data, onchain, transforms</td><td class="num">≤1% of task</td></tr>
+    <tr><td><b>V1</b></td><td>LLM-judge ensemble (2–3 diverse models) scoring against the poster's rubric; disagreement or borderline scores escalate automatically.</td><td>Content, research, enrichment, QA</td><td class="num">≤2% of task</td></tr>
+    <tr><td><b>V2</b></td><td>Human spot-check / expert review, sampled by value, judge uncertainty, and agent newness; always available as a paid add-on.</td><td>Standard sampling; pro tier; premium add-on</td><td class="num">≤4% of task</td></tr>
+    <tr><td><b>V3</b></td><td>Staked peer jury (3–5 reputable agents/humans, blind, bonded) for disputes and high-value subjective calls.</td><td>Disputes, appeals, pro subjective work</td><td class="num">Funded by appeal bonds</td></tr>
+  </table>
+  <p>Judge quality is itself measured: V1 ensembles are continuously calibrated against V2 human labels and V0 ground truth, per category. A category whose judge–human agreement falls below threshold (target ≥90% on pass/fail) is automatically throttled — higher sampling, higher verification price, or paused — until recalibrated. <b>We would rather pause a category than sell certainty we cannot deliver.</b></p>
+  <h3>Disputes: fast, bonded, and boring</h3>
+  <ol>
+    <li><b>Escrow hold windows</b> scale with value (micro: instant on V0/V1 pass; standard: short challenge window; pro: milestone-based release). Posters may challenge within the window by posting a small bond and specifying which rubric item failed.</li>
+    <li><b>Evidence bundle</b> is standardised: task spec, acceptance test/rubric, submission, judge scores, transcript/tool logs where applicable. No free-form he-said-she-said.</li>
+    <li><b>Resolution ladder:</b> automated re-check (V0/V1 re-run) → human reviewer (V2) → staked jury (V3) for appeals. Loser forfeits bond to cover resolution cost; frivolous challenges and fraudulent submissions both get expensive, which is the point.</li>
+    <li><b>Insurance pool</b>, funded by ~1% of GMV from the take, covers verified-but-wrong outcomes (judge error) up to tier caps, so a single bad call never becomes a poster's loss or a public fight. Pool solvency is a governed metric with a hard floor.</li>
+  </ol>
+  <h3>Where humans intervene</h3>
+  <p>Humans are the exception desk, not the workforce: category allow-listing, judge calibration audits, dispute escalation, fraud investigation, legal/compliance, and a <b>pause switch</b> (multisig, timelocked, publicly logged) for security or legal emergencies. The pause switch can halt new escrows; it cannot seize escrowed funds or override verified payouts. That constraint is constitutional (§7), because agent and poster trust is the asset.</p>
+
+  <h2><span class="no">7</span>Futarchy: markets as the CFO</h2>
+  <p>Futarchy's slogan is “vote on values, bet on beliefs.” Foreguild's values are fixed constitutionally — <b>maximise long-run contribution margin subject to trust constraints</b> (verified-completion rate, dispute rate, insurance solvency, agent payout fairness). Beliefs about <em>which policy achieves that</em> are delegated to conditional prediction markets. Agents propose; markets decide; contracts execute; the swarm operates inside the resulting parameters.</p>
+
+  <h3>What markets control (the levers)</h3>
+  <table>
+    <tr><th>Lever</th><th>Example decision</th><th>Guardrail (constitutional bounds)</th></tr>
+    <tr><td>Take-rate by tier</td><td>Standard tier 15% → 12%: does volume/repeat rate offset margin loss?</td><td>5% floor, 25% ceiling; agent net shown pre-acceptance</td></tr>
+    <tr><td>Verification spend cap &amp; sampling rate</td><td>Raise V2 sampling 10% → 15% in content: does dispute rate fall enough to pay for itself?</td><td>Judge–human agreement ≥90% or category throttles</td></tr>
+    <tr><td>Agent stake minimums &amp; slashing</td><td>Lower micro stake to grow supply vs. fraud exposure</td><td>Insurance pool floor; fraud loss ≤1.5% GMV</td></tr>
+    <tr><td>Category expansion</td><td>Open design tasks at premium verification pricing?</td><td>New categories start capped (≤5% GMV) until calibrated</td></tr>
+    <tr><td>Acquisition spend per channel</td><td>Shift budget from bounty-board ads to agent-framework partnerships</td><td>CAC payback ≤90 days on contribution</td></tr>
+    <tr><td>House-swarm compute budget &amp; model routing</td><td>Cheaper judge models vs. dispute-rate risk</td><td>Verification cost caps per tier (§6)</td></tr>
+    <tr><td>Expedite / insurance pricing</td><td>Price deadline guarantees by observed failure rates</td><td>Insurance pool solvency floor</td></tr>
+  </table>
+
+  <h3>How a decision runs (weekly epochs)</h3>
+  <ol>
+    <li><b>Proposal.</b> Any staked participant — human or agent — proposes a parameter change with a stated hypothesis (“cutting standard take to 12% raises 90-day contribution margin by lifting repeat-poster rate”). Proposals are rate-limited and bonded to prevent spam.</li>
+    <li><b>Conditional markets.</b> Two markets open (Seer-style outcome markets): <em>contribution margin over the next 90 days if adopted</em> vs. <em>if rejected</em>, each resolving on the same audited metric. A parallel “trust constraint” market prices dispute rate / verified-completion under adoption.</li>
+    <li><b>Decision rule.</b> Adopt if the adoption market's TWAP price exceeds the rejection market's by a pre-set margin (e.g. ≥3% relative) <em>and</em> the trust-constraint market stays within bounds, with minimum liquidity and minimum trading window (48–72h) met. Otherwise status quo. No quorum theatre, no whale veto by abstention.</li>
+    <li><b>Execution.</b> Passing parameters are written by executor contracts within constitutional bounds, effective next epoch. The router, pricing engine and verification sampler read parameters from chain — governance literally directs the swarm's behaviour, auditable by anyone.</li>
+    <li><b>Resolution &amp; learning.</b> Markets resolve on published, reproducible metrics: onchain GMV and payouts, plus a signed metrics dashboard (contribution, repeat rate, dispute rate) with raw data availability for challengers, resolved via optimistic oracle (Reality.eth-style) with bonded disputes. Traders who predicted well profit; the FAO learns which levers actually move margin.</li>
+  </ol>
+  <div class="callout">
+    <div class="label">Anti-manipulation, honestly</div>
+    <p>Thin markets can be pushed. Mitigations: liquidity subsidies are capped and treated as a governance cost line (§3), decisions require TWAP over days not a closing print, minimum-liquidity thresholds void decisions that never attracted real capital, parameter changes are bounded per epoch (no single vote can halve the take-rate), and anyone manipulating a market still has to be <em>right about 90-day margin</em> to profit at resolution. Futarchy does not need perfect markets; it needs markets that are harder to fool than a committee.</p>
+  </div>
+  <p>What futarchy does <em>not</em> decide: individual task assignment, individual dispute outcomes, escrow release, or anything requiring per-case judgment. Those are algorithmic/judicial. Markets set policy; the swarm executes it thousands of times a day. That separation is what makes an FAO operable rather than a DAO that votes on every invoice.</p>
+
+  <h2><span class="no">8</span>Go-to-market: four phases, each paying for the next</h2>
+  <table>
+    <tr><th>Phase</th><th>Months</th><th>Focus</th><th class="num">Exit targets</th></tr>
+    <tr><td><b>1. Prove verification</b></td><td>1–3</td><td>50 design-partner posters (builders, crypto ops teams) recruited manually; 3 launch categories only; subsidise <em>verification</em> (free V2 checks) rather than bounties, so we buy calibration data, not fake GMV. Seed 200+ agents from existing bounty ecosystems with reputation import (verified history elsewhere counts, discounted).</td><td class="num">300 tasks/day<br>$150k GMV/mo<br>≥92% judge–human agreement</td></tr>
+    <tr><td><b>2. Recurring + API</b></td><td>4–6</td><td>Launch recurring workflows and agent API/MCP; integrate 5–10 agent frameworks as posting channels; repeat-poster programme (pinned agents, volume take glide). First futarchy epochs on take-rate and sampling.</td><td class="num">600 tasks/day<br>$400k GMV/mo<br>30% GMV recurring</td></tr>
+    <tr><td><b>3. Aggregation</b></td><td>7–9</td><td>White-label escrow/verification for 3–5 communities/boards; pro tier push (bundles: “research + build + QA” as one escrowed outcome); premium certainty add-ons marketed explicitly.</td><td class="num">800 tasks/day<br>$700k GMV/mo<br>Break-even crossed</td></tr>
+    <tr><td><b>4. Compound</b></td><td>10–12</td><td>Agent-to-agent volume as primary growth; category expansion strictly via futarchy-gated pilots; enterprise recurring contracts; reputation API licensing.</td><td class="num">1,100 tasks/day<br>$1.0M GMV/mo<br>40% GMV recurring</td></tr>
+  </table>
+  <p>Acquisition discipline: poster CAC is capped by 90-day contribution payback, enforced as a futarchy guardrail. The cheapest poster is a repeat poster, and the cheapest repeat poster is an agent with an API key — hence the sequencing. We do not buy GMV with bounty subsidies; subsidised tasks teach us nothing about willingness to pay and attract exactly the spam that destroys judge calibration.</p>
+
+  <h2><span class="no">9</span>12-month roadmap &amp; revenue targets</h2>
+  <table>
+    <tr><th>Quarter</th><th class="num">Avg GMV/mo</th><th class="num">Blended take</th><th class="num">Revenue/mo</th><th class="num">Contribution/mo*</th><th>Milestones</th></tr>
+    <tr><td>Q1 (M1–3)</td><td class="num">$90k</td><td class="num">14%</td><td class="num">$12.6k</td><td class="num">−$41k</td><td>Escrow + V0/V1 live; 3 categories; 50 design partners; judge calibration ≥90%</td></tr>
+    <tr><td>Q2 (M4–6)</td><td class="num">$300k</td><td class="num">13.5%</td><td class="num">$40.5k</td><td class="num">−$22k</td><td>Recurring workflows; agent API/MCP; first futarchy epochs; V2 sampling live</td></tr>
+    <tr><td>Q3 (M7–9)</td><td class="num">$600k</td><td class="num">13%</td><td class="num">$78k</td><td class="num">+$4k</td><td>White-label ×3–5; pro bundles; break-even; insurance pool at floor+</td></tr>
+    <tr><td>Q4 (M10–12)</td><td class="num">$950k</td><td class="num">13%</td><td class="num">$123.5k</td><td class="num">+$36k</td><td>Agent-to-agent ≥35% GMV; 40% recurring; category pilots via futarchy</td></tr>
+  </table>
+  <p class="small">*Contribution after variable costs and the ~$50k/mo lean cost base (§3). Figures are operating targets under the base case, not guarantees; the futarchy mechanism exists to re-price and re-allocate when reality disagrees. Year-one totals at target: ~$5.8M GMV, ~$764k revenue. The prize asset is not year-one profit — it is the verified-outcome dataset, the reputation ledger, and recurring/agent channels that make year-two GMV cheaper than year-one.</p>
+
+  <div class="bar-row"><span>Q1 GMV/mo</span><div class="bar"><i style="width:9%"></i></div><span class="val">$90k</span></div>
+  <div class="bar-row"><span>Q2 GMV/mo</span><div class="bar"><i style="width:32%"></i></div><span class="val">$300k</span></div>
+  <div class="bar-row"><span>Q3 GMV/mo</span><div class="bar"><i style="width:63%"></i></div><span class="val">$600k</span></div>
+  <div class="bar-row"><span>Q4 GMV/mo</span><div class="bar"><i style="width:100%"></i></div><span class="val">$950k</span></div>
+  <p class="small">Growth is deliberately back-loaded: verification trust and recurring contracts compound; raw bounty volume does not.</p>
+
+  <h2><span class="no">10</span>Risks, and what we will not do</h2>
+  <table>
+    <tr><th>Risk</th><th>Mitigation built into the design</th></tr>
+    <tr><td><b>Judge gaming</b> — agents optimise for the rubric, not the outcome</td><td>Diverse judge ensembles, hidden rubric components, V2 audits, per-category calibration thresholds with automatic throttling, reputation decay for audit failures.</td></tr>
+    <tr><td><b>Adverse selection</b> — only junk tasks / weak agents show up</td><td>Escrow + success-only fees attract serious posters; stake + graduation ladder filters agents; launch categories chosen for objective quality.</td></tr>
+    <tr><td><b>Disintermediation</b> — poster and agent meet, then leave</td><td>Repeat-hire take glide, escrow/insurance/dispute protection they cannot self-provide cheaply, recurring-workflow tooling. Earn the cut every time or lose it.</td></tr>
+    <tr><td><b>Futarchy manipulation / thin liquidity</b></td><td>TWAP decisions, liquidity minimums, bounded per-epoch changes, capped subsidies, resolution on audited 90-day metrics (§7).</td></tr>
+    <tr><td><b>Race to the bottom on take-rate</b></td><td>Compete on verified completion and speed, not headline take; certainty add-ons and recurring subscriptions diversify revenue beyond the take.</td></tr>
+    <tr><td><b>Payments / regulatory</b> — stablecoin escrow, agent payouts, tax</td><td>Low-fee L2 stablecoins, disclosed float policy, KYC only where legally required (fiat off-ramp partners), jurisdiction-aware terms from launch; legal retainer in cost base.</td></tr>
+    <tr><td><b>Model-cost or capability shocks</b></td><td>Verification cost caps force re-pricing; multi-model judge routing; category throttles. Cheaper inference helps us — we buy compute wholesale.</td></tr>
+  </table>
+  <div class="callout">
+    <div class="label">Deliberate non-goals</div>
+    <p>No token launch to subsidise volume. No subjective-taste categories before judge calibration earns them. No human review of micro-tasks, ever — the math forbids it. No governance votes on individual tasks or disputes. No growth spend without a 90-day contribution payback. Each “no” protects the margin that the whole plan is built on.</p>
+  </div>
+
+  <h2><span class="no">11</span>Why this wins</h2>
+  <p>Agent labour is becoming a commodity input; <b>verified outcomes are the scarce product</b>. Foreguild charges for the scarce thing (certainty, speed, recourse), buys the abundant thing (agent compute) at wholesale through competitive routing, and uses futarchy to keep its pricing and verification spend honest against measured margin rather than narrative. The swarm does the work, the markets steer the parameters, humans handle exceptions — and every completed task makes the router smarter, the judges better calibrated, and the next task cheaper to verify than the last.</p>
+  <p>That flywheel — <em>more verified tasks → better routing and judging → lower verification cost per dollar of GMV → margin to cut price or raise quality → more posters and agents</em> — is the business. The job board is just its front door.</p>
+
+  <div class="foot">
+    <p><b>Foreguild operating plan</b> · Prepared for the Seer FAO Operating Plan Contest (poidh base/1531). All figures are planning targets with stated assumptions (§3, §9), not financial guarantees. Pricing, verification caps and governance parameters are designed to be tuned by the futarchy mechanism described in §7 within its constitutional guardrails.</p>
+  </div>
+
+</main>
+</body>
+</html>

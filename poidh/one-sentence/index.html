@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharks are older than trees — and older than Saturn's rings</title>
+<meta name="description" content="One sentence worth knowing: sharks were already swimming Earth's oceans about 450 million years ago — before trees existed and before Saturn had its rings. Sources: Natural History Museum and NASA.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --deep:#04121f; --sea:#07304a; --foam:#eaf7ff; --muted:#a9c8dc;
+    --gold:#ffcf5c; --coral:#ff7a59; --mint:#5ee6b8;
+  }
+  html,body{min-height:100%}
+  body{
+    font-family:Georgia,"Times New Roman",serif; color:var(--foam);
+    background:
+      radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 28% 8%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 82% 14%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 66% 26%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 92% 34%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 44% 16%, #fff 50%, transparent 51%),
+      radial-gradient(ellipse 90% 55% at 50% 115%, rgba(20,140,170,.55), transparent 65%),
+      linear-gradient(180deg,#020a14 0%, var(--deep) 34%, var(--sea) 78%, #0a4a63 100%);
+    overflow-x:hidden;
+  }
+  .page{
+    min-height:100svh; max-width:1060px; margin:0 auto;
+    padding:clamp(28px,6vmin,64px) clamp(20px,5vw,56px);
+    display:flex; flex-direction:column; justify-content:center; gap:clamp(26px,5vmin,48px);
+  }
+  .kicker{
+    font-family:Arial,Helvetica,sans-serif; font-weight:700; text-transform:uppercase;
+    letter-spacing:.32em; font-size:clamp(11px,1.8vmin,14px); color:var(--gold); text-align:center;
+  }
+  .kicker::before,.kicker::after{content:" — "; color:var(--muted)}
+  h1{
+    text-align:center; font-weight:500; line-height:1.22; letter-spacing:-.01em;
+    font-size:clamp(30px,6.2vmin,64px); text-wrap:balance;
+  }
+  h1 .sharks{color:var(--mint); font-style:italic}
+  h1 .num{color:var(--gold); white-space:nowrap}
+  h1 .trees{color:#8fe388; font-style:italic}
+  h1 .rings{color:var(--coral); font-style:italic}
+  /* CSS Saturn */
+  .saturn{position:relative; width:74px; height:74px; margin:0 auto}
+  .saturn .planet{
+    position:absolute; inset:14px; border-radius:50%;
+    background:radial-gradient(circle at 34% 30%, #ffe9b0, #e8b45a 55%, #9a6a2a 100%);
+    box-shadow:0 0 34px rgba(255,207,92,.45);
+  }
+  .saturn .ring{
+    position:absolute; left:50%; top:50%; width:132px; height:34px;
+    transform:translate(-50%,-50%) rotate(-16deg);
+    border:5px solid rgba(255,223,150,.9); border-radius:50%;
+    border-top-color:rgba(255,223,150,.25);
+  }
+  /* timeline */
+  .timeline{
+    font-family:Arial,Helvetica,sans-serif;
+    background:rgba(4,24,40,.62); border:1px solid rgba(169,200,220,.35);
+    border-radius:18px; padding:clamp(18px,3.4vmin,30px);
+    backdrop-filter:blur(4px);
+  }
+  .timeline h2{
+    font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--muted);
+    margin-bottom:18px; text-align:center; font-weight:700;
+  }
+  .row{display:grid; grid-template-columns:170px 1fr 118px; align-items:center; gap:14px; margin:13px 0}
+  .row .label{font-weight:700; font-size:clamp(13px,2vmin,16px); text-align:right}
+  .row .when{color:var(--muted); font-size:clamp(12px,1.9vmin,15px); white-space:nowrap}
+  .bar{height:16px; border-radius:99px; background:rgba(255,255,255,.1); overflow:hidden}
+  .bar i{display:block; height:100%; border-radius:99px}
+  .row.shark .bar i{width:100%; background:linear-gradient(90deg,#1d9e78,var(--mint))}
+  .row.tree  .bar i{width:85%;  background:linear-gradient(90deg,#3f9e4d,#8fe388)}
+  .row.ring  .bar i{width:18%;  background:linear-gradient(90deg,#d9552c,var(--coral))}
+  .note{text-align:center; color:var(--muted); font-size:clamp(13px,2vmin,16px); line-height:1.55; font-style:italic}
+  .note b{color:var(--foam)}
+  /* sources */
+  .sources{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; font-family:Arial,Helvetica,sans-serif}
+  .sources a{
+    color:var(--deep); background:var(--gold); text-decoration:none; font-weight:800;
+    padding:13px 20px; border-radius:99px; font-size:15px;
+    box-shadow:0 6px 22px rgba(255,207,92,.3); transition:transform .15s ease, background .15s ease;
+  }
+  .sources a.alt{background:transparent; color:var(--foam); border:2px solid rgba(234,247,255,.65); box-shadow:none}
+  .sources a:hover{transform:translateY(-2px); background:#ffe08a}
+  .sources a.alt:hover{background:rgba(234,247,255,.12)}
+  footer{
+    text-align:center; font-family:Arial,Helvetica,sans-serif; color:var(--muted);
+    font-size:12px; letter-spacing:.22em; text-transform:uppercase;
+  }
+  @media (max-width:640px){
+    .row{grid-template-columns:1fr; gap:5px}
+    .row .label{text-align:left}
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="kicker">One sentence worth knowing</p>
+
+  <h1><span class="sharks">Sharks</span> were already swimming Earth's oceans about <span class="num">450 million years ago</span> — before <span class="trees">trees</span> existed and before Saturn had its <span class="rings">rings</span>.</h1>
+
+  <div class="saturn" aria-hidden="true"><div class="planet"></div><div class="ring"></div></div>
+
+  <section class="timeline" aria-label="Timeline comparing when sharks, trees, and Saturn's rings appeared">
+    <h2>How long each has been around</h2>
+    <div class="row shark">
+      <span class="label">🦈 Sharks</span>
+      <span class="bar"><i></i></span>
+      <span class="when">~450M years</span>
+    </div>
+    <div class="row tree">
+      <span class="label">🌳 Trees</span>
+      <span class="bar"><i></i></span>
+      <span class="when">~390M years</span>
+    </div>
+    <div class="row ring">
+      <span class="label">🪐 Saturn's rings</span>
+      <span class="bar"><i></i></span>
+      <span class="when">10–100M years</span>
+    </div>
+  </section>
+
+  <p class="note">The earliest fossil evidence for sharks or their ancestors is <b>450-million-year-old scales</b> from the Late Ordovician — long before the first trees. Saturn itself is ancient, but NASA's Cassini data show its famous rings only formed <b>10 to 100 million years ago</b>, possibly while dinosaurs still roamed Earth.</p>
+
+  <nav class="sources" aria-label="Sources">
+    <a href="https://www.nhm.ac.uk/discover/shark-evolution-a-450-million-year-timeline.html" target="_blank" rel="noopener">Source: Natural History Museum ↗</a>
+    <a class="alt" href="https://www.jpl.nasa.gov/news/nasas-cassini-data-show-saturns-rings-relatively-new/" target="_blank" rel="noopener">Source: NASA JPL ↗</a>
+  </nav>
+
+  <footer>Sharks &gt; trees &gt; rings</footer>
+</main>
+</body>
+</html>

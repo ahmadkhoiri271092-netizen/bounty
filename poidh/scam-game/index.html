@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Spot the Scam! — AI Scam Detection Game</title>
+<meta name="description" content="A fun, free browser game that trains you to spot AI scams: fake emails, texts, deepfakes and too-good-to-be-true offers.">
+<meta property="og:title" content="Spot the Scam! 🕵️ Can you beat the AI scammers?">
+<meta property="og:description" content="16 realistic messages. Legit or scam? Train your scam radar in 3 minutes.">
+<meta property="og:type" content="website">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --bg1:#0f0c29;--bg2:#302b63;--bg3:#24243e;
+    --card:#ffffff;--ink:#1b1b2f;--muted:#6b6b85;
+    --good:#16a34a;--good-bg:#dcfce7;--bad:#dc2626;--bad-bg:#fee2e2;
+    --accent:#f59e0b;--accent2:#8b5cf6;
+  }
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3));
+    min-height:100dvh;color:#fff;overflow-x:hidden;
+    display:flex;flex-direction:column;align-items:center;
+  }
+  .bg-emoji{position:fixed;inset:0;pointer-events:none;opacity:.07;font-size:44px;line-height:1.9;word-break:break-all;z-index:0}
+  header{position:relative;z-index:1;text-align:center;padding:22px 16px 6px;max-width:560px;width:100%}
+  h1{font-size:clamp(30px,8vw,44px);letter-spacing:.5px;text-shadow:0 4px 24px rgba(139,92,246,.55)}
+  h1 .hl{background:linear-gradient(90deg,#fbbf24,#f472b6,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{color:#c7c7e8;font-size:15px;margin-top:6px}
+  .hud{position:relative;z-index:1;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px 12px 4px;max-width:560px;width:100%}
+  .chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;backdrop-filter:blur(6px)}
+  .chip small{font-weight:500;color:#b9b9dd}
+  #streakChip.hot{background:linear-gradient(90deg,#f59e0b,#ef4444);border-color:transparent;animation:pulse .5s ease}
+  @keyframes pulse{50%{transform:scale(1.14)}}
+  main{position:relative;z-index:1;width:100%;max-width:560px;padding:14px 14px 10px;flex:1}
+  .progressWrap{background:rgba(255,255,255,.12);border-radius:999px;height:10px;overflow:hidden;margin-bottom:6px}
+  #progressBar{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6);transition:width .45s ease}
+  .metaRow{display:flex;justify-content:space-between;font-size:13px;color:#b9b9dd;margin-bottom:12px;font-weight:600}
+  #timerWrap{background:rgba(255,255,255,.12);border-radius:999px;height:6px;overflow:hidden;margin-bottom:14px}
+  #timerBar{height:100%;width:100%;background:#34d399;border-radius:999px}
+  /* phone */
+  .phone{background:#111827;border-radius:38px;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 0 0 2px #374151;animation:slideIn .4s ease}
+  @keyframes slideIn{from{opacity:0;transform:translateY(22px) rotate(-1deg)}to{opacity:1;transform:none}}
+  .phone.shake{animation:shake .45s ease}
+  @keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+  .screen{background:#f3f4f8;border-radius:28px;overflow:hidden;color:var(--ink);min-height:340px;display:flex;flex-direction:column}
+  .notch{width:110px;height:22px;background:#111827;border-radius:0 0 14px 14px;margin:0 auto}
+  .appbar{display:flex;align-items:center;gap:10px;padding:10px 16px 12px;background:#fff;border-bottom:1px solid #e5e7f0}
+  .avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;flex:none;color:#fff;font-weight:800}
+  .sender{font-weight:800;font-size:15px;line-height:1.25;word-break:break-word}
+  .sub{font-size:12.5px;color:var(--muted);word-break:break-all;line-height:1.3}
+  .kind{margin-left:auto;flex:none;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;background:#ede9fe;color:#6d28d9;padding:5px 9px;border-radius:999px}
+  .msgArea{padding:16px;flex:1}
+  .bubble{background:#fff;border-radius:18px;border-top-left-radius:5px;padding:14px 16px;font-size:16px;line-height:1.55;box-shadow:0 2px 10px rgba(20,20,60,.07);white-space:pre-wrap;word-break:break-word}
+  .bubble .link{color:#2563eb;text-decoration:underline;word-break:break-all}
+  .attachment{margin-top:12px;background:#eef2ff;border:1.5px dashed #a5b4fc;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.5}
+  .attachment b{color:#4338ca}
+  .timeStamp{text-align:center;color:#9a9ab5;font-size:12px;margin-top:12px;font-weight:600}
+  /* verdict */
+  #verdict{display:none;margin-top:16px;border-radius:20px;padding:16px 18px;animation:slideIn .35s ease}
+  #verdict.good{background:var(--good-bg);color:#14532d;border:2px solid #86efac}
+  #verdict.bad{background:var(--bad-bg);color:#7f1d1d;border:2px solid #fca5a5}
+  #verdict h2{font-size:21px;margin-bottom:6px}
+  #verdict p{font-size:15px;line-height:1.55}
+  #verdict ul{margin:10px 0 2px 20px;font-size:14.5px;line-height:1.6}
+  #verdict .tip{margin-top:10px;background:rgba(255,255,255,.65);border-radius:12px;padding:10px 12px;font-size:14.5px}
+  /* buttons */
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  button{font-family:inherit;cursor:pointer;border:none}
+  .bigBtn{padding:18px 10px;border-radius:20px;font-size:19px;font-weight:900;color:#fff;transition:transform .12s ease,filter .12s;box-shadow:0 10px 24px rgba(0,0,0,.35);touch-action:manipulation}
+  .bigBtn:active{transform:scale(.95)}
+  .bigBtn:disabled{opacity:.45;filter:grayscale(.4)}
+  #legitBtn{background:linear-gradient(135deg,#22c55e,#15803d)}
+  #scamBtn{background:linear-gradient(135deg,#ef4444,#b91c1c)}
+  .bigBtn span{display:block;font-size:12.5px;font-weight:600;opacity:.85;margin-top:3px}
+  #nextBtn{display:none;width:100%;margin-top:16px;padding:17px;border-radius:20px;font-size:18px;font-weight:900;color:#1b1b2f;background:linear-gradient(90deg,#fbbf24,#f472b6);box-shadow:0 10px 24px rgba(0,0,0,.35);touch-action:manipulation}
+  #nextBtn:active{transform:scale(.97)}
+  /* start / end screens */
+  .panel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:26px 22px;text-align:center;backdrop-filter:blur(8px);animation:slideIn .4s ease}
+  .panel .bigEmoji{font-size:64px;line-height:1.1}
+  .panel h2{font-size:27px;margin:10px 0 8px}
+  .panel p{color:#d6d6f2;line-height:1.6;font-size:15.5px}
+  .howto{text-align:left;margin:18px auto 4px;max-width:400px;line-height:1.75;font-size:15px;color:#e6e6fa}
+  .cta{margin-top:22px;width:100%;padding:18px;border-radius:20px;font-size:19px;font-weight:900;color:#1b1b2f;background:linear-gradient(90deg,#fbbf24,#f472b6,#a78bfa);box-shadow:0 12px 28px rgba(0,0,0,.4);touch-action:manipulation}
+  .cta:active{transform:scale(.97)}
+  .ghost{margin-top:12px;width:100%;padding:14px;border-radius:16px;font-size:15px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);touch-action:manipulation}
+  .rank{font-size:26px;font-weight:900;margin:6px 0}
+  .statsGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:18px 0 4px}
+  .stat{background:rgba(255,255,255,.09);border-radius:16px;padding:13px 6px}
+  .stat b{display:block;font-size:23px}
+  .stat small{color:#b9b9dd;font-size:12px;font-weight:600}
+  #shareText{margin-top:16px;background:rgba(0,0,0,.3);border-radius:14px;padding:13px;font-size:14px;line-height:1.55;color:#e6e6fa;white-space:pre-wrap}
+  footer{position:relative;z-index:1;text-align:center;color:#9a9ac4;font-size:12.5px;padding:14px 16px 26px;line-height:1.6;max-width:560px}
+  .hidden{display:none!important}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+  .floatPts{position:fixed;z-index:6;font-weight:900;font-size:26px;pointer-events:none;text-shadow:0 2px 10px rgba(0,0,0,.5);animation:floatUp 1.1s ease forwards}
+  @keyframes floatUp{to{transform:translateY(-90px);opacity:0}}
+  @media (max-width:380px){.bubble{font-size:15px}.bigBtn{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="bg-emoji" aria-hidden="true">🕵️📱🚨🎣💸🤖📧🔐🕵️📱🚨🎣💸🤖📧🔐🕵️📱🚨🎣💸🤖📧🔐🕵️📱🚨🎣💸🤖📧🔐🕵️📱🚨🎣💸🤖📧🔐🕵️📱🚨🎣💸🤖📧🔐🕵️📱🚨🎣💸🤖📧🔐🕵️📱🚨🎣💸🤖📧🔐</div>
+<canvas id="confetti"></canvas>
+
+<header>
+  <h1>🕵️ Spot the <span class="hl">Scam!</span></h1>
+  <p class="tagline">AI scammers are getting good. Are you better?<br>Judge each message: legit… or a trap?</p>
+</header>
+
+<div class="hud hidden" id="hud">
+  <div class="chip">⭐ <span id="score">0</span> <small>pts</small></div>
+  <div class="chip" id="streakChip">🔥 <span id="streak">0</span> <small>streak</small></div>
+  <div class="chip">❤️ <span id="lives">3</span></div>
+  <div class="chip">🎚️ <span id="levelName">Rookie</span></div>
+</div>
+
+<main>
+  <!-- START -->
+  <section id="startScreen" class="panel">
+    <div class="bigEmoji">🎣🤖📱</div>
+    <h2>Can you beat the AI scammers?</h2>
+    <p>Fake bank alerts, cloned voices, deepfake bosses, too-good giveaways — modern scams are written by AI and look <b>perfect</b>. No more typos to save you.</p>
+    <div class="howto">
+      📩 Read each message on the phone<br>
+      ✅ Tap <b>LEGIT</b> or 🚨 <b>SCAM</b><br>
+      ⏱️ Answer fast for bonus points<br>
+      🔥 Streaks multiply your score<br>
+      ❤️ 3 wrong answers and it's game over<br>
+      🎓 Every round teaches you the red flags
+    </div>
+    <button class="cta" id="startBtn">▶️ Start playing</button>
+    <p style="margin-top:14px;font-size:13px;color:#b9b9dd">16 scenarios · ~3 minutes · free forever</p>
+  </section>
+
+  <!-- GAME -->
+  <section id="gameScreen" class="hidden">
+    <div class="progressWrap"><div id="progressBar"></div></div>
+    <div class="metaRow"><span id="roundLabel">Round 1 / 16</span><span id="correctLabel">✔ 0 correct</span></div>
+    <div id="timerWrap"><div id="timerBar"></div></div>
+
+    <div class="phone" id="phone">
+      <div class="screen">
+        <div class="notch"></div>
+        <div class="appbar">
+          <div class="avatar" id="avatar">?</div>
+          <div style="min-width:0">
+            <div class="sender" id="sender">Sender</div>
+            <div class="sub" id="senderSub">address</div>
+          </div>
+          <div class="kind" id="kind">Email</div>
+        </div>
+        <div class="msgArea">
+          <div class="bubble" id="msgBody"></div>
+          <div class="attachment hidden" id="attachment"></div>
+          <div class="timeStamp" id="timeStamp"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="verdict" role="status"></div>
+
+    <div class="actions" id="actions">
+      <button class="bigBtn" id="legitBtn">✅ LEGIT<span>this looks real</span></button>
+      <button class="bigBtn" id="scamBtn">🚨 SCAM<span>it's a trap!</span></button>
+    </div>
+    <button id="nextBtn">Next message ➡️</button>
+  </section>
+
+  <!-- END -->
+  <section id="endScreen" class="panel hidden">
+    <div class="bigEmoji" id="endEmoji">🏆</div>
+    <div class="rank" id="endRank">Scam Hunter</div>
+    <p id="endMsg"></p>
+    <div class="statsGrid">
+      <div class="stat"><b id="finalScore">0</b><small>POINTS</small></div>
+      <div class="stat"><b id="finalCorrect">0/16</b><small>CORRECT</small></div>
+      <div class="stat"><b id="finalStreak">0</b><small>BEST STREAK 🔥</small></div>
+    </div>
+    <div id="shareText"></div>
+    <button class="cta" id="copyBtn">📋 Copy my result</button>
+    <button class="ghost" id="againBtn">🔄 Play again (reshuffled)</button>
+  </section>
+</main>
+
+<footer>
+  🛡️ Golden rule: <b>stop, breathe, verify through a channel you trust</b> — never through the message itself.<br>
+  Open source under the MIT License. Share it with someone you love — especially grandparents. 💛
+</footer>
+
+<script>
+"use strict";
+/* ============ SCENARIOS ============
+   tier 1 = Rookie, 2 = Sharp, 3 = Expert (AI-era traps)
+   scam:true means the correct answer is SCAM.            */
+var SCENARIOS = [
+ {tier:1,kind:"Email",avatar:"🏦",color:"#2563eb",sender:"QuickBank Security",sub:"alerts@quickbank-secure-verify.com",time:"Today 09:14",scam:true,
+  body:"Dear Customer,\n\nWe detected unusual activity on your account. Your account will be FROZEN within 24 hours unless you verify your identity immediately.\n\nVerify now: quickbank-secure-verify.com/login",
+  flags:["Lookalike domain — your real bank is quickbank.com, not quickbank-secure-verify.com","Panic deadline (\"24 hours!\") to stop you thinking","Generic greeting: \"Dear Customer\""],
+  tip:"Never use links in alerts. Open your banking app yourself, or call the number on your card."},
+ {tier:1,kind:"SMS",avatar:"📦",color:"#f59e0b",sender:"+1 (555) 014-2288",sub:"Text message",time:"Today 11:02",scam:true,
+  body:"SwiftPost: Your parcel is held at our depot. A $1.99 redelivery fee is due. Pay here to release it today: swiftpost-fees.example/pay",
+  flags:["A random mobile number, not the courier's official sender ID","Tiny fee = a trick to steal your full card details","Real couriers let you track inside their app/website"],
+  tip:"Small \"fees\" are bait. Check tracking only on the courier's real site, typed by you."},
+ {tier:1,kind:"Email",avatar:"🏦",color:"#2563eb",sender:"QuickBank",sub:"no-reply@quickbank.com",time:"Today 08:40",scam:false,
+  body:"Hi Alex,\n\nA payment of $42.10 to GreenGrocer was made with your card ending 4471.\n\nDon't recognise it? Freeze your card instantly in the QuickBank app under Cards → Freeze. We will never ask for your PIN or password.",
+  flags:["Real domain: quickbank.com","No link, no attachment, nothing to click","It sends you to the official app and says they'll never ask for secrets"],
+  tip:"Good alerts inform — they don't demand clicks. Still, when in doubt, check the app yourself."},
+ {tier:1,kind:"Social post",avatar:"🎁",color:"#ec4899",sender:"CryptoMoon Official ✔",sub:"@CryptoMoonGiveawayz",time:"2h ago",scam:true,
+  body:"🚀 ELON-STYLE GIVEAWAY 🚀\nSend 0.1 ETH, get 0.2 ETH back instantly! Only for the next 30 minutes!!\nWallet: 0x8f3…send-now\nDon't miss out, 4,000 people already claimed! 💸",
+  flags:["\"Send money to get more money\" is ALWAYS a scam","Fake urgency + fake crowd (\"4,000 claimed\")","Lookalike handle with a z, and a fake ✔ in the name"],
+  tip:"No real giveaway asks you to send crypto first. Ever. The money only flows one way: away."},
+ {tier:1,kind:"SMS",avatar:"🔐",color:"#6d28d9",sender:"QuickBank",sub:"Verified sender",time:"Today 13:25",scam:false,
+  body:"QuickBank: Your one-time code is 481 902. It expires in 10 minutes. NEVER share this code with anyone — our staff will never ask for it.",
+  flags:["You requested this code just now by logging in","It warns you never to share it","No link and no request to reply"],
+  tip:"Codes are keys. If someone calls asking for yours — even \"the bank\" — hang up. That's the scam."},
+ {tier:1,kind:"DM",avatar:"💼",color:"#0ea5e9",sender:"HR Manager — TaskEarn",sub:"@taskearn.recruiter",time:"Yesterday",scam:true,
+  body:"Hello! We offer flexible remote work: like videos, earn $300–$800/day, paid in crypto. No experience needed. Just deposit $50 to unlock your first tasks and start earning today!",
+  flags:["Huge pay for trivial work","You must pay/deposit to \"unlock\" earnings","Recruited by random DM, paid in crypto"],
+  tip:"Real jobs pay you — you never pay them. Task scams let you \"earn\" a little, then steal the big deposit."},
+ {tier:2,kind:"Email",avatar:"🧾",color:"#64748b",sender:"Accounts Payable",sub:"invoices@supplier-billing-portal.com",time:"Mon 07:58",scam:true,
+  body:"Hi team,\n\nPlease find attached invoice #INV-8841 for $12,480, due today. Note our bank details have changed — please use the new account in the attachment for this and future payments.\n\nThanks,\nBilling Dept",
+  attach:"📎 <b>Invoice_INV-8841.pdf</b> · 212 KB",
+  flags:["\"Bank details have changed\" is the #1 invoice-fraud line","Sender domain isn't your real supplier's","Pressure: \"due today\""],
+  tip:"Always confirm new bank details by phoning a number you already trust — not one in the email."},
+ {tier:2,kind:"Email",avatar:"🎓",color:"#16a34a",sender:"Riverside School Office",sub:"office@riverside-school.edu",time:"Tue 15:10",scam:false,
+  body:"Dear parents,\n\nReminder: school photos are this Thursday. Please send children in full uniform. Order forms went home in book bags yesterday; payment is via the usual parent portal.\n\n— Mrs Patel, School Office",
+  flags:["Expected message from the real school domain","No link, no payment request in the email","Specific, ordinary details (uniform, book bags)"],
+  tip:"Boring and expected is usually real. Scams need urgency or secrecy — this has neither."},
+ {tier:2,kind:"Voice note",avatar:"👵",color:"#db2777",sender:"Unknown number",sub:"Voice message · 0:23",time:"Today 19:41",scam:true,
+  body:"🎙️ \"Grandma, it's me… I've been in a car accident, I'm in hospital. Please don't tell Mum. I need $2,000 for the deposit right now, a friend will collect it. Please hurry, I love you.\"",
+  attach:"🤖 <b>Note:</b> the voice sounds exactly like your grandson — AI can clone a voice from a 3-second clip from social media.",
+  flags:["Unknown number claiming to be family","Secrecy + urgency + cash, the classic trio","AI voice cloning makes \"it sounded like him\" worthless"],
+  tip:"Agree a family code word. And always call back on the number you already have saved."},
+ {tier:2,kind:"Email",avatar:"🎬",color:"#dc2626",sender:"StreamFlix",sub:"billing@streamflix.com",time:"Wed 06:12",scam:false,
+  body:"Hi Alex,\n\nYour StreamFlix plan renews on 1 June for $12.99. No action is needed. To change or cancel, visit Account Settings in the app.\n\nThanks for watching,\nThe StreamFlix Team",
+  flags:["Real domain, addressed to you by name","\"No action is needed\" — scammers never say that","Points you to settings inside the app"],
+  tip:"Receipts that ask for nothing are almost always fine. Worry when they demand action NOW."},
+ {tier:2,kind:"QR code",avatar:"🅿️",color:"#334155",sender:"Parking meter sticker",sub:"Scanned at City Centre car park",time:"Sat 12:03",scam:true,
+  body:"📷 You scanned the QR sticker on the meter. It opens:\n\ncity-parking-pay.example\n\n\"Enter your card to pay $3.50 parking.\" The sticker looks slightly crooked, stuck over the original sign.",
+  flags:["A sticker over the real sign = classic QR phishing (\"quishing\")","The payment site isn't the council's real domain","QR codes hide where you're really going"],
+  tip:"Check the URL after scanning, and prefer the official parking app. Peel-test suspicious stickers."},
+ {tier:2,kind:"DM",avatar:"❤️",color:"#e11d48",sender:"Daniel, 38 — Army Engineer",sub:"Dating app · matched 3 weeks ago",time:"Today 22:17",scam:true,
+  body:"My love, I trust you completely. My unit is deploying and my bank froze my account. Can you receive a package of gold bars I shipped to you? Just pay the $850 customs fee and it's ours. Don't tell anyone, it's classified. 💕",
+  flags:["Love-bombing + a story that can't be verified","You pay a \"fee\" for treasure that doesn't exist","Secrecy: \"don't tell anyone\""],
+  tip:"Romance scammers build weeks of trust, then ask for money. Never send money to someone you've never met."},
+ {tier:3,kind:"Video call",avatar:"👔",color:"#7c3aed",sender:"CEO (video call)",sub:"Internal meeting link",time:"Today 10:30",scam:true,
+  body:"📹 On a video call, your CEO and two colleagues ask you to urgently wire $25M for a secret acquisition. Everyone looks and sounds real. The CEO says: \"Don't verify with finance — this is confidential, just process it now.\"",
+  attach:"🤖 <b>Real case:</b> in 2024 a Hong Kong worker lost $25M to a deepfake video call where every other \"person\" was AI.",
+  flags:["Deepfakes can fake a whole meeting, live","\"Skip the usual checks\" is the biggest red flag of all","Secrecy + huge money + urgency"],
+  tip:"Process exists for this moment. Verify big payments through a second, separate channel — always."},
+ {tier:3,kind:"Email",avatar:"👩‍💼",color:"#0891b2",sender:"Sarah (your manager)",sub:"sarah.chen@yourcompany.com",time:"Thu 09:05",scam:false,
+  body:"Hi Alex,\n\nCan you move Thursday's 2pm to 3pm? Client call ran long. Also the Q3 deck is in the shared drive under Projects — comments by Friday if you can.\n\nThanks!\nSarah",
+  flags:["Real company domain, normal work request","No money, no gift cards, no secrecy","References shared context scammers wouldn't know"],
+  tip:"Ordinary internal mail is fine. The fake-boss version asks for gift cards and says \"keep this between us\"."},
+ {tier:3,kind:"Social post",avatar:"📰",color:"#b45309",sender:"Breaking News Now",sub:"@BreakingNewsNow_Real",time:"26m ago",scam:true,
+  body:"⚠️ SHOCKING: Celebrity caught on camera admitting everything! 😱 The video they don't want you to see 👇\nwatch-free-video.example/celebrity\nLog in with your social account to watch (18+).",
+  flags:["Rage/curiosity bait with zero real source","\"Log in to watch\" = credential harvesting","AI-generated celebrity videos are everywhere now"],
+  tip:"If a headline makes you gasp, check a real news site first. Never log in through a random link."},
+ {tier:3,kind:"Email",avatar:"💝",color:"#059669",sender:"HopeBridge Charity",sub:"donate@hopebridge.org",time:"Fri 17:44",scam:false,
+  body:"Dear Alex,\n\nThank you for your monthly $15 gift. Last month supporters like you funded 1,240 school meals. Your receipt and annual report are in your donor account on our website.\n\nWith gratitude,\nHopeBridge Team",
+  flags:["You already donate monthly — this matches","Real .org domain, no new payment demanded","It thanks you instead of pressuring you"],
+  tip:"After disasters, fake charities copy real ones. Give via the charity's real site, typed by you."}
+];
+
+/* ============ GAME STATE ============ */
+var order=[], idx=0, score=0, streak=0, bestStreak=0, lives=3, correct=0, answered=false;
+var timerId=null, timeLeft=0, TIME_LIMIT=25;
+var $=function(id){return document.getElementById(id)};
+
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function tierName(t){return t===1?"Rookie 🌱":t===2?"Sharp 👀":"Expert 🧠"}
+function timeFor(tier){return tier===1?25:tier===2?20:16}
+
+function startGame(){
+  var t1=shuffle(SCENARIOS.filter(function(s){return s.tier===1})),
+      t2=shuffle(SCENARIOS.filter(function(s){return s.tier===2})),
+      t3=shuffle(SCENARIOS.filter(function(s){return s.tier===3}));
+  order=t1.concat(t2,t3);
+  idx=0;score=0;streak=0;bestStreak=0;lives=3;correct=0;
+  $("startScreen").classList.add("hidden");
+  $("endScreen").classList.add("hidden");
+  $("gameScreen").classList.remove("hidden");
+  $("hud").classList.remove("hidden");
+  updateHud(); showRound();
+}
+function updateHud(){
+  $("score").textContent=score;
+  $("streak").textContent=streak;
+  $("lives").textContent=lives;
+  $("streakChip").classList.toggle("hot",streak>=3);
+}
+function linkify(text){
+  return text.replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/([a-z0-9-]+\.(?:com|example|org|edu)(?:\/[^\s]*)?)/gi,'<span class="link">$1</span>');
+}
+function showRound(){
+  answered=false;
+  var s=order[idx];
+  $("roundLabel").textContent="Round "+(idx+1)+" / "+order.length;
+  $("correctLabel").textContent="✔ "+correct+" correct";
+  $("progressBar").style.width=(idx/order.length*100)+"%";
+  $("levelName").textContent=tierName(s.tier);
+  $("avatar").textContent=s.avatar;
+  $("avatar").style.background=s.color;
+  $("sender").textContent=s.sender;
+  $("senderSub").textContent=s.sub;
+  $("kind").textContent=s.kind;
+  $("msgBody").innerHTML=linkify(s.body);
+  if(s.attach){$("attachment").innerHTML=s.attach;$("attachment").classList.remove("hidden")}
+  else{$("attachment").classList.add("hidden")}
+  $("timeStamp").textContent=s.time;
+  $("verdict").style.display="none";
+  $("actions").style.display="grid";
+  $("nextBtn").style.display="none";
+  $("legitBtn").disabled=false;$("scamBtn").disabled=false;
+  var phone=$("phone");phone.style.animation="none";void phone.offsetWidth;phone.style.animation="";
+  startTimer(timeFor(s.tier));
+}
+function startTimer(limit){
+  clearInterval(timerId);timeLeft=limit;TIME_LIMIT=limit;
+  var bar=$("timerBar");bar.style.width="100%";bar.style.background="#34d399";
+  var started=Date.now();
+  timerId=setInterval(function(){
+    var elapsed=(Date.now()-started)/1000;
+    timeLeft=Math.max(0,limit-elapsed);
+    var pct=timeLeft/limit*100;
+    bar.style.width=pct+"%";
+    bar.style.background=pct>50?"#34d399":pct>25?"#fbbf24":"#ef4444";
+    if(timeLeft<=0){clearInterval(timerId);if(!answered)answer(null)}
+  },100);
+}
+function answer(saidScam){
+  if(answered)return;answered=true;clearInterval(timerId);
+  var s=order[idx], timedOut=(saidScam===null);
+  var right=!timedOut&&(saidScam===s.scam);
+  $("legitBtn").disabled=true;$("scamBtn").disabled=true;
+  var v=$("verdict"), html="";
+  if(right){
+    streak++;bestStreak=Math.max(bestStreak,streak);correct++;
+    var speedBonus=Math.round(timeLeft/TIME_LIMIT*50);
+    var mult=1+Math.min(streak-1,4)*0.5;
+    var pts=Math.round((100+speedBonus)*mult);
+    score+=pts;beep(true);floatPts("+"+pts+(mult>1?"  ×"+mult+" 🔥":""),"#4ade80");
+    html="<h2>"+(s.scam?"🚨 Correct — it's a SCAM!":"✅ Correct — it's legit!")+"</h2>";
+  }else{
+    streak=0;lives--;beep(false);
+    var phone=$("phone");phone.classList.remove("shake");void phone.offsetWidth;phone.classList.add("shake");
+    if(navigator.vibrate)navigator.vibrate(120);
+    html="<h2>"+(timedOut?"⏰ Time's up!":s.scam?"😱 Ouch — that was a SCAM":"😅 False alarm — that was legit")+"</h2>";
+  }
+  html+="<p><b>"+(s.scam?"Red flags:":"Why it's safe:")+"</b></p><ul>";
+  s.flags.forEach(function(f){html+="<li>"+f+"</li>"});
+  html+="</ul><div class='tip'>💡 <b>Remember:</b> "+s.tip+"</div>";
+  v.innerHTML=html;
+  v.className=right?"good":"bad";
+  v.style.display="block";
+  $("actions").style.display="none";
+  $("nextBtn").style.display="block";
+  $("nextBtn").textContent=(lives<=0||idx===order.length-1)?"See my result 🏁":"Next message ➡️";
+  updateHud();
+  v.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function next(){
+  if(lives<=0||idx===order.length-1){endGame();return}
+  idx++;showRound();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function endGame(){
+  $("gameScreen").classList.add("hidden");
+  $("hud").classList.add("hidden");
+  $("endScreen").classList.remove("hidden");
+  $("progressBar").style.width="100%";
+  var total=order.length, pct=correct/total, rank,emoji,msg;
+  if(lives<=0&&pct<0.5){emoji="🎣";rank="Scammer's Favourite";msg="The AI scammers got you this time — but now you know their tricks. Play again and watch for urgency, secrecy and lookalike addresses."}
+  else if(pct<0.6){emoji="🌱";rank="Scam Rookie";msg="A solid start! Remember: urgency + secrecy + a weird address = stop and verify through a channel you trust."}
+  else if(pct<0.8){emoji="👀";rank="Sharp-Eyed Spotter";msg="Nice radar! You caught most traps. The deepfake and invoice rounds fool even professionals — keep verifying."}
+  else if(pct<1){emoji="🕵️";rank="Scam Hunter";msg="Excellent! Scammers would hate you. Teach a friend or grandparent the family code-word trick."}
+  else{emoji="🏆";rank="Grandmaster of Trust";msg="PERFECT SCORE! Not even the deepfake CEO fooled you. You are officially scam-proof (still verify big payments though 😉)."}
+  $("endEmoji").textContent=emoji;
+  $("endRank").textContent=rank;
+  $("endMsg").textContent=msg;
+  $("finalScore").textContent=score;
+  $("finalCorrect").textContent=correct+"/"+total;
+  $("finalStreak").textContent=bestStreak;
+  $("shareText").textContent="🕵️ I scored "+score+" pts ("+correct+"/"+total+") on Spot the Scam! and earned the rank \""+rank+"\" "+emoji+"\nCan you beat the AI scammers? Play free:";
+  if(pct>=0.6)confetti();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+/* ============ FX ============ */
+var audioCtx=null;
+function beep(good){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.connect(g);g.connect(audioCtx.destination);
+    o.frequency.value=good?880:220;o.type=good?"sine":"sawtooth";
+    g.gain.setValueAtTime(0.12,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.25);
+    o.start();o.stop(audioCtx.currentTime+0.25);
+    if(good)setTimeout(function(){beep2()},110);
+  }catch(e){}
+}
+function beep2(){
+  try{var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.connect(g);g.connect(audioCtx.destination);o.frequency.value=1318;o.type="sine";
+  g.gain.setValueAtTime(0.1,audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.3);
+  o.start();o.stop(audioCtx.currentTime+0.3)}catch(e){}
+}
+function floatPts(text,color){
+  var el=document.createElement("div");el.className="floatPts";el.textContent=text;el.style.color=color;
+  el.style.left=(window.innerWidth/2-50)+"px";el.style.top="180px";
+  document.body.appendChild(el);setTimeout(function(){el.remove()},1150);
+}
+function confetti(){
+  var c=$("confetti"),ctx=c.getContext("2d");
+  c.width=window.innerWidth;c.height=window.innerHeight;
+  var parts=[],colors=["#fbbf24","#f472b6","#a78bfa","#34d399","#60a5fa"];
+  for(var i=0;i<140;i++)parts.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*0.5,
+    w:6+Math.random()*7,h:8+Math.random()*8,vy:2.2+Math.random()*3,vx:-1.6+Math.random()*3.2,
+    rot:Math.random()*Math.PI,vr:-0.12+Math.random()*0.24,col:colors[i%colors.length]});
+  var t0=Date.now();
+  (function frame(){
+    ctx.clearRect(0,0,c.width,c.height);
+    parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.col;
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore()});
+    if(Date.now()-t0<3200)requestAnimationFrame(frame);
+    else ctx.clearRect(0,0,c.width,c.height);
+  })();
+}
+/* ============ WIRE UP ============ */
+$("startBtn").addEventListener("click",startGame);
+$("againBtn").addEventListener("click",startGame);
+$("legitBtn").addEventListener("click",function(){answer(false)});
+$("scamBtn").addEventListener("click",function(){answer(true)});
+$("nextBtn").addEventListener("click",next);
+$("copyBtn").addEventListener("click",function(){
+  var text=$("shareText").textContent+" "+window.location.href;
+  var btn=$("copyBtn");
+  function done(){btn.textContent="✅ Copied!";setTimeout(function(){btn.textContent="📋 Copy my result"},2000)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,done)}
+  else{var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy")}catch(e){}ta.remove();done()}
+});
+document.addEventListener("keydown",function(e){
+  if(!$("gameScreen").classList.contains("hidden")){
+    if(!answered&&(e.key==="ArrowLeft"||e.key.toLowerCase()==="l"))answer(false);
+    else if(!answered&&(e.key==="ArrowRight"||e.key.toLowerCase()==="s"))answer(true);
+    else if(answered&&(e.key==="Enter"||e.key===" "))next();
+  }
+});
+</script>
+</body>
+</html>
