@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Graveyard Shift — a ChatEVM × poidh séance for forgotten bounties</title>
+<meta name="description" content="Forgotten poidh bounties with zero claims, summoned one by one. A 200,000-parameter model living inside Ethereum mainnet speaks for each ghost — verbatim, onchain, free to verify. Built for poidh bounty #1601.">
+<meta property="og:title" content="The Graveyard Shift — ChatEVM × poidh (bounty #1601)">
+<meta property="og:description" content="A séance for forgotten poidh bounties. The ghost speaks through ChatEVM on Ethereum mainnet; you leave with a resurrection plan.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://raw.githack.com/ahmadkhoiri271092-netizen/bounty/main/poidh/chatevm-graveyard/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%AA%A6%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b0e14;--bg2:#101623;--card:#141b2c;--card2:#182136;--ink:#e8ecf6;--mut:#9aa6c2;--dim:#6b7694;--line:#26304d;--gold:#f4c95d;--mint:#7ef0c1;--vio:#b18cff;--red:#ff7a8a;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 500px at 50% -120px,#1d2a4a 0%,var(--bg) 55%);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--mint)}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 70px}
+header{padding:52px 0 8px;text-align:center}
+.moon{font-size:44px;line-height:1}
+h1{font-size:clamp(34px,6vw,58px);margin:10px 0 4px;letter-spacing:.5px}
+h1 .x{color:var(--gold)}
+.tag{color:var(--mut);font-size:clamp(15px,2.4vw,19px);max-width:760px;margin:8px auto}
+.tag b{color:var(--ink)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 6px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 13px;font-size:13px;color:var(--mut)}
+.pill b{color:var(--gold);font-family:var(--mono);font-weight:600}
+.pill .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dim);margin-right:6px}
+.pill .dot.on{background:var(--mint);box-shadow:0 0 8px var(--mint)}
+h2{font-size:24px;margin:44px 0 6px}
+.sub{color:var(--mut);margin:0 0 18px;max-width:820px}
+.grave-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px}
+.tomb{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:90px 90px 14px 14px;padding:34px 18px 18px;text-align:center;cursor:pointer;transition:transform .15s,border-color .15s;position:relative}
+.tomb:hover{transform:translateY(-3px);border-color:var(--vio)}
+.tomb.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 10px 30px rgba(0,0,0,.45)}
+.tomb .rip{font-family:var(--mono);color:var(--dim);letter-spacing:4px;font-size:12px}
+.tomb h3{margin:8px 0 6px;font-size:16px;line-height:1.35;min-height:44px}
+.tomb .amt{color:var(--gold);font-family:var(--mono);font-weight:700}
+.tomb .meta{color:var(--mut);font-size:13px;margin-top:4px}
+.tomb .dust{margin-top:10px;font-size:12px;color:var(--vio);font-family:var(--mono)}
+.tomb .err{color:var(--red);font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:18px}
+.panel h3{margin:0 0 4px;font-size:21px}
+.kv{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--mut);font-size:14px;margin:10px 0}
+.kv b{color:var(--ink);font-family:var(--mono);font-weight:600}
+.desc{color:var(--mut);white-space:pre-wrap;word-break:break-word;max-height:150px;overflow:auto;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:14px;background:var(--bg2)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:11px 18px}
+button:hover{border-color:var(--mint)}
+button.primary{background:linear-gradient(180deg,#ffd97a,var(--gold));color:#241a02;border-color:#caa64a;font-weight:700}
+button.primary:hover{filter:brightness(1.06)}
+button:disabled{opacity:.55;cursor:wait}
+input,select{font:inherit;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+input[type=text]{flex:1;min-width:200px}
+.mono{font-family:var(--mono);font-size:13px;word-break:break-all}
+.ghost{margin-top:20px;border:1px solid #3a2f5e;background:radial-gradient(600px 220px at 50% 0%,#241a45,var(--bg2));border-radius:18px;padding:24px;text-align:center;display:none}
+.ghost.show{display:block}
+.ghost .who{font-family:var(--mono);letter-spacing:3px;color:var(--vio);font-size:12px}
+.ghost blockquote{font-size:clamp(21px,3.6vw,30px);line-height:1.35;margin:14px auto;max-width:760px;font-style:italic}
+.ghost .read{color:var(--mut);font-size:14px}
+.ghost .read code{color:var(--mint);font-family:var(--mono)}
+.receipt{text-align:left;margin:18px auto 0;max-width:820px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.receipt div{margin:3px 0}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px;text-align:left}
+.plan .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.plan h4{margin:0 0 8px;color:var(--gold);font-size:15px}
+.plan ul{margin:0;padding-left:18px;color:var(--mut);font-size:14px}
+.plan p{margin:0;color:var(--mut);font-size:14px}
+.status{color:var(--mut);font-size:14px;min-height:22px;margin-top:10px}
+.status.err{color:var(--red)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.how .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.how h3{margin:0 0 8px;font-size:17px}
+.how p{color:var(--mut);margin:0;font-size:14.5px}
+footer{margin-top:54px;border-top:1px solid var(--line);padding-top:20px;color:var(--mut);font-size:14px;text-align:center}
+.candle{animation:flick 2.2s infinite;display:inline-block}
+@keyframes flick{0%,100%{opacity:1}45%{opacity:.55}60%{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.candle{animation:none}.tomb{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="moon" aria-hidden="true">🌕</div>
+  <h1>The Graveyard Shift<br><span class="x">ChatEVM × poidh</span></h1>
+  <p class="tag">A séance for <b>forgotten poidh bounties</b> — the ones sitting open with zero claims while their ETH gathers dust. Pick a tombstone. A <b>200,000-parameter model living inside Ethereum mainnet</b> speaks for the ghost, verbatim and verifiable. You leave with a resurrection plan.</p>
+  <div class="pills" id="pills">
+    <span class="pill"><span class="dot" id="dotL1"></span>Ethereum L1 <b id="l1block">…</b></span>
+    <span class="pill">ChatEVM model <b>0x3165…c6d0</b></span>
+    <span class="pill">poidh bounty <b>#1601</b> · <b id="b1601">loading…</b></span>
+    <span class="pill">no wallet · no backend · no API keys</span>
+  </div>
+</header>
+
+<h2>🪦 The graveyard <span class="candle" aria-hidden="true">🕯️</span></h2>
+<p class="sub">Eight real poidh bounties, fetched live from poidh's public data endpoint right now — every one still open, every one with <b>zero claims</b> when last checked. Dust score = days forgotten × reward, divided by claims + 1. Click a tombstone to summon it. (If a ghost has been rescued since, its stone will say so — the data is live, not staged.)</p>
+<div class="grave-grid" id="graves"><p class="sub">Digging…</p></div>
+
+<div class="panel" id="chamber" aria-live="polite">
+  <h3 id="cTitle">No ghost summoned yet</h3>
+  <div class="kv" id="cKv"><span>Choose a tombstone above — or summon any poidh bounty by number below.</span></div>
+  <div class="desc" id="cDesc" hidden></div>
+  <div class="row">
+    <button class="primary" id="seanceBtn" disabled>🕯️ Hold the séance — ask ChatEVM</button>
+    <a id="cLink" href="https://poidh.xyz/base/bounty/1601" target="_blank" rel="noopener" hidden>Open this bounty on poidh ↗</a>
+  </div>
+  <div class="status" id="cStatus"></div>
+
+  <div class="ghost" id="ghost">
+    <div class="who">THE GHOST SPEAKS — CHATEVM, ETHEREUM MAINNET, VERBATIM</div>
+    <blockquote id="gReply"></blockquote>
+    <p class="read">It read only this much of the bounty (its whole window is 12 tokens): <code id="gRead"></code></p>
+    <div class="receipt mono" id="gReceipt"></div>
+    <div class="plan" id="gPlan"></div>
+    <div class="row" style="justify-content:center">
+      <button id="copyShare">Copy resurrection post</button>
+      <button id="copyVerify">Copy verify command</button>
+      <button id="dlCard">Download epitaph card (PNG)</button>
+    </div>
+  </div>
+</div>
+
+<h2>🔮 Summon any bounty</h2>
+<p class="sub">Any poidh bounty, any chain, dead or alive. We fetch its live public data, distil its title into the model's 12-token window, and let the ghost speak.</p>
+<div class="panel">
+  <div class="row" style="margin-top:0">
+    <select id="chainSel" aria-label="Chain">
+      <option value="base" selected>Base</option>
+      <option value="arbitrum">Arbitrum</option>
+      <option value="mainnet">Ethereum mainnet</option>
+    </select>
+    <input type="text" id="idInput" inputmode="numeric" placeholder="Bounty number, e.g. 1601" aria-label="Bounty number">
+    <button id="summonBtn">Summon</button>
+  </div>
+  <div class="status" id="sStatus"></div>
+</div>
+
+<h2>💬 Ask the ghost anything</h2>
+<p class="sub">Free-form, straight to the model on L1. Keep it short — ChatEVM reads at most <b>12 tokens</b> (about seven words) and 160 bytes. Its reply is generated entirely inside the EVM: no AI API, no oracle, no server of ours.</p>
+<div class="panel">
+  <div class="row" style="margin-top:0">
+    <input type="text" id="askInput" maxlength="160" placeholder="e.g. should i claim the forgotten bounty" aria-label="Your question">
+    <button class="primary" id="askBtn">Ask ChatEVM</button>
+  </div>
+  <div class="status" id="aStatus"></div>
+  <div class="ghost" id="askGhost">
+    <div class="who">CHATEVM ANSWERS</div>
+    <blockquote id="aReply"></blockquote>
+    <p class="read">It read: <code id="aRead"></code></p>
+    <div class="receipt mono" id="aReceipt"></div>
+  </div>
+</div>
+
+<h2>⚙️ How the séance works</h2>
+<div class="how">
+  <div class="box"><h3>1 · poidh data, live</h3><p>Every tombstone and summon loads <span class="mono">poidh.xyz/&lt;chain&gt;/bounty/&lt;id&gt;/data</span> in your browser — title, reward, claims, winner, status. Nothing is cached here; rescue a bounty and this page notices.</p></div>
+  <div class="box"><h3>2 · ChatEVM, on L1</h3><p>Your browser sends a free <span class="mono">eth_call</span> to the real ChatEVM model contract on Ethereum mainnet (<span class="mono">chat(bytes)</span>, ~10M gas of inference, zero gas paid). The reply, the exact text it read, and its seed come back verbatim — copy the verify command and replay it yourself.</p></div>
+  <div class="box"><h3>3 · The resurrection plan</h3><p>The ghost's words are the model's. The plan under them is this page's honest, deterministic reading: an omen drawn from the reply, a rescue angle, and a proof checklist mined from the bounty's own description. No pretending the tiny model wrote your strategy.</p></div>
+  <div class="box"><h3>Built to outlive us</h3><p>One static HTML file. No backend, no keys, no wallet, no maintenance. As long as Ethereum, poidh's data endpoint, and a public RPC exist, the graveyard shift keeps working. Source is open on GitHub (link below).</p></div>
+</div>
+
+<footer>
+  <p>Built for <a href="https://poidh.xyz/base/bounty/1601" target="_blank" rel="noopener">poidh bounty #1601 — “Build the coolest thing using ChatEVM x poidh”</a>.</p>
+  <p>Credits: <a href="https://chatevm.abxfs.app" target="_blank" rel="noopener">ChatEVM</a> by <a href="https://x.com/RyleyOh" target="_blank" rel="noopener">@RyleyOh</a> (ryley-o.eth, CC0) · <a href="https://poidh.xyz" target="_blank" rel="noopener">poidh</a> — pics or it didn't happen · <a href="https://docs.poidh.xyz" target="_blank" rel="noopener">poidh docs</a></p>
+  <p class="mono">ChatEVM model (Ethereum mainnet): <a href="https://etherscan.io/address/0x3165ad535cfde975687fcb1999a7b6f8e9b1c6d0" target="_blank" rel="noopener">0x3165ad535cfde975687fcb1999a7b6f8e9b1c6d0</a><br>
+  poidh v3 core (Base): <a href="https://basescan.org/address/0x5555Fa783936C260f77385b4E153B9725feF1719" target="_blank" rel="noopener">0x5555Fa783936C260f77385b4E153B9725feF1719</a><br>
+  Source (open, MIT): <a href="https://github.com/ahmadkhoiri271092-netizen/bounty/tree/main/poidh/chatevm-graveyard" target="_blank" rel="noopener">github.com/ahmadkhoiri271092-netizen/bounty/poidh/chatevm-graveyard</a></p>
+  <p id="cardLine" class="mono"></p>
+</footer>
+</div>
+
+<script>
+'use strict';
+/* The Graveyard Shift — ChatEVM x poidh. MIT. One file, no dependencies.
+   ChatEVM interface (IChatModel, CC0, from chatevm.abxfs.app):
+     chat(bytes)   selector 0x5277e753 -> Answer{bytes read, bytes reply, bytes32 seed}
+     card()        selector 0x9ec8f8aa -> string (JSON model card)
+   Model: 0x3165ad535cfde975687fcb1999a7b6f8e9b1c6d0 on Ethereum mainnet.
+   poidh data: https://poidh.xyz/<chain>/bounty/<id>/data (CORS *). */
+const MODEL='0x3165ad535cfde975687fcb1999a7b6f8e9b1c6d0';
+const RPCS=['https://ethereum-rpc.publicnode.com','https://eth.drpc.org','https://rpc.mevblocker.io'];
+const GRAVES=[993,1190,1192,1074,1237,1372,1398,1475]; // Base, open, 0 claims when chosen; re-fetched live
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const short=a=>a?String(a).slice(0,6)+'…'+String(a).slice(-4):'—';
+const ethOf=wei=>{const v=Number(BigInt(wei||0))/1e18;return v>=0.01?v.toFixed(4):v.toFixed(6)};
+const daysOld=ts=>Math.max(0,Math.floor((Date.now()/1000-Number(ts||0))/86400));
+
+/* ---------- minimal ABI (chat / card) ---------- */
+const hexWord=n=>BigInt(n).toString(16).padStart(64,'0');
+const bytesHex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+const padHex=b=>bytesHex(b)+'00'.repeat((32-b.length%32)%32);
+function encChat(prompt){const b=new TextEncoder().encode(prompt);return '0x5277e753'+hexWord(32)+hexWord(b.length)+padHex(b)}
+function decBytesAt(h,off){const s=2+off*2,len=Number(BigInt('0x'+h.slice(s,s+64)));const body=h.slice(s+64,s+64+len*2);return new TextDecoder().decode(Uint8Array.from((body.match(/../g)||[]).map(x=>parseInt(x,16))))}
+function decAnswer(h){const base=Number(BigInt('0x'+h.slice(2,66)));const at=i=>Number(BigInt('0x'+h.slice(2+(base+32*i)*2,2+(base+32*i+32)*2)));
+  return {read:decBytesAt(h,base+at(0)),reply:decBytesAt(h,base+at(1)),seed:'0x'+h.slice(2+(base+64)*2,2+(base+96)*2)}}
+function decString(h){return decBytesAt(h,Number(BigInt('0x'+h.slice(2,66))))}
+
+async function rpc(method,params){
+  let last;
+  for(const url of RPCS){
+    try{
+      const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const j=await r.json();
+      if(j.error)throw new Error(j.error.message||JSON.stringify(j.error).slice(0,160));
+      return {result:j.result,rpc:url};
+    }catch(e){last=e}
+  }
+  throw last||new Error('all RPCs failed');
+}
+async function askModelOnce(prompt){
+  const data=encChat(prompt);
+  const t0=performance.now();
+  const {result,rpc:url}=await rpc('eth_call',[{to:MODEL,data,gas:'0x1000000'},'latest']);
+  const ms=Math.round(performance.now()-t0);
+  let block=null; try{block=parseInt((await rpc('eth_blockNumber',[])).result,16)}catch(e){}
+  return {...decAnswer(result),prompt,calldata:data,rpc:url,ms,block};
+}
+/* The model REVERTS ("too long") past 12 BPE tokens — long words burn tokens fast
+   (verified live: "interview politician about crypto" reverts, "interview politician"
+   answers). So: try, and on a too-long revert drop the last word and ask again. */
+async function askModel(prompt){
+  let p=prompt.trim().slice(0,160),lastErr;
+  while(p){
+    try{return await askModelOnce(p)}
+    catch(e){
+      lastErr=e;
+      if(!/too long|revert/i.test(e.message))throw e;
+      const words=p.split(/\s+/);
+      if(words.length<=1)throw e;
+      p=words.slice(0,-1).join(' ');
+    }
+  }
+  throw lastErr||new Error('empty prompt');
+}
+
+/* ---------- poidh data ---------- */
+async function fetchBounty(chain,id){
+  const r=await fetch(`https://poidh.xyz/${chain}/bounty/${id}/data`);
+  if(!r.ok)throw new Error('poidh data HTTP '+r.status);
+  const b=await r.json();
+  if(!b||!b.title)throw new Error('bounty not found');
+  return {...b,_chain:chain,_id:id};
+}
+const dustScore=b=>Math.round(daysOld(b.createdAt)*(Number(BigInt(b.amount||0))/1e18)*1000/((b.claims?.length||0)+1));
+
+/* Distil a title into the model's window: lowercase words it can read.
+   Starts at ~5 words / 36 chars; askModel() shortens further if the model
+   reverts "too long" (12-token cap), so a séance never dies on a long title. */
+function distil(title){
+  const words=String(title).toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w.length>1);
+  let out='';
+  for(const w of words){if((out+' '+w).trim().length>36)break;out=(out+' '+w).trim();if(out.split(' ').length>=5)break}
+  return out||'forgotten bounty';
+}
+
+/* ---------- deterministic resurrection reading ---------- */
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+const OMENS=[
+  ['The candle leans toward the claimant','Speed beats polish here — a honest first proof today outranks a perfect one next month.'],
+  ['Dust, disturbed','The bounty is not unwanted, just unseen. Visibility is half the rescue: post the proof where its issuer actually looks.'],
+  ['A name half-remembered','Lead with the story, not the artefact. Issuers fund the claim they can retell in one sentence.'],
+  ['The gate is unlocked','Nobody has claimed because nobody tried, not because it is hard. The bar is “real and complete”, not “best ever”.'],
+  ['Cold earth, warm coin','The reward has waited this long; it will not wait forever. Someone else is reading this tombstone too.'],
+  ['The ghost wants witnesses','Bring receipts: timestamps, links, and one screenshot that proves it happened without a paragraph of explanation.'],
+];
+function proofChecklist(b){
+  const d=(b.description||'').toLowerCase(),items=[];
+  if(/photo|pic|screenshot|image/.test(d))items.push('A clear photo / screenshot as the claim image');
+  if(/video|record|film/.test(d))items.push('A video link (post it somewhere public, link it in the claim)');
+  if(/link|url|website|site|app|build|deploy/.test(d))items.push('A live, public link that works without login');
+  if(/post|tweet|cast|share|social/.test(d))items.push('The public post the description asks for, linked as proof');
+  if(/github|code|open.?source|repo/.test(d))items.push('Public source code / repository link');
+  if(/first|wins|legit/.test(d))items.push('Move first — this one smells like first-legit-claim-wins');
+  if(!items.length)items.push('Read the full description on poidh and mirror its exact ask','One proof artefact that needs no explanation','A claim title that says what you did, not what you will do');
+  items.push('Claim on poidh before someone else resurrects it');
+  return items.slice(0,5);
+}
+function planHtml(b,ans){
+  const h=hashStr(ans.seed+b.title);
+  const [omen,omenText]=OMENS[h%OMENS.length];
+  const claims=b.claims?.length||0,age=daysOld(b.createdAt);
+  const angle=claims===0
+    ?`Zero claims in ${age} days for ${ethOf(b.amount)} ETH. You are not competing — you are arriving. A complete, honest proof is the whole game.`
+    :`${claims} claim${claims===1?'':'s'} in ${age} days. Read the existing claims first, then do the one thing none of them did.`;
+  return `<div class="box"><h4>🔮 Omen — ${esc(omen)}</h4><p>${esc(omenText)}</p></div>
+  <div class="box"><h4>⛏️ Rescue angle</h4><p>${esc(angle)}</p></div>
+  <div class="box"><h4>📸 Proof checklist (mined from its own description)</h4><ul>${proofChecklist(b).map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`;
+}
+
+/* ---------- state + rendering ---------- */
+let current=null,lastAns=null;
+function renderChamber(b){
+  current=b;lastAns=null;$('ghost').classList.remove('show');
+  $('cTitle').textContent=b.title;
+  const claims=b.claims?.length||0;
+  $('cKv').innerHTML=
+    `<span>chain <b>${esc(b._chain)}</b></span><span>bounty <b>#${esc(b._id)}</b></span>`+
+    `<span>reward <b>${ethOf(b.amount)} ETH</b>${b.priceUsd?` (~$${Number(b.priceUsd).toFixed(2)})`:''}</span>`+
+    `<span>claims <b>${claims}</b></span><span>age <b>${daysOld(b.createdAt)} days</b></span>`+
+    `<span>status <b>${esc(b.statusLabel||b.status||'')}</b>${b.acceptingClaims?' · accepting claims':''}</span>`+
+    `<span>issuer <b>${esc(short(b.issuer))}</b></span>`+
+    (b.winningClaim?`<span>winner <b>${esc(b.winningClaim.title||'chosen')}</b></span>`:'');
+  const d=$('cDesc');d.hidden=false;d.textContent=(b.description||'').slice(0,1600);
+  const link=$('cLink');link.hidden=false;link.href=b.url||`https://poidh.xyz/${b._chain}/bounty/${b._id}`;
+  $('seanceBtn').disabled=false;
+  $('cStatus').textContent=`The ghost will be asked about: “${distil(b.title)}” — trimmed to its 12-token window (shortened further automatically if the model says “too long”).`;
+  $('cStatus').className='status';
+  document.querySelectorAll('.tomb').forEach(t=>t.classList.toggle('sel',t.dataset.chain===b._chain&&+t.dataset.id===+b._id));
+}
+function receiptHtml(ans){
+  return `<div>model&nbsp;&nbsp;: ${MODEL} (Ethereum mainnet)</div>`+
+  `<div>call&nbsp;&nbsp;&nbsp;: chat(bytes) via free eth_call · ${ans.ms} ms · RPC ${esc(new URL(ans.rpc).host)}${ans.block?` · L1 block ${ans.block.toLocaleString()}`:''}</div>`+
+  `<div>seed&nbsp;&nbsp;&nbsp;: ${esc(ans.seed)}</div>`+
+  `<div>prompt&nbsp;: ${esc(JSON.stringify(ans.prompt))}</div>`;
+}
+async function holdSeance(){
+  if(!current)return;
+  const btn=$('seanceBtn');btn.disabled=true;
+  $('cStatus').textContent='Lighting candles… calling the model inside Ethereum mainnet (about 10M gas of inference, free via eth_call)…';
+  $('cStatus').className='status';
+  try{
+    const ans=await askModel(distil(current.title));
+    lastAns=ans;
+    $('gReply').textContent='“'+ans.reply+'”';
+    $('gRead').textContent=ans.read;
+    $('gReceipt').innerHTML=receiptHtml(ans);
+    $('gPlan').innerHTML=planHtml(current,ans);
+    $('ghost').classList.add('show');
+    $('cStatus').textContent='The ghost has spoken. The words are the model’s, verbatim; the plan below is this page’s reading of them.';
+  }catch(e){
+    $('cStatus').textContent='The séance failed: '+e.message+' — public RPCs get busy; try again in a moment.';
+    $('cStatus').className='status err';
+  }finally{btn.disabled=false}
+}
+
+/* ---------- graveyard ---------- */
+async function loadGraves(){
+  const grid=$('graves');grid.innerHTML='';
+  const results=await Promise.allSettled(GRAVES.map(id=>fetchBounty('base',id)));
+  const stones=results.map((r,i)=>r.status==='fulfilled'?r.value:{_id:GRAVES[i],_chain:'base',_err:r.reason.message});
+  stones.sort((a,b)=>(b._err?-1:dustScore(b))-(a._err?-1:dustScore(a)));
+  for(const b of stones){
+    const el=document.createElement('article');el.className='tomb';el.tabIndex=0;
+    el.dataset.chain=b._chain;el.dataset.id=b._id;
+    if(b._err){el.innerHTML=`<div class="rip">R · I · P</div><h3>base #${b._id}</h3><p class="err">Could not load live data (${esc(b._err)}). Click to retry in the chamber.</p>`}
+    else{
+      const claims=b.claims?.length||0;
+      el.innerHTML=`<div class="rip">R · I · P</div><h3>${esc(b.title)}</h3>
+      <div class="amt">${ethOf(b.amount)} ETH</div>
+      <div class="meta">${claims} claim${claims===1?'':'s'} · ${daysOld(b.createdAt)} days forgotten<br>${b.acceptingClaims?'still accepting claims':'no longer accepting'}</div>
+      <div class="dust">dust score ${dustScore(b)}</div>`;
+    }
+    const pick=async()=>{ if(b._err){try{renderChamber(await fetchBounty(b._chain,b._id))}catch(e){$('cStatus').textContent='Still unreachable: '+e.message;$('cStatus').className='status err'} }
+      else renderChamber(b);
+      $('chamber').scrollIntoView({behavior:'smooth',block:'start'}); };
+    el.addEventListener('click',pick);
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
+    grid.appendChild(el);
+  }
+  const first=stones.find(b=>!b._err);
+  if(first&&!current)renderChamber(first);
+}
+
+/* ---------- header live bits ---------- */
+async function loadHeader(){
+  try{const {result}=await rpc('eth_blockNumber',[]);$('l1block').textContent='#'+parseInt(result,16).toLocaleString();$('dotL1').classList.add('on')}catch(e){$('l1block').textContent='unreachable'}
+  try{const b=await fetchBounty('base',1601);$('b1601').textContent=`${ethOf(b.amount)} ETH · ${b.claims?.length||0} claims`}catch(e){$('b1601').textContent='—'}
+  try{const {result}=await rpc('eth_call',[{to:MODEL,data:'0x9ec8f8aa'},'latest']);const card=JSON.parse(decString(result));
+    $('cardLine').textContent=`model card() live from L1: ${card.name} v${card.version} · ${Number(card.model?.parameters||0).toLocaleString()} parameters · ${card.model?.layers} layers · vocab ${card.model?.vocabulary} · max prompt ${card.maxPromptTokens} tokens / ${card.maxPromptBytes} bytes · ${card.license}`;
+  }catch(e){/* card line is a bonus */}
+}
+
+/* ---------- actions ---------- */
+$('seanceBtn').addEventListener('click',holdSeance);
+$('summonBtn').addEventListener('click',async()=>{
+  const id=parseInt($('idInput').value,10),chain=$('chainSel').value;
+  if(!id||id<1){$('sStatus').textContent='Enter a bounty number first.';$('sStatus').className='status err';return}
+  $('sStatus').textContent=`Summoning ${chain} #${id}…`;$('sStatus').className='status';
+  try{const b=await fetchBounty(chain,id);renderChamber(b);$('sStatus').textContent='Summoned. Hold the séance above.';
+    $('chamber').scrollIntoView({behavior:'smooth',block:'start'});}
+  catch(e){$('sStatus').textContent='Summon failed: '+e.message;$('sStatus').className='status err'}
+});
+$('askBtn').addEventListener('click',async()=>{
+  const q=$('askInput').value.trim();
+  if(!q){$('aStatus').textContent='Ask something first — short is fine, it only reads ~7 words.';$('aStatus').className='status err';return}
+  const btn=$('askBtn');btn.disabled=true;$('aStatus').textContent='Asking the model on Ethereum mainnet…';$('aStatus').className='status';
+  try{const ans=await askModel(q.slice(0,160));
+    $('aReply').textContent='“'+ans.reply+'”';$('aRead').textContent=ans.read;
+    $('aReceipt').innerHTML=receiptHtml(ans);$('askGhost').classList.add('show');
+    $('aStatus').textContent='Answered entirely inside the EVM.';
+  }catch(e){$('aStatus').textContent='No answer: '+e.message;$('aStatus').className='status err'}
+  finally{btn.disabled=false}
+});
+async function copyText(t,btn){
+  try{await navigator.clipboard.writeText(t);const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,1600)}
+  catch(e){prompt('Copy this:',t)}
+}
+$('copyShare').addEventListener('click',e=>{
+  if(!current||!lastAns)return;
+  copyText(`🪦 I held a séance for a forgotten @poidhxyz bounty: “${current.title}” (${ethOf(current.amount)} ETH, ${current.claims?.length||0} claims, ${daysOld(current.createdAt)} days old).\n\nThe ghost — ChatEVM, a model living inside Ethereum mainnet — said: “${lastAns.reply}”\n\nResurrect it: ${current.url||''}\nSéance: The Graveyard Shift (poidh #1601)`,e.target);
+});
+$('copyVerify').addEventListener('click',e=>{
+  if(!lastAns)return;
+  copyText(`# Replay this exact ChatEVM answer (free eth_call, Ethereum mainnet)\ncast call ${MODEL} --rpc-url https://ethereum-rpc.publicnode.com --gas-limit 16777216 ${lastAns.calldata}\n# prompt: ${JSON.stringify(lastAns.prompt)}  seed: ${lastAns.seed}`,e.target);
+});
+$('dlCard').addEventListener('click',()=>{
+  if(!current||!lastAns)return;
+  const c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,630);g.addColorStop(0,'#1d2a4a');g.addColorStop(1,'#0b0e14');x.fillStyle=g;x.fillRect(0,0,1200,630);
+  x.textAlign='center';x.fillStyle='#f4c95d';x.font='700 34px system-ui';x.fillText('🪦 THE GRAVEYARD SHIFT',600,84);
+  x.fillStyle='#9aa6c2';x.font='24px system-ui';x.fillText('ChatEVM × poidh · bounty #1601',600,122);
+  const wrap=(text,y,size,color,style='')=>{x.font=`${style} ${size}px system-ui`;x.fillStyle=color;const words=text.split(' ');let line='',yy=y;
+    for(const w of words){if(x.measureText(line+' '+w).width>980){x.fillText(line,600,yy);yy+=size*1.3;line=w}else line=line?line+' '+w:w}
+    x.fillText(line,600,yy);return yy};
+  let y=wrap('“'+current.title+'”',196,32,'#e8ecf6','700');
+  y=wrap(`${ethOf(current.amount)} ETH · ${current.claims?.length||0} claims · ${daysOld(current.createdAt)} days forgotten`,y+52,25,'#f4c95d');
+  y=wrap('The ghost said: “'+lastAns.reply+'”',y+76,30,'#b18cff','italic');
+  x.fillStyle='#6b7694';x.font='20px ui-monospace,monospace';
+  x.fillText('seed '+lastAns.seed.slice(0,26)+'… · model '+MODEL.slice(0,14)+'… (Ethereum mainnet)',600,566);
+  const a=document.createElement('a');a.download=`epitaph-poidh-${current._chain}-${current._id}.png`;a.href=c.toDataURL('image/png');a.click();
+});
+
+loadHeader();
+loadGraves();
+</script>
+</body>
+</html>

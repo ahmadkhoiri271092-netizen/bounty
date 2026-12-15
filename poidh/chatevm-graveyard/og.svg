@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d2a4a"/><stop offset="1" stop-color="#0b0e14"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="105" r="52" fill="#f4c95d" opacity="0.92"/>
+  <circle cx="1028" cy="92" r="48" fill="#1d2a4a" opacity="0.35"/>
+  <text x="80" y="150" font-family="system-ui,sans-serif" font-size="30" fill="#b18cff" letter-spacing="6">POIDH BOUNTY #1601</text>
+  <text x="78" y="238" font-family="system-ui,sans-serif" font-size="84" font-weight="700" fill="#e8ecf6">The Graveyard Shift</text>
+  <text x="80" y="308" font-family="system-ui,sans-serif" font-size="44" font-weight="600" fill="#f4c95d">ChatEVM × poidh</text>
+  <text x="80" y="392" font-family="system-ui,sans-serif" font-size="31" fill="#9aa6c2">A séance for forgotten poidh bounties — zero claims,</text>
+  <text x="80" y="436" font-family="system-ui,sans-serif" font-size="31" fill="#9aa6c2">dusty ETH, and a 200k-parameter ghost on Ethereum L1.</text>
+  <g font-family="system-ui,sans-serif" font-size="24" fill="#9aa6c2">
+    <path d="M110 560 v-58 a34 34 0 0 1 68 0 v58 z" fill="#141b2c" stroke="#26304d"/>
+    <text x="144" y="532" text-anchor="middle" font-size="17" fill="#6b7694">RIP</text>
+    <path d="M230 560 v-58 a34 34 0 0 1 68 0 v58 z" fill="#141b2c" stroke="#f4c95d"/>
+    <text x="264" y="532" text-anchor="middle" font-size="17" fill="#f4c95d">0 claims</text>
+    <path d="M350 560 v-58 a34 34 0 0 1 68 0 v58 z" fill="#141b2c" stroke="#26304d"/>
+    <text x="384" y="532" text-anchor="middle" font-size="17" fill="#6b7694">RIP</text>
+  </g>
+  <text x="80" y="596" font-family="ui-monospace,monospace" font-size="21" fill="#6b7694">model 0x3165ad53…c6d0 · live poidh data · no wallet · no backend</text>
+</svg>
