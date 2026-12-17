@@ -1,0 +1,7 @@
+chain,id,slug,state,action
+base,101,alpha,pending,WAIT
+base,102,beta,not_selected,ARCHIVE
+base,103,gamma,pending,WAIT
+base,104,delta,won,WITHDRAW_AND_FORWARD
+base,105,epsilon,indexer_lag,DO_NOT_RESUBMIT
+base,106,,new,REVIEW_SUITABILITY

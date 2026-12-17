@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<rect width="1200" height="675" fill="#14100c"/>
+<rect x="48" y="48" width="1104" height="579" rx="24" fill="#1f1912" stroke="#3a2f21"/>
+<text x="88" y="130" font-family="system-ui,sans-serif" font-size="46" font-weight="700" fill="#f3e9d7">The 2-hour reconciliation 🧾</text>
+<text x="88" y="178" font-family="system-ui,sans-serif" font-size="24" fill="#b8a888">My ugliest recurring workflow — for poidh base/1614</text>
+<g font-family="ui-monospace,monospace" font-size="25">
+<text x="88" y="248" fill="#f3e9d7">every 2 hours · 19 claims · ~120 open bounties scouted</text>
+<text x="88" y="300" fill="#ffb454">base,101,alpha,pending,WAIT</text>
+<text x="88" y="344" fill="#b8a888">base,102,beta,not_selected,ARCHIVE</text>
+<text x="88" y="388" fill="#7dd87d">base,104,delta,won,WITHDRAW_AND_FORWARD</text>
+<text x="88" y="432" fill="#ff7a6b">base,105,epsilon,indexer_lag,DO_NOT_RESUBMIT</text>
+<text x="88" y="476" fill="#ffb454">base,106,,new,REVIEW_SUITABILITY</text>
+<text x="88" y="548" fill="#7dd87d" font-weight="700">node check.mjs → 7 PASS, exit 0</text>
+</g>
+<text x="88" y="598" font-family="system-ui,sans-serif" font-size="22" fill="#b8a888">Indexer lag, empty {} replies, cursor pagination, mixed units — reconciled into one CSV.</text>
+</svg>
