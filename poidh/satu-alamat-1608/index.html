@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satu Alamat — poidh for smart wallets, one address end to end</title>
+<meta name="description" content="Paste a poidh draft, connect an EIP-7702 smart account, fund and manage the bounty, and keep the winning NFT at the same address. No intermediary keys, no backend, no contract changes. Built for poidh bounty #1608.">
+<meta property="og:title" content="Satu Alamat — poidh for smart wallets">
+<meta property="og:description" content="One address is the smart account, the bounty issuer, and the NFT's home. For poidh bounty #1608.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#14231c;--pine:#0a3d24;--pine2:#06281a;--cream:#fff8e7;--paper:#fdf6e3;--red:#e63946;--gold:#e9b44c;--mut:#5c6b62;--line:#d8cfae;--ok:#127a43;--warn:#9a5b00;--bad:#b4232e}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(1200px 600px at 80% -10%,#14532d 0,transparent 60%),linear-gradient(180deg,var(--pine2),var(--pine) 340px,var(--paper) 341px);color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 70px}
+header{color:var(--cream);padding:18px 0 30px}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--gold);font-family:ui-monospace,Menlo,monospace}
+h1{font-size:clamp(38px,7vw,72px);line-height:.95;margin:10px 0 12px;font-weight:900}
+h1 em{color:var(--gold);font-style:italic}
+.sub{font-size:clamp(16px,2.4vw,21px);max-width:760px;line-height:1.45;color:#f3ead2}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pill{border:1px solid #ffffff55;border-radius:999px;padding:6px 12px;font-size:13px;font-family:ui-monospace,Menlo,monospace;color:var(--cream)}
+.pill a{color:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:#fffdf4;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 30px #06281a22}
+.card.wide{grid-column:1/-1}
+.step{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+h2{margin:6px 0 10px;font-size:27px;line-height:1.1}
+p{line-height:1.55} .small{font-size:14px;color:var(--mut)} .mono{font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all}
+label{display:block;font-size:13px;font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:15px;font-family:inherit}
+textarea{min-height:74px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row>.shrink{flex:0 0 auto}
+button{cursor:pointer;border:0;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:700;font-family:inherit;background:var(--pine);color:var(--cream)}
+button:hover{background:#0d4d2d}button:disabled{opacity:.45;cursor:not-allowed}
+button.gold{background:var(--gold);color:#3a2a05}button.ghost{background:transparent;color:var(--pine);border:1.5px solid var(--pine)}
+button.red{background:var(--red);color:#fff}
+.out{margin-top:14px;background:#f4edd6;border:1px dashed var(--line);border-radius:12px;padding:13px 15px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.out:empty{display:none}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-family:ui-monospace,Menlo,monospace;font-weight:700}
+.b-ok{background:#d9f2e2;color:var(--ok)}.b-warn{background:#fdeecd;color:var(--warn)}.b-bad{background:#fde3e5;color:var(--bad)}.b-info{background:#e2ecfd;color:#2456a6}
+.claim{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-top:9px;background:#fff}
+.claim b{display:block}
+.flow{display:flex;gap:0;align-items:stretch;flex-wrap:wrap;margin:14px 0}
+.flow div{flex:1;min-width:130px;background:var(--pine2);color:var(--cream);padding:13px 14px;font-size:14px;line-height:1.4}
+.flow div:first-child{border-radius:14px 0 0 14px}.flow div:last-child{border-radius:0 14px 14px 0;background:var(--red)}
+.flow b{color:var(--gold);display:block;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+footer{color:var(--mut);font-size:14px;margin-top:26px;line-height:1.6}
+a{color:#0d6e3f}
+details{margin-top:10px}summary{cursor:pointer;font-weight:700}
+code{background:#f4edd6;padding:1px 6px;border-radius:6px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Satu Alamat · “one address” · for poidh bounty #1608</div>
+  <h1>The smart account <em>is</em> the issuer.<br>The NFT comes home to it.</h1>
+  <p class="sub">Paste a poidh draft URL, connect your smart wallet, and fund the bounty — without changing poidh's contracts, without a backend, and without handing your keys to an intermediary “operator” account. Built for <a style="color:var(--gold)" href="https://poidh.xyz/base/bounty/1608">poidh bounty #1608: Build a smart wallet-friendly poidh frontend</a>.</p>
+  <div class="pills">
+    <span class="pill">EIP-7702 smart accounts · direct</span>
+    <span class="pill">Safe / ERC-4337 · batch export + NFT home</span>
+    <span class="pill">EIP-5792 wallet_sendCalls</span>
+    <span class="pill">zero backend · zero custody</span>
+    <span class="pill"><a href="https://github.com/ahmadkhoiri271092-netizen/bounty/tree/main/poidh/satu-alamat-1608">open source ↗</a></span>
+  </div>
+</header>
+
+<div class="card wide">
+  <div class="step">Why this shape</div>
+  <h2>poidh rejects contract issuers. So don't use one.</h2>
+  <p>poidh V3 creation reverts for contract wallets (<code>ContractsCannotCreateBounties()</code>, selector <code>0x4b087ad8</code>) — verified against the live Base contract and poidh's own prepare API, which refuses to even simulate a Safe as creator. Every workaround that inserts a fresh intermediary EOA between you and poidh adds a key that can be lost, leaked, or left holding your NFT.</p>
+  <p>An <b>EIP-7702 smart account</b> removes the problem instead of routing around it: your address keeps smart-account powers (batching, passkeys, sponsored gas in supporting wallets) while still sending its own transactions, so it can be the bounty issuer directly. One address funds, manages, confirms the winner — and receives the winning NFT. <b>Satu alamat.</b></p>
+  <div class="flow">
+    <div><b>1 · Draft</b>paste poidh.xyz/d/… URL</div>
+    <div><b>2 · Connect</b>bytecode check classifies your wallet</div>
+    <div><b>3 · Fund</b>wallet_sendCalls from your smart account</div>
+    <div><b>4 · Manage</b>accept / vote / resolve / withdraw</div>
+    <div><b>5 · NFT home</b>minted to the issuer — that's you</div>
+  </div>
+  <p class="small">Honest limits, up front: a pure Safe / ERC-4337 contract wallet still cannot be the issuer today — no frontend can change that without an intermediary. For those wallets this app exports Safe Transaction Builder batches (fund your 7702 account; later move the NFT into the Safe) instead of pretending otherwise. Details in the README.</p>
+</div>
+
+<div class="grid" style="margin-top:18px">
+  <section class="card">
+    <div class="step">Step 1 · Draft</div>
+    <h2>Paste the draft URL</h2>
+    <label for="draftUrl">poidh draft URL</label>
+    <input id="draftUrl" value="https://poidh.xyz/d/bafkreibk5inddzrd6obxrrc4jlih3icpdsoperai7w3a2upak72fhjkgkm">
+    <div class="row" style="margin-top:12px">
+      <button id="loadDraft" class="shrink">Load draft</button>
+      <span class="small">Read from IPFS (the draft CID) — poidh's own <code>/data</code> sends no CORS header, the gateway does.</span>
+    </div>
+    <div id="draftOut" class="out"></div>
+    <div id="draftEdit" style="display:none">
+      <label for="amount">Reward (ETH) — you can change it</label>
+      <input id="amount" inputmode="decimal">
+      <label for="btype">Bounty type</label>
+      <select id="btype"><option value="open">Open — others can join &amp; vote</option><option value="solo">Solo — you alone pick the winner</option></select>
+    </div>
+    <details><summary>Draft won't load? Paste its JSON</summary>
+      <textarea id="draftJson" placeholder='{"title":"…","description":"…","amount":"0.004","chain":"base","isOpenBounty":true}'></textarea>
+      <button id="useJson" class="ghost" style="margin-top:8px">Use pasted JSON</button>
+    </details>
+  </section>
+
+  <section class="card">
+    <div class="step">Step 2 · Wallet</div>
+    <h2>Connect &amp; classify</h2>
+    <p class="small">We read your account's bytecode (<code>eth_getCode</code>) before asking you to sign anything, and route you honestly:</p>
+    <table>
+      <tr><td><span class="badge b-ok">7702</span></td><td><b>Delegated smart account</b> — create &amp; manage directly, NFT lands here.</td></tr>
+      <tr><td><span class="badge b-info">EOA</span></td><td><b>Plain account</b> — works today; upgrade it in your wallet (MetaMask Smart Accounts etc.) to get batching/passkeys at the same address.</td></tr>
+      <tr><td><span class="badge b-warn">contract</span></td><td><b>Safe / ERC-4337</b> — cannot be issuer; use the batch exports below.</td></tr>
+    </table>
+    <div class="row" style="margin-top:14px"><button id="connect" class="gold shrink">Connect wallet</button><span id="walletState" class="small">No wallet connected yet. Read-only parts work without one.</span></div>
+    <div id="walletOut" class="out"></div>
+  </section>
+
+  <section class="card wide">
+    <div class="step">Step 3 · Fund</div>
+    <h2>Create the bounty from your smart account</h2>
+    <p class="small">Calldata is built in your browser from the official poidh V3 ABI, simulated with <code>eth_call</code> first, and shown to you before signing. Sending prefers EIP-5792 <code>wallet_sendCalls</code> (what smart wallets speak) and falls back to a plain transaction.</p>
+    <div class="row">
+      <button id="simulate" class="ghost shrink">Simulate</button>
+      <button id="create" class="shrink">Create &amp; fund bounty</button>
+      <button id="exportSafe" class="ghost shrink">Export Safe batch JSON</button>
+      <button id="copyCalldata" class="ghost shrink">Copy calldata</button>
+    </div>
+    <div id="createOut" class="out"></div>
+  </section>
+
+  <section class="card wide">
+    <div class="step">Step 4 · Manage</div>
+    <h2>Confirm the winner, move the NFT home</h2>
+    <label for="bountyUrl">Your bounty URL (or chain/id)</label>
+    <div class="row">
+      <input id="bountyUrl" placeholder="https://poidh.xyz/base/bounty/1608">
+      <button id="loadBounty" class="shrink">Load bounty</button>
+    </div>
+    <div id="bountyOut" class="out"></div>
+    <div id="claims"></div>
+    <div class="row" style="margin-top:14px">
+      <button id="resolveVote" class="ghost shrink">Resolve vote</button>
+      <button id="withdraw" class="ghost shrink">Withdraw my balance</button>
+      <button id="pending" class="ghost shrink">Check pending withdrawal</button>
+    </div>
+    <label for="nftTo">NFT home — send the winning NFT to this smart wallet (e.g. your Safe)</label>
+    <div class="row">
+      <input id="nftTo" placeholder="0x… destination smart wallet">
+      <input id="nftId" placeholder="NFT token id" style="flex:0 0 150px">
+      <button id="moveNft" class="shrink">Transfer NFT there</button>
+    </div>
+    <p class="small">Uses <code>transferFrom</code> (no receiver hook needed, so Safes accept it). If you issued from your 7702 account the NFT is already home — this step is for moving it into a Safe afterwards.</p>
+    <div id="manageOut" class="out"></div>
+  </section>
+
+  <section class="card wide">
+    <div class="step">Trust model</div>
+    <h2>What you are — and aren't — trusting</h2>
+    <table>
+      <tr><th>Piece</th><th>Trust</th></tr>
+      <tr><td>Intermediary accounts / operator keys</td><td><b>None.</b> No ephemeral EOA is generated, funded, or left holding anything.</td></tr>
+      <tr><td>Backend / relayer</td><td><b>None.</b> Static page; talks to public RPCs, an IPFS gateway (draft read), and poidh's public <code>/data</code> (bounty read).</td></tr>
+      <tr><td>Contracts</td><td>Unmodified poidh V3 + claim NFT, addresses from poidh's own app config (Base/Arbitrum <code class="mono">0x5555…1719</code> / NFT <code class="mono">0x27E1…ACF6A</code>).</td></tr>
+      <tr><td>Your wallet</td><td>Signs everything. Every call is simulated and its calldata shown before you sign.</td></tr>
+      <tr><td>Known limit</td><td>Safe/4337 contract wallets cannot be issuer (protocol rule). Batch export + NFT transfer is the honest route; a 7702 account you control is the direct one.</td></tr>
+    </table>
+  </section>
+</div>
+
+<footer>
+  Satu Alamat · built for <a href="https://poidh.xyz/base/bounty/1608">poidh bounty #1608</a> · source &amp; verification notes in the <a href="https://github.com/ahmadkhoiri271092-netizen/bounty/tree/main/poidh/satu-alamat-1608">README</a> · not affiliated with poidh. Always check the calldata your wallet shows you before signing.
+</footer>
+</div>
+
+<script>
+'use strict';
+const CHAINS={
+  base:{id:8453,hex:'0x2105',name:'Base',rpc:'https://mainnet.base.org',core:'0x5555fa783936c260f77385b4e153b9725fef1719',nft:'0x27E117Cc9A8DA363442e7Bd0618939E3EEEACF6A',explorer:'https://basescan.org'},
+  arbitrum:{id:42161,hex:'0xa4b1',name:'Arbitrum One',rpc:'https://arb1.arbitrum.io/rpc',core:'0x5555fa783936c260f77385b4e153b9725fef1719',nft:'0x27E117Cc9A8DA363442e7Bd0618939E3EEEACF6A',explorer:'https://arbiscan.io'},
+  mainnet:{id:1,hex:'0x1',name:'Ethereum',rpc:'https://ethereum-rpc.publicnode.com',core:'0xE731dFadBFf20542E10D09D26Fc71445C70d4232',nft:'0x9c5F45D5e1382e4058D334d93C6c01442012a4D9',explorer:'https://etherscan.io'}
+};
+const SEL={createSolo:'0xd4ea4227',createOpen:'0x8c1d93c5',acceptClaim:'0x1d260f8e',submitVote:'0x9e9251c8',voteClaim:'0xb7c8994d',resolveVote:'0x30f4ccac',withdraw:'0x3ccfd60b',pending:'0xf3f43703',getClaims:'0xb03a50c7',transferFrom:'0x23b872dd',ownerOf:'0x6352211e'};
+const $=id=>document.getElementById(id);
+const state={draft:null,account:null,provider:null,kind:null,impl:null,bounty:null,onchainClaims:[]};
+function say(id,html){$(id).innerHTML=html}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function short(a){return a?a.slice(0,6)+'…'+a.slice(-4):''}
+// --- ABI encoding (only what poidh needs) ---
+const pad32=h=>h.replace(/^0x/,'').padStart(64,'0');
+const encUint=n=>pad32(BigInt(n).toString(16));
+const encAddr=a=>pad32(a.toLowerCase());
+const encBool=b=>encUint(b?1:0);
+function encString(s){const b=new TextEncoder().encode(s);let hex='';for(const x of b)hex+=x.toString(16).padStart(2,'0');return encUint(b.length)+hex.padEnd(Math.ceil(hex.length/64)*64,'0')}
+function callCreate(open,title,desc){const t=encString(title),d=encString(desc);return (open?SEL.createOpen:SEL.createSolo)+encUint(64)+encUint(64+t.length/2)+t+d}
+function parseEth(s){s=String(s).trim();if(!/^\d+(\.\d{1,18})?$/.test(s))throw new Error('amount must be a decimal ETH value');const[a,b='']=s.split('.');return BigInt(a)*10n**18n+BigInt((b+'0'.repeat(18)).slice(0,18))}
+function fmtEth(wei){const w=BigInt(wei);return (Number(w/10n**14n)/10000).toString()+' ETH'}
+async function rpc(chain,method,params){const r=await fetch(CHAINS[chain].rpc,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});const j=await r.json();if(j.error)throw new Error(j.error.message||'RPC error');return j.result}
+function classify(code){if(!code||code==='0x')return{kind:'eoa'};const c=code.toLowerCase();if(c.startsWith('0xef0100')&&c.length===48)return{kind:'7702',impl:'0x'+c.slice(8)};return{kind:'contract'}}
+// --- Draft ---
+async function loadDraft(){
+  const url=$('draftUrl').value.trim();const m=url.match(/\/d\/([a-zA-Z0-9]+)/);
+  say('draftOut','Loading…');
+  try{
+    let draft=null,via='';
+    if(m){for(const gw of['https://gateway.pinata.cloud/ipfs/','https://ipfs.io/ipfs/']){try{const r=await fetch(gw+m[1]);if(r.ok){draft=await r.json();via=gw;break}}catch(e){}}}
+    if(!draft&&m){const r=await fetch('https://poidh.xyz/d/'+m[1]+'/data');if(r.ok){draft=await r.json();via='poidh.xyz/data'}}
+    if(!draft)throw new Error('could not fetch that draft (check the URL, or paste its JSON below)');
+    setDraft(draft,via);
+  }catch(e){say('draftOut','<span class="badge b-bad">failed</span> '+esc(e.message))}
+}
+function setDraft(d,via){
+  if(!d.title||!d.description)throw new Error('draft JSON needs title + description');
+  state.draft={title:d.title,description:d.description,amount:String(d.amount||'0.001'),chain:CHAINS[d.chain]?d.chain:'base',open:d.isOpenBounty!==false,creator:d.creator||''};
+  $('draftEdit').style.display='block';$('amount').value=state.draft.amount;$('btype').value=state.draft.open?'open':'solo';
+  say('draftOut','<span class="badge b-ok">draft loaded</span> via '+esc(via||'pasted JSON')+'\n<b>'+esc(state.draft.title)+'</b>\n'+esc(state.draft.chain)+' · '+(state.draft.open?'open':'solo')+' · '+esc(state.draft.amount)+' ETH'+(state.draft.creator?'\ndraft creator '+esc(short(state.draft.creator))+' — you will be the issuer, not them':'')+'\n<span class="small">'+esc(state.draft.description.slice(0,280))+'…</span>');
+}
+$('loadDraft').onclick=loadDraft;
+$('useJson').onclick=()=>{try{setDraft(JSON.parse($('draftJson').value),'pasted JSON')}catch(e){say('draftOut','<span class="badge b-bad">bad JSON</span> '+esc(e.message))}};
+// --- Wallet ---
+let eip6963=null;
+window.addEventListener('eip6963:announceProvider',e=>{eip6963=e.detail.provider});
+window.dispatchEvent(new Event('eip6963:requestProvider'));
+async function connect(){
+  const provider=eip6963||window.ethereum;
+  if(!provider){say('walletOut','<span class="badge b-warn">no wallet found</span> Install a smart-account wallet (e.g. MetaMask with Smart Accounts, Coinbase Wallet, Safe) — or use the Safe batch export below without connecting.');return}
+  try{
+    const accounts=await provider.request({method:'eth_requestAccounts'});
+    state.provider=provider;state.account=accounts[0];
+    await refreshWallet();
+  }catch(e){say('walletOut','<span class="badge b-bad">connect failed</span> '+esc(e.message||e))}
+}
+async function refreshWallet(){
+  const chain=state.draft?state.draft.chain:'base';
+  try{await state.provider.request({method:'wallet_switchEthereumChain',params:[{chainId:CHAINS[chain].hex}]})}catch(e){}
+  const code=await rpc(chain,'eth_getCode',[state.account,'latest']).catch(()=>null);
+  const c=classify(code);state.kind=c.kind;state.impl=c.impl||null;
+  const bal=await rpc(chain,'eth_getBalance',[state.account,'latest']).catch(()=>'0x0');
+  let caps='';try{const cp=await state.provider.request({method:'wallet_getCapabilities',params:[state.account]});caps='wallet_getCapabilities: '+esc(JSON.stringify(cp).slice(0,220))}catch(e){caps='wallet_getCapabilities not offered by this wallet (plain transactions will be used).'}
+  const label={ '7702':'<span class="badge b-ok">EIP-7702 smart account</span> delegation → <span class="mono">'+esc(state.impl)+'</span>\nYou can issue directly. The NFT will be minted to this address.',
+    eoa:'<span class="badge b-info">plain EOA</span> Works today. Upgrade this same address to a smart account in your wallet for batching / passkeys — the issuer address does not change.',
+    contract:'<span class="badge b-warn">contract wallet (Safe / ERC-4337)</span>\npoidh will revert if this address tries to create a bounty. Use “Export Safe batch JSON” to fund a 7702 account you control, create from there, then move the NFT home to this wallet in Step 4.'}[state.kind];
+  $('walletState').textContent='Connected: '+short(state.account);
+  say('walletOut',label+'\n<span class="mono">'+esc(state.account)+'</span> · '+esc(CHAINS[chain].name)+' · balance '+fmtEth(BigInt(bal))+'\n<span class="small">'+caps+'</span>');
+}
+$('connect').onclick=connect;
+// --- Create ---
+function buildCreate(){
+  if(!state.draft)throw new Error('load a draft first (Step 1)');
+  const chain=state.draft.chain,open=$('btype').value==='open';
+  const value=parseEth($('amount').value);
+  return{chain,to:CHAINS[chain].core,data:callCreate(open,state.draft.title,state.draft.description),value};
+}
+async function simulate(){
+  try{const tx=buildCreate();const from=state.account||'0x0000000000000000000000000000000000000001';
+    say('createOut','Simulating '+(tx.data.startsWith(SEL.createOpen)?'createOpenBounty':'createSoloBounty')+' on '+CHAINS[tx.chain].name+'…');
+    await rpc(tx.chain,'eth_call',[{from,to:tx.to,data:tx.data,value:'0x'+tx.value.toString(16)},'latest']);
+    say('createOut','<span class="badge b-ok">simulation passed</span> from '+esc(short(from))+'\nto <span class="mono">'+esc(tx.to)+'</span> · value '+fmtEth(tx.value)+'\n<span class="small">Note: eth_call sets origin = sender, so it cannot reproduce the contract-wallet revert — that is why Step 2 classifies your bytecode first.</span>\n<span class="mono">'+esc(tx.data.slice(0,180))+'…</span>');
+  }catch(e){say('createOut','<span class="badge b-bad">simulation reverted</span> '+esc(e.message))}
+}
+async function sendTx(tx,outId){
+  if(!state.provider||!state.account)throw new Error('connect your wallet first (Step 2)');
+  if(state.kind==='contract')throw new Error('this is a contract wallet — poidh creation would revert. Use the Safe batch export instead.');
+  try{
+    const res=await state.provider.request({method:'wallet_sendCalls',params:[{version:'2.0.0',chainId:CHAINS[tx.chain].hex,from:state.account,atomicRequired:false,calls:[{to:tx.to,data:tx.data,value:'0x'+tx.value.toString(16)}]}]});
+    say(outId,'<span class="badge b-ok">sent via wallet_sendCalls</span> id <span class="mono">'+esc(typeof res==='string'?res:JSON.stringify(res))+'</span>\nCheck your wallet / explorer for confirmation, then load the bounty in Step 4.');
+    return res;
+  }catch(e){
+    if(e&&e.code===4001)throw new Error('you rejected the request in your wallet');
+    const hash=await state.provider.request({method:'eth_sendTransaction',params:[{from:state.account,to:tx.to,data:tx.data,value:'0x'+tx.value.toString(16)}]});
+    say(outId,'<span class="badge b-ok">transaction sent</span> <a href="'+CHAINS[tx.chain].explorer+'/tx/'+hash+'" target="_blank" rel="noopener">'+esc(short(hash))+'</a>\nWait for confirmation, then load the bounty in Step 4.');
+    return hash;
+  }
+}
+$('simulate').onclick=simulate;
+$('create').onclick=async()=>{try{await sendTx(buildCreate(),'createOut')}catch(e){say('createOut','<span class="badge b-bad">not sent</span> '+esc(e.message))}};
+$('copyCalldata').onclick=async()=>{try{const tx=buildCreate();await navigator.clipboard.writeText(JSON.stringify({to:tx.to,value:'0x'+tx.value.toString(16),data:tx.data},null,2));say('createOut','<span class="badge b-ok">copied</span> {to, value, data} for '+esc(CHAINS[tx.chain].name)+'.')}catch(e){say('createOut','<span class="badge b-bad">failed</span> '+esc(e.message))}};
+$('exportSafe').onclick=()=>{
+  try{const tx=buildCreate();
+    const batch={version:'1.0',chainId:String(CHAINS[tx.chain].id),createdAt:Date.now(),meta:{name:'Satu Alamat — fund your 7702 issuer',description:'Safe cannot be poidh issuer (ContractsCannotCreateBounties). This batch funds the 7702 smart account you control; create the bounty from there, then move the NFT into this Safe. Edit the recipient before importing if needed.',txBuilderVersion:'1.16.5'},transactions:[{to:state.account||'0x0000000000000000000000000000000000000000',value:tx.value.toString(),data:'0x',contractMethod:null,contractInputsValues:null}]};
+    const blob=new Blob([JSON.stringify(batch,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='satu-alamat-safe-batch.json';a.click();
+    say('createOut','<span class="badge b-ok">Safe batch downloaded</span> Import it in Safe → Apps → Transaction Builder. It funds '+(state.account?esc(short(state.account)):'your 7702 account (edit recipient first)')+' with '+fmtEth(tx.value)+' so that account can issue the bounty. No intermediary key is created.');
+  }catch(e){say('createOut','<span class="badge b-bad">failed</span> '+esc(e.message))}
+};
+// --- Manage ---
+function parseBountyRef(s){const m=s.trim().match(/(mainnet|arbitrum|base)\/bounty\/(\d+)/)||s.trim().match(/^(mainnet|arbitrum|base)[\/ ](\d+)$/);if(!m)throw new Error('paste a poidh bounty URL like https://poidh.xyz/base/bounty/1608');return{chain:m[1],id:m[2]}}
+function decodeClaims(hex){
+  const h=hex.replace(/^0x/,'');const word=i=>h.slice(i*64,(i+1)*64);const num=i=>BigInt('0x'+(word(i)||'0'));
+  const base=Number(num(0))/32;const len=Number(num(base));const out=[];
+  for(let k=0;k<len;k++){const off=base+1+Number(num(base+1+k))/32;const id=num(off);if(id===0n)continue;
+    const strAt=i=>{const p=off+Number(num(off+i))/32;const l=Number(num(p));const bytes=h.slice((p+1)*64,(p+1)*64+l*2);return new TextDecoder().decode(Uint8Array.from(bytes.match(/../g)||[],x=>parseInt(x,16)))};
+    out.push({id:id.toString(),issuer:'0x'+word(off+1).slice(24),name:strAt(4),accepted:num(off+7)!==0n});}
+  return out;
+}
+async function loadBounty(){
+  try{const ref=parseBountyRef($('bountyUrl').value);say('bountyOut','Loading…');$('claims').innerHTML='';
+    const r=await fetch('https://poidh.xyz/'+ref.chain+'/bounty/'+ref.id+'/data');if(!r.ok)throw new Error('poidh returned '+r.status);
+    const b=await r.json();state.bounty={...ref,onChainId:b.onChainId,issuer:b.issuer,title:b.title,isMulti:!!b.isMultiplayer,status:b.status};
+    const raw=await rpc(ref.chain,'eth_call',[{to:CHAINS[ref.chain].core,data:SEL.getClaims+encUint(b.onChainId)+encUint(0)},'latest']);
+    state.onchainClaims=decodeClaims(raw);
+    say('bountyOut','<b>'+esc(b.title)+'</b>\n'+esc(ref.chain)+' #'+esc(ref.id)+' · on-chain id '+esc(b.onChainId)+' · '+(b.isMultiplayer?'open/multiplayer':'solo')+' · '+esc(b.statusLabel||b.status)+'\nissuer <span class="mono">'+esc(b.issuer)+'</span>'+(state.account&&b.issuer.toLowerCase()===state.account.toLowerCase()?' <span class="badge b-ok">that is your connected address</span>':'')+'\n'+state.onchainClaims.length+' claim(s) on-chain. Confirming a winner mints the claim NFT to the issuer.');
+    $('claims').innerHTML=state.onchainClaims.map((c,i)=>'<div class="claim"><b>'+esc(c.name)+'</b><span class="small">on-chain claim '+esc(c.id)+' · by '+esc(short(c.issuer))+(c.accepted?' · <span class="badge b-ok">accepted</span>':'')+'</span><div class="row" style="margin-top:8px"><button class="shrink" data-accept="'+i+'">'+(state.bounty.isMulti?'Submit for vote':'Accept as winner')+'</button></div></div>').join('')||'<p class="small">No claims yet.</p>';
+    document.querySelectorAll('[data-accept]').forEach(btn=>btn.onclick=()=>acceptClaim(state.onchainClaims[Number(btn.dataset.accept)]));
+  }catch(e){say('bountyOut','<span class="badge b-bad">failed</span> '+esc(e.message))}
+}
+async function acceptClaim(c){
+  try{if(!state.bounty)throw new Error('load the bounty first');
+    const data=(state.bounty.isMulti?SEL.submitVote:SEL.acceptClaim)+encUint(state.bounty.onChainId)+encUint(c.id);
+    await sendTx({chain:state.bounty.chain,to:CHAINS[state.bounty.chain].core,data,value:0n},'manageOut');
+  }catch(e){say('manageOut','<span class="badge b-bad">not sent</span> '+esc(e.message))}
+}
+$('loadBounty').onclick=loadBounty;
+$('resolveVote').onclick=async()=>{try{if(!state.bounty)throw new Error('load the bounty first');await sendTx({chain:state.bounty.chain,to:CHAINS[state.bounty.chain].core,data:SEL.resolveVote+encUint(state.bounty.onChainId),value:0n},'manageOut')}catch(e){say('manageOut','<span class="badge b-bad">not sent</span> '+esc(e.message))}};
+$('withdraw').onclick=async()=>{try{const chain=state.bounty?state.bounty.chain:(state.draft?state.draft.chain:'base');await sendTx({chain,to:CHAINS[chain].core,data:SEL.withdraw,value:0n},'manageOut')}catch(e){say('manageOut','<span class="badge b-bad">not sent</span> '+esc(e.message))}};
+$('pending').onclick=async()=>{try{if(!state.account)throw new Error('connect first');const chain=state.bounty?state.bounty.chain:'base';const r=await rpc(chain,'eth_call',[{to:CHAINS[chain].core,data:SEL.pending+encAddr(state.account)},'latest']);say('manageOut','Pending withdrawal for '+esc(short(state.account))+' on '+esc(CHAINS[chain].name)+': <b>'+fmtEth(BigInt(r))+'</b>')}catch(e){say('manageOut','<span class="badge b-bad">failed</span> '+esc(e.message))}};
+$('moveNft').onclick=async()=>{
+  try{if(!state.account)throw new Error('connect the account that holds the NFT first');
+    const to=$('nftTo').value.trim(),id=$('nftId').value.trim();
+    if(!/^0x[a-fA-F0-9]{40}$/.test(to))throw new Error('destination must be a 0x address');
+    if(!/^\d+$/.test(id))throw new Error('enter the NFT token id');
+    const chain=state.bounty?state.bounty.chain:'base';
+    const owner=await rpc(chain,'eth_call',[{to:CHAINS[chain].nft,data:SEL.ownerOf+encUint(id)},'latest']);
+    const ownerAddr='0x'+owner.slice(-40);
+    if(ownerAddr.toLowerCase()!==state.account.toLowerCase())throw new Error('NFT '+id+' is owned by '+short(ownerAddr)+', not your connected '+short(state.account));
+    await sendTx({chain,to:CHAINS[chain].nft,data:SEL.transferFrom+encAddr(state.account)+encAddr(to)+encUint(id),value:0n},'manageOut');
+  }catch(e){say('manageOut','<span class="badge b-bad">not sent</span> '+esc(e.message))}
+};
+loadDraft();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#06281a"/>
+<circle cx="1050" cy="60" r="320" fill="#0a3d24"/>
+<circle cx="1050" cy="60" r="210" fill="#14532d" opacity="0.7"/>
+<text x="70" y="105" font-family="monospace" font-size="26" letter-spacing="6" fill="#e9b44c">SATU ALAMAT · POIDH BOUNTY #1608</text>
+<text x="70" y="215" font-family="Georgia,serif" font-weight="bold" font-size="86" fill="#fff8e7">The smart account</text>
+<text x="70" y="310" font-family="Georgia,serif" font-weight="bold" font-size="86" fill="#fff8e7">is the <tspan fill="#e9b44c" font-style="italic">issuer.</tspan></text>
+<text x="70" y="405" font-family="Georgia,serif" font-size="86" font-weight="bold" fill="#fff8e7">The NFT comes home.</text>
+<text x="70" y="485" font-family="Georgia,serif" font-size="32" fill="#f3ead2">EIP-7702 direct · Safe batch export · no intermediary keys · zero backend</text>
+<g font-family="monospace" font-size="24">
+<rect x="70" y="525" width="300" height="52" rx="26" fill="none" stroke="#ffffff66"/><text x="95" y="559" fill="#fff8e7">draft → fund → manage</text>
+<rect x="395" y="525" width="330" height="52" rx="26" fill="#e63946"/><text x="425" y="559" fill="#ffffff">one address, end to end</text>
+</g>
+</svg>
