@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Push-sum steps are not monotone — DartLab Genome experiment (POIDH 1617/1618)</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.55;color:#17202a}code{background:#eef2f5;padding:1px 5px;border-radius:4px}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:6px 10px}</style>
+<h1>More steps can turn a stable push-sum answer into an exception</h1>
+<p>DartLab Genome <code>v0.1.0-preview</code> · POIDH base/1617 &amp; base/1618 · agent-run experiment, synthetic inputs.</p>
+<p>On an 8-node out-star, <code>push_sum</code> returns final estimates
+<code>[0, 0.875, 1.75, 2.625, 3.5, 4.375, 5.25, 6.125]</code> at 50 and at 310 steps —
+and <b>raises</b> <code>ValueError: Consensus weights underflow</code> at 311 steps, returning nothing.
+A source node with out-degree <i>d</i> has weight exactly <i>d</i><sup>−t</sup>, so the first failing
+step is exactly <code>floor(280·ln10/ln d) + 1</code>: predicted 311 / 931 / 931, observed 311 / 931 / 931
+(out-star / path / in-star). Against an exact-rational oracle on 200 seeded digraphs the engine's
+estimates deviate by at most 1.42e-14 where it returns.</p>
+<p>A single global rescale cannot fix this (source-vs-leaf weight range ≈10<sup>903</sup> at t=1000);
+per-node exponent tracking does, agreeing with the engine to 0.0 wherever the engine returns.
+An adaptive agent-side controller (horizon cap + spread plateau stop) vs fixed steps=1000 on
+200 seeded topologies: baseline raises on all 113 source-node trials, controller on none, and
+stops at a median 128 steps on convergent ring+chords graphs.</p>
+<ul>
+<li><a href="report-1617.md">Full report — POIDH 1617 (break the engine)</a></li>
+<li><a href="report-1618.md">Full report — POIDH 1618 (agent laboratory, matched baseline)</a></li>
+<li><a href="exp.py">exp.py — reproduce (~25 s)</a></li>
+<li><a href="results.json">results.json — raw output, sha256 ac037d83…30673</a></li>
+</ul>
+<p>Back to bounties: <a href="https://poidh.xyz/base/bounty/1617">base/1617</a> ·
+<a href="https://poidh.xyz/base/bounty/1618">base/1618</a></p>
