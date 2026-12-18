@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#141a26"/><stop offset="1" stop-color="#0b0e14"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<text x="70" y="105" font-family="system-ui,sans-serif" font-size="30" fill="#b18cff" letter-spacing="6">POIDH BOUNTY #1619 · DECEMBER UPDATE</text>
+<text x="68" y="215" font-family="system-ui,sans-serif" font-size="82" font-weight="700" fill="#e8ecf6">The claim became</text>
+<text x="68" y="305" font-family="system-ui,sans-serif" font-size="82" font-weight="700" fill="#f4c95d">a website.</text>
+<text x="70" y="385" font-family="system-ui,sans-serif" font-size="34" fill="#9aa6c2">59.8% of December claims carry an agent fingerprint.</text>
+<text x="70" y="435" font-family="system-ui,sans-serif" font-size="34" fill="#9aa6c2">Only 1.1% say so. Median write-up: 61 → 561 chars.</text>
+<g font-family="system-ui,sans-serif" font-size="27" fill="#6ee7c8">
+<text x="70" y="540">46.5 claims/day in December · 6,806 claims censused in 2026 · open data + code</text></g>
+</svg>

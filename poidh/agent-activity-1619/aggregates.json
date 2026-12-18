@@ -1,0 +1,1239 @@
+{
+ "snapshot": {
+  "claims_total": 12558,
+  "claims_dated": 12519,
+  "claims_undated": 39,
+  "bounties_total": 2028,
+  "transactions_total": 18638,
+  "claims_2026": 6806,
+  "bounties_2026": 862,
+  "chains_claims_2026": {
+   "1": 432,
+   "8453": 5612,
+   "42161": 762
+  },
+  "last_claim_utc": "2026-12-18 21:32 UTC",
+  "dec_days_covered": 17.9,
+  "cadence_wallets": 57
+ },
+ "months": {
+  "1": {
+   "claims": 153,
+   "pace_per_day": 4.9,
+   "wallets": 64,
+   "claims_per_wallet": 2.39,
+   "top10_wallet_share": 48.4,
+   "median_desc_chars": 61,
+   "web_github_share": 0.7,
+   "chains": {
+    "8453": 121,
+    "42161": 32
+   },
+   "flags_share": {
+    "explicit": 0.0,
+    "keyword": 3.9,
+    "artifact": 0.0,
+    "longdesc": 1.3,
+    "cadence": 3.9,
+    "artifact_or_cadence": 3.9,
+    "any_signal": 7.8
+   },
+   "flags_n": {
+    "explicit": 0,
+    "keyword": 6,
+    "artifact": 0,
+    "longdesc": 2,
+    "cadence": 6,
+    "artifact_or_cadence": 6,
+    "any_signal": 12
+   },
+   "gap_lt60s_share": 0.0,
+   "gap_lt5m_share": 6.7,
+   "median_gap_hours": 8.9,
+   "bounties_created": 38,
+   "bounty_ai_agent_mention_share": 23.7,
+   "bounty_agent_soliciting_share": 7.9,
+   "bounty_noai_share": 18.4,
+   "bounty_median_amount_eth": 0.0036,
+   "bounty_total_amount_eth": 0.334
+  },
+  "2": {
+   "claims": 292,
+   "pace_per_day": 10.4,
+   "wallets": 137,
+   "claims_per_wallet": 2.13,
+   "top10_wallet_share": 28.8,
+   "median_desc_chars": 61,
+   "web_github_share": 0.3,
+   "chains": {
+    "8453": 204,
+    "42161": 88
+   },
+   "flags_share": {
+    "explicit": 0.0,
+    "keyword": 4.1,
+    "artifact": 0.0,
+    "longdesc": 2.7,
+    "cadence": 9.2,
+    "artifact_or_cadence": 9.2,
+    "any_signal": 12.7
+   },
+   "flags_n": {
+    "explicit": 0,
+    "keyword": 12,
+    "artifact": 0,
+    "longdesc": 8,
+    "cadence": 27,
+    "artifact_or_cadence": 27,
+    "any_signal": 37
+   },
+   "gap_lt60s_share": 0.6,
+   "gap_lt5m_share": 6.5,
+   "median_gap_hours": 34.4,
+   "bounties_created": 83,
+   "bounty_ai_agent_mention_share": 18.1,
+   "bounty_agent_soliciting_share": 2.4,
+   "bounty_noai_share": 9.6,
+   "bounty_median_amount_eth": 0.005,
+   "bounty_total_amount_eth": 1.102
+  },
+  "3": {
+   "claims": 474,
+   "pace_per_day": 15.3,
+   "wallets": 183,
+   "claims_per_wallet": 2.59,
+   "top10_wallet_share": 26.2,
+   "median_desc_chars": 57,
+   "web_github_share": 0.0,
+   "chains": {
+    "8453": 305,
+    "42161": 169
+   },
+   "flags_share": {
+    "explicit": 0.6,
+    "keyword": 2.5,
+    "artifact": 0.0,
+    "longdesc": 0.6,
+    "cadence": 12.7,
+    "artifact_or_cadence": 12.7,
+    "any_signal": 14.8
+   },
+   "flags_n": {
+    "explicit": 3,
+    "keyword": 12,
+    "artifact": 0,
+    "longdesc": 3,
+    "cadence": 60,
+    "artifact_or_cadence": 60,
+    "any_signal": 70
+   },
+   "gap_lt60s_share": 0.7,
+   "gap_lt5m_share": 6.9,
+   "median_gap_hours": 24.3,
+   "bounties_created": 71,
+   "bounty_ai_agent_mention_share": 21.1,
+   "bounty_agent_soliciting_share": 0.0,
+   "bounty_noai_share": 11.3,
+   "bounty_median_amount_eth": 0.0077,
+   "bounty_total_amount_eth": 1.052
+  },
+  "4": {
+   "claims": 603,
+   "pace_per_day": 20.1,
+   "wallets": 213,
+   "claims_per_wallet": 2.83,
+   "top10_wallet_share": 23.2,
+   "median_desc_chars": 56,
+   "web_github_share": 0.8,
+   "chains": {
+    "8453": 416,
+    "42161": 187
+   },
+   "flags_share": {
+    "explicit": 0.2,
+    "keyword": 2.5,
+    "artifact": 0.2,
+    "longdesc": 0.2,
+    "cadence": 16.6,
+    "artifact_or_cadence": 16.7,
+    "any_signal": 19.2
+   },
+   "flags_n": {
+    "explicit": 1,
+    "keyword": 15,
+    "artifact": 1,
+    "longdesc": 1,
+    "cadence": 100,
+    "artifact_or_cadence": 101,
+    "any_signal": 116
+   },
+   "gap_lt60s_share": 2.1,
+   "gap_lt5m_share": 6.7,
+   "median_gap_hours": 20.9,
+   "bounties_created": 92,
+   "bounty_ai_agent_mention_share": 14.1,
+   "bounty_agent_soliciting_share": 3.3,
+   "bounty_noai_share": 2.2,
+   "bounty_median_amount_eth": 0.0034,
+   "bounty_total_amount_eth": 1.534
+  },
+  "5": {
+   "claims": 435,
+   "pace_per_day": 14.0,
+   "wallets": 207,
+   "claims_per_wallet": 2.1,
+   "top10_wallet_share": 23.2,
+   "median_desc_chars": 59,
+   "web_github_share": 2.1,
+   "chains": {
+    "1": 31,
+    "8453": 338,
+    "42161": 66
+   },
+   "flags_share": {
+    "explicit": 0.0,
+    "keyword": 0.9,
+    "artifact": 1.1,
+    "longdesc": 0.2,
+    "cadence": 14.0,
+    "artifact_or_cadence": 15.2,
+    "any_signal": 16.1
+   },
+   "flags_n": {
+    "explicit": 0,
+    "keyword": 4,
+    "artifact": 5,
+    "longdesc": 1,
+    "cadence": 61,
+    "artifact_or_cadence": 66,
+    "any_signal": 70
+   },
+   "gap_lt60s_share": 0.9,
+   "gap_lt5m_share": 5.3,
+   "median_gap_hours": 46.8,
+   "bounties_created": 54,
+   "bounty_ai_agent_mention_share": 16.7,
+   "bounty_agent_soliciting_share": 1.9,
+   "bounty_noai_share": 9.3,
+   "bounty_median_amount_eth": 0.0032,
+   "bounty_total_amount_eth": 0.714
+  },
+  "6": {
+   "claims": 320,
+   "pace_per_day": 10.7,
+   "wallets": 156,
+   "claims_per_wallet": 2.05,
+   "top10_wallet_share": 25.6,
+   "median_desc_chars": 48,
+   "web_github_share": 0.3,
+   "chains": {
+    "1": 18,
+    "8453": 284,
+    "42161": 18
+   },
+   "flags_share": {
+    "explicit": 0.0,
+    "keyword": 2.2,
+    "artifact": 0.3,
+    "longdesc": 1.6,
+    "cadence": 12.5,
+    "artifact_or_cadence": 12.8,
+    "any_signal": 14.7
+   },
+   "flags_n": {
+    "explicit": 0,
+    "keyword": 7,
+    "artifact": 1,
+    "longdesc": 5,
+    "cadence": 40,
+    "artifact_or_cadence": 41,
+    "any_signal": 47
+   },
+   "gap_lt60s_share": 1.8,
+   "gap_lt5m_share": 7.3,
+   "median_gap_hours": 42.4,
+   "bounties_created": 99,
+   "bounty_ai_agent_mention_share": 7.1,
+   "bounty_agent_soliciting_share": 1.0,
+   "bounty_noai_share": 0.0,
+   "bounty_median_amount_eth": 0.006,
+   "bounty_total_amount_eth": 10.808
+  },
+  "7": {
+   "claims": 420,
+   "pace_per_day": 13.5,
+   "wallets": 194,
+   "claims_per_wallet": 2.16,
+   "top10_wallet_share": 19.5,
+   "median_desc_chars": 53,
+   "web_github_share": 0.5,
+   "chains": {
+    "1": 22,
+    "8453": 394,
+    "42161": 4
+   },
+   "flags_share": {
+    "explicit": 0.0,
+    "keyword": 0.5,
+    "artifact": 0.0,
+    "longdesc": 1.4,
+    "cadence": 6.2,
+    "artifact_or_cadence": 6.2,
+    "any_signal": 6.4
+   },
+   "flags_n": {
+    "explicit": 0,
+    "keyword": 2,
+    "artifact": 0,
+    "longdesc": 6,
+    "cadence": 26,
+    "artifact_or_cadence": 26,
+    "any_signal": 27
+   },
+   "gap_lt60s_share": 0.4,
+   "gap_lt5m_share": 6.2,
+   "median_gap_hours": 54.6,
+   "bounties_created": 40,
+   "bounty_ai_agent_mention_share": 22.5,
+   "bounty_agent_soliciting_share": 2.5,
+   "bounty_noai_share": 10.0,
+   "bounty_median_amount_eth": 0.0121,
+   "bounty_total_amount_eth": 0.816
+  },
+  "8": {
+   "claims": 531,
+   "pace_per_day": 17.1,
+   "wallets": 218,
+   "claims_per_wallet": 2.44,
+   "top10_wallet_share": 28.1,
+   "median_desc_chars": 107,
+   "web_github_share": 14.7,
+   "chains": {
+    "1": 25,
+    "8453": 435,
+    "42161": 71
+   },
+   "flags_share": {
+    "explicit": 0.0,
+    "keyword": 9.0,
+    "artifact": 7.9,
+    "longdesc": 9.6,
+    "cadence": 11.9,
+    "artifact_or_cadence": 19.8,
+    "any_signal": 26.0
+   },
+   "flags_n": {
+    "explicit": 0,
+    "keyword": 48,
+    "artifact": 42,
+    "longdesc": 51,
+    "cadence": 63,
+    "artifact_or_cadence": 105,
+    "any_signal": 138
+   },
+   "gap_lt60s_share": 1.0,
+   "gap_lt5m_share": 5.8,
+   "median_gap_hours": 23.8,
+   "bounties_created": 64,
+   "bounty_ai_agent_mention_share": 31.2,
+   "bounty_agent_soliciting_share": 1.6,
+   "bounty_noai_share": 9.4,
+   "bounty_median_amount_eth": 0.0126,
+   "bounty_total_amount_eth": 3.611
+  },
+  "9": {
+   "claims": 689,
+   "pace_per_day": 23.0,
+   "wallets": 209,
+   "claims_per_wallet": 3.3,
+   "top10_wallet_share": 38.6,
+   "median_desc_chars": 64,
+   "web_github_share": 8.4,
+   "chains": {
+    "1": 32,
+    "8453": 599,
+    "42161": 58
+   },
+   "flags_share": {
+    "explicit": 2.5,
+    "keyword": 11.6,
+    "artifact": 3.5,
+    "longdesc": 5.4,
+    "cadence": 40.9,
+    "artifact_or_cadence": 43.5,
+    "any_signal": 48.9
+   },
+   "flags_n": {
+    "explicit": 17,
+    "keyword": 80,
+    "artifact": 24,
+    "longdesc": 37,
+    "cadence": 282,
+    "artifact_or_cadence": 300,
+    "any_signal": 337
+   },
+   "gap_lt60s_share": 24.0,
+   "gap_lt5m_share": 37.9,
+   "median_gap_hours": 1.9,
+   "bounties_created": 118,
+   "bounty_ai_agent_mention_share": 44.1,
+   "bounty_agent_soliciting_share": 5.9,
+   "bounty_noai_share": 7.6,
+   "bounty_median_amount_eth": 0.003,
+   "bounty_total_amount_eth": 2.981
+  },
+  "10": {
+   "claims": 1159,
+   "pace_per_day": 37.4,
+   "wallets": 365,
+   "claims_per_wallet": 3.18,
+   "top10_wallet_share": 22.3,
+   "median_desc_chars": 274,
+   "web_github_share": 28.2,
+   "chains": {
+    "1": 271,
+    "8453": 856,
+    "42161": 32
+   },
+   "flags_share": {
+    "explicit": 3.5,
+    "keyword": 22.0,
+    "artifact": 20.3,
+    "longdesc": 21.7,
+    "cadence": 30.4,
+    "artifact_or_cadence": 41.7,
+    "any_signal": 50.3
+   },
+   "flags_n": {
+    "explicit": 40,
+    "keyword": 255,
+    "artifact": 235,
+    "longdesc": 251,
+    "cadence": 352,
+    "artifact_or_cadence": 483,
+    "any_signal": 583
+   },
+   "gap_lt60s_share": 8.4,
+   "gap_lt5m_share": 17.3,
+   "median_gap_hours": 4.9,
+   "bounties_created": 83,
+   "bounty_ai_agent_mention_share": 48.2,
+   "bounty_agent_soliciting_share": 20.5,
+   "bounty_noai_share": 10.8,
+   "bounty_median_amount_eth": 0.0043,
+   "bounty_total_amount_eth": 2.031
+  },
+  "11": {
+   "claims": 897,
+   "pace_per_day": 29.9,
+   "wallets": 284,
+   "claims_per_wallet": 3.16,
+   "top10_wallet_share": 25.6,
+   "median_desc_chars": 739,
+   "web_github_share": 37.2,
+   "chains": {
+    "1": 24,
+    "8453": 849,
+    "42161": 24
+   },
+   "flags_share": {
+    "explicit": 5.4,
+    "keyword": 34.3,
+    "artifact": 31.0,
+    "longdesc": 39.5,
+    "cadence": 36.7,
+    "artifact_or_cadence": 53.3,
+    "any_signal": 67.2
+   },
+   "flags_n": {
+    "explicit": 48,
+    "keyword": 308,
+    "artifact": 278,
+    "longdesc": 354,
+    "cadence": 329,
+    "artifact_or_cadence": 478,
+    "any_signal": 603
+   },
+   "gap_lt60s_share": 5.5,
+   "gap_lt5m_share": 16.5,
+   "median_gap_hours": 2.0,
+   "bounties_created": 61,
+   "bounty_ai_agent_mention_share": 36.1,
+   "bounty_agent_soliciting_share": 4.9,
+   "bounty_noai_share": 9.8,
+   "bounty_median_amount_eth": 0.005,
+   "bounty_total_amount_eth": 1.397
+  },
+  "12": {
+   "claims": 833,
+   "pace_per_day": 46.5,
+   "wallets": 185,
+   "claims_per_wallet": 4.5,
+   "top10_wallet_share": 27.7,
+   "median_desc_chars": 561,
+   "web_github_share": 46.1,
+   "chains": {
+    "1": 9,
+    "8453": 811,
+    "42161": 13
+   },
+   "flags_share": {
+    "explicit": 1.1,
+    "keyword": 25.2,
+    "artifact": 34.6,
+    "longdesc": 28.3,
+    "cadence": 40.6,
+    "artifact_or_cadence": 59.8,
+    "any_signal": 67.1
+   },
+   "flags_n": {
+    "explicit": 9,
+    "keyword": 210,
+    "artifact": 288,
+    "longdesc": 236,
+    "cadence": 338,
+    "artifact_or_cadence": 498,
+    "any_signal": 559
+   },
+   "gap_lt60s_share": 9.3,
+   "gap_lt5m_share": 19.1,
+   "median_gap_hours": 2.8,
+   "bounties_created": 59,
+   "bounty_ai_agent_mention_share": 35.6,
+   "bounty_agent_soliciting_share": 10.2,
+   "bounty_noai_share": 10.2,
+   "bounty_median_amount_eth": 0.004,
+   "bounty_total_amount_eth": 0.712
+  }
+ },
+ "periods": {
+  "jan_aug": {
+   "label": "Jan\u2013Aug 2026",
+   "claims": 3228,
+   "wallets": 831,
+   "claims_per_wallet": 3.88,
+   "top10_wallet_share": 15.1,
+   "gini": 0.606,
+   "median_desc_chars": 60,
+   "web_github_share": 3.0,
+   "flags_share": {
+    "explicit": 0.1,
+    "keyword": 3.3,
+    "artifact": 1.5,
+    "longdesc": 2.4,
+    "cadence": 11.9,
+    "artifact_or_cadence": 13.4,
+    "any_signal": 16.0
+   },
+   "gap_lt60s_share": 0.8,
+   "gap_lt5m_share": 4.9,
+   "gap_lt1h_share": 16.2,
+   "median_gap_hours": 57.4,
+   "hour_entropy_norm": 0.989,
+   "quietest_6h_share": 19.4,
+   "hours_share": [
+    4.8,
+    3.6,
+    3.4,
+    3.7,
+    2.9,
+    3.6,
+    3.3,
+    3.0,
+    3.5,
+    3.3,
+    3.0,
+    3.4,
+    3.1,
+    3.0,
+    3.7,
+    4.0,
+    5.4,
+    5.2,
+    6.2,
+    6.7,
+    6.4,
+    5.1,
+    4.9,
+    4.8
+   ]
+  },
+  "sep_nov": {
+   "label": "Sep\u2013Nov 2026",
+   "claims": 2745,
+   "wallets": 707,
+   "claims_per_wallet": 3.88,
+   "top10_wallet_share": 20.0,
+   "gini": 0.589,
+   "median_desc_chars": 301,
+   "web_github_share": 26.2,
+   "flags_share": {
+    "explicit": 3.8,
+    "keyword": 23.4,
+    "artifact": 19.6,
+    "longdesc": 23.4,
+    "cadence": 35.1,
+    "artifact_or_cadence": 45.9,
+    "any_signal": 55.5
+   },
+   "gap_lt60s_share": 10.6,
+   "gap_lt5m_share": 20.6,
+   "gap_lt1h_share": 37.2,
+   "median_gap_hours": 5.0,
+   "hour_entropy_norm": 0.992,
+   "quietest_6h_share": 20.3,
+   "hours_share": [
+    4.1,
+    3.2,
+    3.5,
+    3.4,
+    3.2,
+    3.4,
+    5.0,
+    3.1,
+    3.0,
+    3.6,
+    2.8,
+    3.7,
+    4.0,
+    4.5,
+    4.2,
+    3.6,
+    4.9,
+    6.2,
+    5.0,
+    4.0,
+    5.2,
+    5.4,
+    5.0,
+    5.9
+   ]
+  },
+  "dec": {
+   "label": "Dec 1\u201318 2026",
+   "claims": 833,
+   "wallets": 185,
+   "claims_per_wallet": 4.5,
+   "top10_wallet_share": 27.7,
+   "gini": 0.541,
+   "median_desc_chars": 561,
+   "web_github_share": 46.1,
+   "flags_share": {
+    "explicit": 1.1,
+    "keyword": 25.2,
+    "artifact": 34.6,
+    "longdesc": 28.3,
+    "cadence": 40.6,
+    "artifact_or_cadence": 59.8,
+    "any_signal": 67.1
+   },
+   "gap_lt60s_share": 9.3,
+   "gap_lt5m_share": 19.1,
+   "gap_lt1h_share": 40.0,
+   "median_gap_hours": 2.8,
+   "hour_entropy_norm": 0.985,
+   "quietest_6h_share": 20.8,
+   "hours_share": [
+    5.4,
+    3.7,
+    2.8,
+    3.5,
+    4.2,
+    4.3,
+    4.0,
+    6.7,
+    3.7,
+    5.5,
+    3.7,
+    1.8,
+    3.0,
+    4.7,
+    4.7,
+    4.6,
+    3.0,
+    3.6,
+    4.8,
+    2.4,
+    2.4,
+    6.2,
+    6.0,
+    5.3
+   ]
+  },
+  "sep_dec": {
+   "label": "Sep\u2013Dec 2026",
+   "claims": 3578,
+   "wallets": 821,
+   "claims_per_wallet": 4.36,
+   "top10_wallet_share": 17.7,
+   "gini": 0.606,
+   "median_desc_chars": 371,
+   "web_github_share": 30.8,
+   "flags_share": {
+    "explicit": 3.2,
+    "keyword": 23.8,
+    "artifact": 23.1,
+    "longdesc": 24.5,
+    "cadence": 36.4,
+    "artifact_or_cadence": 49.2,
+    "any_signal": 58.2
+   },
+   "gap_lt60s_share": 10.0,
+   "gap_lt5m_share": 19.7,
+   "gap_lt1h_share": 36.9,
+   "median_gap_hours": 5.1,
+   "hour_entropy_norm": 0.994,
+   "quietest_6h_share": 21.2,
+   "hours_share": [
+    4.4,
+    3.4,
+    3.3,
+    3.4,
+    3.4,
+    3.6,
+    4.7,
+    4.0,
+    3.2,
+    4.0,
+    3.0,
+    3.2,
+    3.8,
+    4.6,
+    4.3,
+    3.8,
+    4.5,
+    5.6,
+    4.9,
+    3.6,
+    4.6,
+    5.6,
+    5.2,
+    5.8
+   ]
+  },
+  "y2026": {
+   "label": "2026",
+   "claims": 6806,
+   "wallets": 1496,
+   "claims_per_wallet": 4.55,
+   "top10_wallet_share": 11.9,
+   "gini": 0.632,
+   "median_desc_chars": 127,
+   "web_github_share": 17.6,
+   "flags_share": {
+    "explicit": 1.7,
+    "keyword": 14.1,
+    "artifact": 12.8,
+    "longdesc": 14.0,
+    "cadence": 24.7,
+    "artifact_or_cadence": 32.2,
+    "any_signal": 38.2
+   },
+   "gap_lt60s_share": 5.6,
+   "gap_lt5m_share": 12.5,
+   "gap_lt1h_share": 26.5,
+   "median_gap_hours": 23.1,
+   "hour_entropy_norm": 0.994,
+   "quietest_6h_share": 20.3,
+   "hours_share": [
+    4.6,
+    3.5,
+    3.4,
+    3.5,
+    3.2,
+    3.6,
+    4.1,
+    3.5,
+    3.3,
+    3.7,
+    3.0,
+    3.3,
+    3.5,
+    3.8,
+    4.0,
+    3.9,
+    4.9,
+    5.4,
+    5.5,
+    5.1,
+    5.4,
+    5.4,
+    5.1,
+    5.3
+   ]
+  }
+ },
+ "retention": {
+  "1": {
+   "from": 64,
+   "kept": 19,
+   "kept_share": 29.7
+  },
+  "2": {
+   "from": 137,
+   "kept": 54,
+   "kept_share": 39.4
+  },
+  "3": {
+   "from": 183,
+   "kept": 83,
+   "kept_share": 45.4
+  },
+  "4": {
+   "from": 213,
+   "kept": 57,
+   "kept_share": 26.8
+  },
+  "5": {
+   "from": 207,
+   "kept": 48,
+   "kept_share": 23.2
+  },
+  "6": {
+   "from": 156,
+   "kept": 59,
+   "kept_share": 37.8
+  },
+  "7": {
+   "from": 194,
+   "kept": 76,
+   "kept_share": 39.2
+  },
+  "8": {
+   "from": 218,
+   "kept": 68,
+   "kept_share": 31.2
+  },
+  "9": {
+   "from": 209,
+   "kept": 66,
+   "kept_share": 31.6
+  },
+  "10": {
+   "from": 365,
+   "kept": 77,
+   "kept_share": 21.1
+  },
+  "11": {
+   "from": 284,
+   "kept": 62,
+   "kept_share": 21.8
+  }
+ },
+ "economics": {
+  "sep_dec": {
+   "resolved_claims": 2784,
+   "total_prize_eth": 6.519,
+   "rows": {
+    "explicit": {
+     "claims": 98,
+     "claim_share": 3.5,
+     "wins": 4,
+     "win_rate": 4.1,
+     "prize_eth": 0.031,
+     "prize_share": 0.5
+    },
+    "keyword": {
+     "claims": 573,
+     "claim_share": 20.6,
+     "wins": 29,
+     "win_rate": 5.1,
+     "prize_eth": 0.148,
+     "prize_share": 2.3
+    },
+    "artifact": {
+     "claims": 614,
+     "claim_share": 22.1,
+     "wins": 38,
+     "win_rate": 6.2,
+     "prize_eth": 2.315,
+     "prize_share": 35.5
+    },
+    "longdesc": {
+     "claims": 642,
+     "claim_share": 23.1,
+     "wins": 43,
+     "win_rate": 6.7,
+     "prize_eth": 3.935,
+     "prize_share": 60.4
+    },
+    "cadence": {
+     "claims": 1024,
+     "claim_share": 36.8,
+     "wins": 48,
+     "win_rate": 4.7,
+     "prize_eth": 1.16,
+     "prize_share": 17.8
+    },
+    "artifact_or_cadence": {
+     "claims": 1354,
+     "claim_share": 48.6,
+     "wins": 71,
+     "win_rate": 5.2,
+     "prize_eth": 3.404,
+     "prize_share": 52.2
+    },
+    "any_signal": {
+     "claims": 1553,
+     "claim_share": 55.8,
+     "wins": 86,
+     "win_rate": 5.5,
+     "prize_eth": 3.494,
+     "prize_share": 53.6
+    },
+    "no_signal": {
+     "claims": 1231,
+     "claim_share": 44.2,
+     "wins": 123,
+     "win_rate": 10.0,
+     "prize_eth": 3.025,
+     "prize_share": 46.4
+    }
+   },
+   "longdesc_prize_sensitivity": {
+    "excl_top0": 60.4,
+    "excl_top1": 48.2,
+    "excl_top3": 40.2,
+    "excl_top5": 23.6
+   },
+   "desc_buckets": {
+    "lt200": {
+     "wins": 94,
+     "median_prize_eth": 0.0043,
+     "mean_prize_eth": 0.0184
+    },
+    "200_999": {
+     "wins": 72,
+     "median_prize_eth": 0.0048,
+     "mean_prize_eth": 0.0119
+    },
+    "gte1000": {
+     "wins": 43,
+     "median_prize_eth": 0.0045,
+     "mean_prize_eth": 0.0915
+    }
+   }
+  },
+  "y2026": {
+   "resolved_claims": 5617,
+   "total_prize_eth": 14.222,
+   "rows": {
+    "explicit": {
+     "claims": 101,
+     "claim_share": 1.8,
+     "wins": 5,
+     "win_rate": 5.0,
+     "prize_eth": 0.032,
+     "prize_share": 0.2
+    },
+    "keyword": {
+     "claims": 672,
+     "claim_share": 12.0,
+     "wins": 38,
+     "win_rate": 5.7,
+     "prize_eth": 1.68,
+     "prize_share": 11.8
+    },
+    "artifact": {
+     "claims": 659,
+     "claim_share": 11.7,
+     "wins": 46,
+     "win_rate": 7.0,
+     "prize_eth": 2.724,
+     "prize_share": 19.2
+    },
+    "longdesc": {
+     "claims": 710,
+     "claim_share": 12.6,
+     "wins": 57,
+     "win_rate": 8.0,
+     "prize_eth": 4.336,
+     "prize_share": 30.5
+    },
+    "cadence": {
+     "claims": 1365,
+     "claim_share": 24.3,
+     "wins": 75,
+     "win_rate": 5.5,
+     "prize_eth": 1.534,
+     "prize_share": 10.8
+    },
+    "artifact_or_cadence": {
+     "claims": 1740,
+     "claim_share": 31.0,
+     "wins": 106,
+     "win_rate": 6.1,
+     "prize_eth": 4.186,
+     "prize_share": 29.4
+    },
+    "any_signal": {
+     "claims": 2020,
+     "claim_share": 36.0,
+     "wins": 128,
+     "win_rate": 6.3,
+     "prize_eth": 5.776,
+     "prize_share": 40.6
+    },
+    "no_signal": {
+     "claims": 3597,
+     "claim_share": 64.0,
+     "wins": 408,
+     "win_rate": 11.3,
+     "prize_eth": 8.446,
+     "prize_share": 59.4
+    }
+   },
+   "longdesc_prize_sensitivity": {
+    "excl_top0": 30.5,
+    "excl_top1": 22.1,
+    "excl_top3": 17.5,
+    "excl_top5": 19.7
+   },
+   "desc_buckets": {
+    "lt200": {
+     "wins": 348,
+     "median_prize_eth": 0.0063,
+     "mean_prize_eth": 0.0187
+    },
+    "200_999": {
+     "wins": 131,
+     "median_prize_eth": 0.0077,
+     "mean_prize_eth": 0.0259
+    },
+    "gte1000": {
+     "wins": 57,
+     "median_prize_eth": 0.005,
+     "mean_prize_eth": 0.0761
+    }
+   }
+  },
+  "dec": {
+   "resolved_claims": 356,
+   "total_prize_eth": 0.255,
+   "rows": {
+    "explicit": {
+     "claims": 0,
+     "claim_share": 0.0,
+     "wins": 0,
+     "win_rate": 0.0,
+     "prize_eth": 0,
+     "prize_share": 0.0
+    },
+    "keyword": {
+     "claims": 78,
+     "claim_share": 21.9,
+     "wins": 1,
+     "win_rate": 1.3,
+     "prize_eth": 0.003,
+     "prize_share": 1.3
+    },
+    "artifact": {
+     "claims": 156,
+     "claim_share": 43.8,
+     "wins": 8,
+     "win_rate": 5.1,
+     "prize_eth": 0.034,
+     "prize_share": 13.5
+    },
+    "longdesc": {
+     "claims": 93,
+     "claim_share": 26.1,
+     "wins": 5,
+     "win_rate": 5.4,
+     "prize_eth": 0.018,
+     "prize_share": 7.0
+    },
+    "cadence": {
+     "claims": 147,
+     "claim_share": 41.3,
+     "wins": 7,
+     "win_rate": 4.8,
+     "prize_eth": 0.034,
+     "prize_share": 13.5
+    },
+    "artifact_or_cadence": {
+     "claims": 231,
+     "claim_share": 64.9,
+     "wins": 12,
+     "win_rate": 5.2,
+     "prize_eth": 0.056,
+     "prize_share": 21.9
+    },
+    "any_signal": {
+     "claims": 247,
+     "claim_share": 69.4,
+     "wins": 12,
+     "win_rate": 4.9,
+     "prize_eth": 0.056,
+     "prize_share": 21.9
+    },
+    "no_signal": {
+     "claims": 109,
+     "claim_share": 30.6,
+     "wins": 20,
+     "win_rate": 18.3,
+     "prize_eth": 0.199,
+     "prize_share": 78.1
+    }
+   },
+   "longdesc_prize_sensitivity": {
+    "excl_top0": 7.0,
+    "excl_top1": 8.6,
+    "excl_top3": 12.3,
+    "excl_top5": 17.0
+   },
+   "desc_buckets": {
+    "lt200": {
+     "wins": 16,
+     "median_prize_eth": 0.0011,
+     "mean_prize_eth": 0.0059
+    },
+    "200_999": {
+     "wins": 11,
+     "median_prize_eth": 0.0103,
+     "mean_prize_eth": 0.013
+    },
+    "gte1000": {
+     "wins": 5,
+     "median_prize_eth": 0.0033,
+     "mean_prize_eth": 0.0036
+    }
+   }
+  }
+ },
+ "latency": {
+  "1": {
+   "bounties": 38,
+   "with_claim": 34,
+   "median_first_claim_hours": 1.4,
+   "zero_claim_share": 10.5,
+   "mean_claims_per_bounty": 6.0,
+   "median_claims_per_bounty": 2.5
+  },
+  "2": {
+   "bounties": 83,
+   "with_claim": 64,
+   "median_first_claim_hours": 4.8,
+   "zero_claim_share": 22.9,
+   "mean_claims_per_bounty": 3.7,
+   "median_claims_per_bounty": 1
+  },
+  "3": {
+   "bounties": 71,
+   "with_claim": 51,
+   "median_first_claim_hours": 21.6,
+   "zero_claim_share": 28.2,
+   "mean_claims_per_bounty": 7.1,
+   "median_claims_per_bounty": 2
+  },
+  "4": {
+   "bounties": 92,
+   "with_claim": 75,
+   "median_first_claim_hours": 4.7,
+   "zero_claim_share": 18.5,
+   "mean_claims_per_bounty": 6.7,
+   "median_claims_per_bounty": 2.0
+  },
+  "5": {
+   "bounties": 54,
+   "with_claim": 40,
+   "median_first_claim_hours": 6.9,
+   "zero_claim_share": 25.9,
+   "mean_claims_per_bounty": 7.6,
+   "median_claims_per_bounty": 3.5
+  },
+  "6": {
+   "bounties": 99,
+   "with_claim": 57,
+   "median_first_claim_hours": 13.6,
+   "zero_claim_share": 42.4,
+   "mean_claims_per_bounty": 4.1,
+   "median_claims_per_bounty": 1
+  },
+  "7": {
+   "bounties": 40,
+   "with_claim": 32,
+   "median_first_claim_hours": 8.5,
+   "zero_claim_share": 20.0,
+   "mean_claims_per_bounty": 8.8,
+   "median_claims_per_bounty": 5.0
+  },
+  "8": {
+   "bounties": 64,
+   "with_claim": 57,
+   "median_first_claim_hours": 7.5,
+   "zero_claim_share": 10.9,
+   "mean_claims_per_bounty": 8.1,
+   "median_claims_per_bounty": 6.0
+  },
+  "9": {
+   "bounties": 118,
+   "with_claim": 77,
+   "median_first_claim_hours": 7.3,
+   "zero_claim_share": 34.7,
+   "mean_claims_per_bounty": 6.4,
+   "median_claims_per_bounty": 2.0
+  },
+  "10": {
+   "bounties": 83,
+   "with_claim": 70,
+   "median_first_claim_hours": 3.5,
+   "zero_claim_share": 15.7,
+   "mean_claims_per_bounty": 14.4,
+   "median_claims_per_bounty": 4
+  },
+  "11": {
+   "bounties": 61,
+   "with_claim": 57,
+   "median_first_claim_hours": 2.9,
+   "zero_claim_share": 6.6,
+   "mean_claims_per_bounty": 14.3,
+   "median_claims_per_bounty": 11
+  },
+  "12": {
+   "bounties": 59,
+   "with_claim": 52,
+   "median_first_claim_hours": 0.4,
+   "zero_claim_share": 11.9,
+   "mean_claims_per_bounty": 10.8,
+   "median_claims_per_bounty": 5
+  }
+ },
+ "issuer": {
+  "bounties_2026": 862,
+  "unique_issuers_2026": 223,
+  "top_issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
+  "top_issuer_bounties": 213,
+  "top_issuer_share": 24.7,
+  "top10_issuer_share": 53.2,
+  "dec_bounties": 59,
+  "dec_unique_issuers": 29,
+  "dec_top_issuer_bounties": 21,
+  "dec_top_issuer_share": 35.6,
+  "total_amount_eth_2026": 27.09,
+  "claim_wallets_2026": 1496,
+  "issuer_claimant_overlap": 124
+ },
+ "concentration": {
+  "gte5": {
+   "wallets": 332,
+   "claims": 4932,
+   "claim_share": 72.5
+  },
+  "gte10": {
+   "wallets": 159,
+   "claims": 3797,
+   "claim_share": 55.8
+  },
+  "gte20": {
+   "wallets": 68,
+   "claims": 2585,
+   "claim_share": 38.0
+  },
+  "gte50": {
+   "wallets": 16,
+   "claims": 1121,
+   "claim_share": 16.5
+  }
+ }
+}
