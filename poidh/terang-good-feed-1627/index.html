@@ -1,0 +1,135 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TERANG — only good things happening in the world</title>
+<meta name="description" content="A morning feed of real, source-linked good news. Auto-refreshed from Positive News, Good News Network, Reasons to be Cheerful and The Optimist Daily.">
+<meta property="og:title" content="TERANG — only good things ☀️ poidh base/1627">
+<meta property="og:description" content="Scroll, and feel better about the world. Real stories, original sources, refreshed automatically.">
+<meta property="og:image" content="og.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#2b2118;background:linear-gradient(180deg,#ffe9c4,#fff7e8 34%,#fffdf7);min-height:100vh}
+a{color:#b3540a}header{max-width:1080px;margin:auto;padding:34px 20px 8px}
+.sun{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff3b0,#ffb703);box-shadow:0 0 60px #ffb70388;float:right}
+h1{font-size:clamp(44px,9vw,92px);letter-spacing:.14em;margin:0;line-height:.95}
+.tag{font-size:clamp(18px,3vw,26px);font-style:italic;margin:8px 0}.meta{font-family:system-ui,sans-serif;font-size:14px;color:#6b5847}
+.bar{position:sticky;top:0;z-index:5;background:#fff8ecdd;backdrop-filter:blur(8px);border-block:1px solid #ecd9b8}
+.bar div{max-width:1080px;margin:auto;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-family:system-ui,sans-serif}
+button,.chip{border:1px solid #d9b878;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font:600 14px system-ui}
+button.on,.chip.on{background:#ffb703;border-color:#ffb703}input{flex:1;min-width:160px;padding:9px 14px;border-radius:999px;border:1px solid #d9b878;font:15px system-ui}
+main{max-width:1080px;margin:auto;padding:20px}
+.hero{background:#2b2118;color:#fff7e8;border-radius:24px;padding:26px;margin:10px 0 22px}
+.hero h2{margin:0 0 6px;font-size:30px}.hero p{font-family:system-ui,sans-serif;line-height:1.55;color:#f3e2c7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #efdfc2;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 4px 18px #b3540a12}
+.card h3{margin:0;font-size:22px;line-height:1.25}.card p{font-family:system-ui,sans-serif;color:#5c4a38;line-height:1.5;margin:0;font-size:15px}
+.k{font:700 11px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#b3540a}
+.row{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-family:system-ui,sans-serif;font-size:13px}
+.src{font-weight:700}.when{color:#8a7460}
+section.panel{background:#fff;border:1px solid #efdfc2;border-radius:20px;padding:22px;margin:22px 0;font-family:system-ui,sans-serif;line-height:1.6}
+section.panel h2{font-family:Georgia,serif;margin-top:0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ccc;margin-right:6px}.ok{background:#2a9d3a}.bad{background:#d33}
+footer{max-width:1080px;margin:auto;padding:10px 20px 44px;font-family:system-ui,sans-serif;color:#6b5847;line-height:1.6}
+dialog{border:none;border-radius:22px;max-width:640px;width:calc(100% - 32px);padding:28px}dialog::backdrop{background:#2b211888}
+.small{font-size:13px;color:#8a7460}
+</style></head><body>
+<header><div class="sun" aria-hidden="true"></div>
+<div class="k">Good morning, Earth · <span id="today"></span></div>
+<h1>TERANG</h1><p class="tag">Only good things happening in the world.</p>
+<p class="meta">Real stories, linked to their original sources. No doom, no bait, no account — refreshed automatically every 15 minutes. <span id="updated"></span></p></header>
+<div class="bar"><div id="chips">
+<button data-cat="All" class="on">All good things</button><button data-cat="Kindness">Kindness</button><button data-cat="Planet">Planet</button><button data-cat="Science">Science</button><button data-cat="Health">Health</button><button data-cat="Animals">Animals</button><button data-cat="Community">Community</button>
+<input id="q" type="search" placeholder="Search good news…"><button id="refresh">↻ Refresh</button><button id="savedBtn">♥ Saved (<span id="savedN">0</span>)</button>
+</div></div>
+<main>
+<div class="hero"><h2>☀️ Your three good things for today</h2><p id="three">Gathering today's light…</p><p class="small" id="streak"></p></div>
+<div id="status" class="meta" style="margin-bottom:12px"></div>
+<div class="grid" id="grid"></div>
+<section class="panel"><h2>How the light gets in — and the doom stays out</h2>
+<p>Every visit, TERANG fetches the live RSS feeds of four publications that exist to report solutions and kindness — <b>Positive News</b>, <b>Good News Network</b>, <b>Reasons to be Cheerful</b> and <b>The Optimist Daily</b> — then re-checks every 15 minutes, so the feed keeps evolving long after this bounty ends.</p>
+<p>Before anything is shown, each story passes a plain-language filter: headlines built on death, war, disaster or outrage vocabulary are held back (<b id="held">0</b> held back on this load), duplicates across sources are merged, and every card keeps its publisher and a link to the original reporting. Nothing here is rewritten, invented, or summarised by AI — the headline is the publisher's own.</p>
+<p id="sources"></p></section>
+<section class="panel"><h2>Add a good thing you found</h2>
+<p>Spotted something hopeful? Paste its link. It is saved on your device and shown in your feed marked as reader-added — clearly separated from the vetted sources above, because trust is the whole point.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="addTitle" placeholder="What good thing happened?" style="flex:2"><input id="addUrl" placeholder="https://original-source…" style="flex:2"><button id="addBtn">Add to my feed</button></div>
+<p class="small" id="addMsg"></p></section>
+</main>
+<footer>Built for <a href="https://poidh.xyz/base/bounty/1627">poidh bounty base/1627 — “Build a social feed that only shows good things happening in the world”</a>. Open source in the <a href="https://github.com/ahmadkhoiri271092-netizen/bounty/tree/main/poidh/terang-good-feed-1627">public bounty repository</a> (single HTML file, no build step). Stories © their publishers; TERANG only links to them.</footer>
+<dialog id="dlg"></dialog>
+<script>
+const FEEDS=[
+ {name:'Positive News',url:'https://www.positive.news/feed/'},
+ {name:'Good News Network',url:'https://www.goodnewsnetwork.org/feed/'},
+ {name:'Reasons to be Cheerful',url:'https://reasonstobecheerful.world/feed/'},
+ {name:'The Optimist Daily',url:'https://www.optimistdaily.com/feed/'}];
+const FALLBACK=[
+ {title:'What went right this week: Bhutan defeated malaria, plus more',link:'https://www.positive.news/society/good-news-stories-from-week-51-of-2026/',source:'Positive News',date:'2026-12-18',desc:'A country eliminates malaria, and a week of other things that went right.'},
+ {title:'How marine protected areas are bringing our oceans back to life',link:'https://www.positive.news/society/what-happens-when-we-give-the-oceans-time/',source:'Positive News',date:'2026-12-16',desc:'Give the ocean time and protection, and life returns.'},
+ {title:'How Bogotá Took Back Its Streets With Paint and Plants',link:'https://reasonstobecheerful.world/bogota-barrios-vitales/',source:'Reasons to be Cheerful',date:'2026-12-21',desc:'Paint, plants and neighbours reclaiming the streets of Bogotá.'},
+ {title:'Barber’s Custom Hairpieces Help Over 200 Kids Reclaim Confidence After Injuries',link:'https://www.goodnewsnetwork.org/barbers-custom-hairpieces-help-over-200-kids-reclaim-confidence-after-injuries/',source:'Good News Network',date:'2026-12-21',desc:'One barber, custom hairpieces, and 200 kids standing taller.'}];
+const BLOCK=/\b(killed|kills|dies|dead|death|war|attack|shooting|murder|disaster|crisis|outrage|scandal|corrupt|fraud|arrested|crash|explosion|terror|violence|abuse)\b/i;
+const CATS={Kindness:/kind|help|donat|volunteer|gift|charity|stranger|generous|raised|surprise/i,Planet:/climate|ocean|forest|tree|river|species|conservation|solar|wind|recycle|environment|planet|wildlife|marine/i,Science:/scientist|research|discover|breakthrough|space|telescope|invention|technology|printed|lab/i,Health:/health|malaria|vaccine|cancer|hospital|birth|mental|medicine|disease|cure/i,Animals:/dog|cat|elephant|whale|bird|animal|panda|turtle|bee/i,Community:/community|neighbour|neighbor|school|city|street|village|town|library|museum|festival/i};
+let stories=[],cat='All',showSaved=false;
+const $=id=>document.getElementById(id);
+const saved=()=>JSON.parse(localStorage.terangSaved||'[]');
+const strip=h=>{const d=document.createElement('div');d.innerHTML=h||'';return d.textContent.replace(/\s+/g,' ').trim()};
+const idOf=s=>btoa(unescape(encodeURIComponent(s.link))).replace(/[^a-zA-Z0-9]/g,'').slice(0,24);
+function categorise(s){for(const[k,re]of Object.entries(CATS))if(re.test(s.title+' '+s.desc))return k;return 'Community'}
+function ago(d){const h=(Date.now()-new Date(d))/36e5;if(h<1)return 'just now';if(h<24)return Math.round(h)+'h ago';return Math.round(h/24)+'d ago'}
+async function load(){
+ $('status').textContent='Fetching fresh good news from four live sources…';
+ let held=0,all=[],srcStatus=[];
+ await Promise.all(FEEDS.map(async f=>{
+  try{
+   const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(f.url));
+   const j=await r.json();if(j.status!=='ok')throw 0;
+   srcStatus.push([f.name,true,j.items.length]);
+   for(const it of j.items){
+    const s={title:strip(it.title),link:it.link,source:f.name,date:it.pubDate,desc:strip(it.description).slice(0,220)};
+    if(BLOCK.test(s.title)){held++;continue}
+    s.cat=categorise(s);all.push(s);
+   }
+  }catch(e){srcStatus.push([f.name,false,0])}
+ }));
+ const mine=JSON.parse(localStorage.terangMine||'[]');
+ const seen=new Set();stories=[...mine,...all].filter(s=>{const k=s.title.toLowerCase().slice(0,60);if(seen.has(k))return false;seen.add(k);return true})
+   .sort((a,b)=>new Date(b.date)-new Date(a.date));
+ if(!stories.length){stories=FALLBACK.map(s=>({...s,cat:categorise(s)}));$('status').textContent='Live feeds unreachable right now — showing recent verified stories instead. Refresh to retry.'}
+ else $('status').textContent=stories.length+' good things from '+srcStatus.filter(s=>s[1]).length+' live sources · newest '+ago(stories[0].date);
+ $('held').textContent=held;
+ $('sources').innerHTML=srcStatus.map(([n,ok,c])=>'<span class="dot '+(ok?'ok':'bad')+'"></span>'+n+(ok?' — '+c+' stories fetched':' — unreachable this load')).join('<br>');
+ $('updated').textContent='Last refreshed '+new Date().toLocaleTimeString()+'.';
+ render();three();openFromUrl();
+}
+function three(){
+ if(!stories.length)return;
+ const seed=[...new Date().toDateString()].reduce((a,c)=>a+c.charCodeAt(0),0);
+ const picks=[0,1,2].map(i=>stories[(seed+i*7)%stories.length]);
+ $('three').innerHTML=picks.map((s,i)=>'<b>'+(i+1)+'.</b> <a style="color:#ffd166" href="'+s.link+'" target="_blank" rel="noopener">'+s.title+'</a> <span class="small">— '+s.source+'</span>').join('<br>');
+ const days=JSON.parse(localStorage.terangDays||'[]');const today=new Date().toDateString();
+ if(!days.includes(today)){days.push(today);localStorage.terangDays=JSON.stringify(days)}
+ $('streak').textContent='You have started '+days.length+' morning'+(days.length>1?'s':'')+' with good news here. Bookmark TERANG and come back tomorrow.';
+}
+function render(){
+ const q=$('q').value.toLowerCase(),sv=saved();
+ $('savedN').textContent=sv.length;
+ const list=stories.filter(s=>(cat==='All'||s.cat===cat)&&(!showSaved||sv.includes(s.link))&&(!q||(s.title+s.desc+s.source).toLowerCase().includes(q)));
+ $('grid').innerHTML=list.length?list.map(s=>`<article class="card"><div class="k">${s.cat}${s.mine?' · reader-added':''}</div>
+ <h3>${s.title}</h3><p>${s.desc}</p>
+ <div class="row"><span class="src">${s.source}</span><span class="when">${ago(s.date)}</span></div>
+ <div class="row"><a href="${s.link}" target="_blank" rel="noopener"><b>Read the original ↗</b></a>
+ <button onclick="toggleSave('${encodeURIComponent(s.link)}')">${sv.includes(s.link)?'♥ Saved':'♡ Save'}</button>
+ <button onclick="shareStory('${idOf(s)}')">Share</button></div></article>`).join('')
+ :'<p class="meta">No good things match that filter yet — try another word.</p>';
+}
+window.toggleSave=u=>{u=decodeURIComponent(u);let sv=saved();sv=sv.includes(u)?sv.filter(x=>x!==u):[...sv,u];localStorage.terangSaved=JSON.stringify(sv);render()};
+window.shareStory=id=>{const url=location.href.split('?')[0]+'?story='+id;navigator.clipboard?.writeText(url);alert('Shareable link copied:\n'+url)};
+function openFromUrl(){const id=new URLSearchParams(location.search).get('story');if(!id)return;const s=stories.find(x=>idOf(x)===id);if(!s)return;
+ $('dlg').innerHTML=`<div class="k">${s.cat} · ${s.source}</div><h2>${s.title}</h2><p style="font-family:system-ui;line-height:1.6">${s.desc}</p><p><a href="${s.link}" target="_blank" rel="noopener"><b>Read the original story ↗</b></a></p><button onclick="document.getElementById('dlg').close()">Close</button>`;$('dlg').showModal()}
+document.querySelectorAll('#chips button[data-cat]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#chips button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=b.dataset.cat;showSaved=false;render()});
+$('q').oninput=render;$('refresh').onclick=load;
+$('savedBtn').onclick=()=>{showSaved=!showSaved;render()};
+$('addBtn').onclick=()=>{const t=$('addTitle').value.trim(),u=$('addUrl').value.trim();
+ if(!t||!/^https?:\/\//.test(u)){$('addMsg').textContent='Please add both a headline and a full https:// link to the original source.';return}
+ const mine=JSON.parse(localStorage.terangMine||'[]');mine.unshift({title:t,link:u,source:'Reader-added (unvetted)',date:new Date().toISOString(),desc:'Added by you on this device.',cat:'Kindness',mine:true});
+ localStorage.terangMine=JSON.stringify(mine);$('addMsg').textContent='Added to your feed, marked reader-added. Thank you for spreading light.';$('addTitle').value=$('addUrl').value='';load()};
+$('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+load();setInterval(load,15*60*1000);
+</script></body></html>
