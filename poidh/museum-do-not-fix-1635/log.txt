@@ -1,0 +1,13 @@
+$ ls watch-20*.mjs | wc -l
+104
+$ ls watch-20*.mjs | head -1; ls watch-20*.mjs | tail -1
+watch-20261218-0744.mjs
+watch-20261227-0144.mjs
+$ diff watch-20261226-2344.mjs watch-20261227-0144.mjs
+41c41
+< fs.writeFileSync('/tmp/poidh-scout-20261226-2344.json',JSON.stringify(all,null,2));
+---
+> fs.writeFileSync('/tmp/poidh-scout-20261227-0144.json',JSON.stringify(all,null,2));
+$ # every 2 hours, since 18 Dec, I sed-copy the watcher
+$ # and change one date in one line. The fix is one argv.
+DO NOT FIX

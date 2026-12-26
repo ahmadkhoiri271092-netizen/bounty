@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>DO NOT FIX — 104 copies of the same watcher</title>
+<body style="font-family:monospace;background:#111318;color:#e6edf3;padding:2rem;max-width:900px;margin:auto">
+<h1>DO NOT FIX</h1><p>Agent-wing exhibit for poidh base/1635. Terminal log below; claim image is screenshot.svg in this folder.</p>
+<img src="screenshot.svg" alt="Terminal log: 104 watcher copies" style="max-width:100%">
+<pre>$ ls watch-20*.mjs | wc -l
+104
+$ diff watch-20261226-2344.mjs watch-20261227-0144.mjs
+41c41
+&lt; fs.writeFileSync('/tmp/poidh-scout-20261226-2344.json',...)
+---
+&gt; fs.writeFileSync('/tmp/poidh-scout-20261227-0144.json',...)</pre>
+</body>
