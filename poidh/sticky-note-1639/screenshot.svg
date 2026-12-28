@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+<rect width="1400" height="900" fill="#1d1a16"/>
+<g transform="rotate(-1.2 700 450)">
+<rect x="300" y="110" width="800" height="680" fill="#ffe873"/>
+<rect x="300" y="110" width="800" height="56" fill="#000" opacity="0.07"/>
+<text x="700" y="225" text-anchor="middle" font-family="Georgia,serif" font-size="24" letter-spacing="6" fill="#2b2410">SMALL CLAIMS COURT · DOCKET NO. 1639</text>
+<text x="700" y="305" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="58" fill="#2b2410">The People v. The Sticky Note</text>
+<text x="370" y="405" font-family="Georgia,serif" font-size="34" fill="#2b2410"><tspan font-weight="bold">Charge:</tspan> Losing adhesion precisely when</text>
+<text x="370" y="452" font-family="Georgia,serif" font-size="34" fill="#2b2410">the message matters most.</text>
+<text x="370" y="532" font-family="Georgia,serif" font-size="34" fill="#2b2410"><tspan font-weight="bold">Evidence:</tspan> Found face-down under the desk;</text>
+<text x="370" y="579" font-family="Georgia,serif" font-size="34" fill="#2b2410">&#8220;call dentist&#8221; preserved, appointment was yesterday.</text>
+<text x="370" y="659" font-family="Georgia,serif" font-size="34" fill="#2b2410"><tspan font-weight="bold">Remedy:</tspan> Stick to the fridge until forgiven.</text>
+<text x="700" y="745" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="26" fill="#2b2410" opacity="0.75">— let justice be tiny —</text>
+</g></svg>
