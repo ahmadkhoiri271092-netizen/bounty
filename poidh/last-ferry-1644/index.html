@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>glug… glug… pletek-ting! — The Last Ferry of 2026</title>
+<style>body{margin:0;background:#0b2239;color:#fff;font-family:Georgia,serif;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}
+.ticket{max-width:760px;text-align:center;border:2px dashed #f4e3b2;border-radius:18px;padding:40px 32px;background:#102f4d}
+.k{letter-spacing:.35em;color:#f4e3b2;font-size:13px}h1{font-size:clamp(32px,7vw,56px);margin:18px 0}p{font-size:clamp(17px,3vw,22px);line-height:1.55;color:#dceeff}
+button{font:inherit;background:#f4e3b2;color:#0b2239;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;font-size:17px}
+small{display:block;margin-top:18px;color:#9db8cc}</style></head><body>
+<div class="ticket"><div class="k">THE LAST FERRY OF 2026 · ONE SOUND ABOARD</div>
+<h1>glug… glug… pletek-ting!</h1>
+<p>Before dawn, Father tipped the bamboo water carrier until its last drop knocked the tin cup awake for prayer.</p>
+<button id="b">▶ Hear it board</button>
+<small>Sound synthesized live in your browser — two bamboo glugs, one drop, one tin cup.</small></div>
+<script>
+document.getElementById('b').onclick=()=>{const C=new(window.AudioContext||window.webkitAudioContext)();const t=C.currentTime;
+function glug(at,f){const o=C.createOscillator(),g=C.createGain();o.type='sine';o.frequency.setValueAtTime(f,at);o.frequency.exponentialRampToValueAtTime(f*0.45,at+0.22);
+g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(0.5,at+0.03);g.gain.exponentialRampToValueAtTime(0.001,at+0.28);o.connect(g).connect(C.destination);o.start(at);o.stop(at+0.3);}
+function ting(at){[2093,2637,3520].forEach((f,i)=>{const o=C.createOscillator(),g=C.createGain();o.type='sine';o.frequency.value=f;
+g.gain.setValueAtTime(0.22/(i+1),at);g.gain.exponentialRampToValueAtTime(0.001,at+0.9);o.connect(g).connect(C.destination);o.start(at);o.stop(at+0.95);});}
+glug(t,420);glug(t+0.45,340);glug(t+0.95,900);ting(t+1.12);};
+</script></body></html>
