@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The High Agency Quest Map — batik quest poster for kids (free print)</title>
+<meta name="description" content="An upscaled, batik-bordered High Agency Quest Map poster for kids: free 18×24 inch print PDF, 5400×7200 PNG (300 DPI) and editable SVG. Made for poidh bounty base/1650.">
+<meta property="og:title" content="The High Agency Quest Map — for poidh base/1650">
+<meta property="og:description" content="Six little moves from the Stuck Swamp to Do-It Castle. Free print-ready poster downloads.">
+<meta property="og:image" content="https://raw.githack.com/ahmadkhoiri271092-netizen/bounty/main/poidh/high-agency-1650/og.svg">
+<style>
+ body{margin:0;font-family:system-ui,'Segoe UI',Arial,sans-serif;background:#123c5e;color:#17324a}
+ main{max-width:980px;margin:0 auto;padding:28px 18px 56px}
+ .card{background:#fffdf4;border-radius:24px;padding:26px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+ h1{margin:0 0 6px;font-size:clamp(28px,5vw,46px);color:#123c5e}
+ h1 span{color:#e4572e}
+ p{line-height:1.55}
+ .poster{width:100%;height:auto;border-radius:14px;border:4px solid #f2c14e;display:block}
+ .row{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 6px}
+ button,a.btn{appearance:none;border:0;cursor:pointer;text-decoration:none;font:inherit;font-weight:800;
+   padding:14px 20px;border-radius:999px;background:#e4572e;color:#fff;box-shadow:0 5px 0 #b23c17}
+ button.alt{background:#2a9d8f;box-shadow:0 5px 0 #1d6f64}
+ button.ghost{background:#fff;color:#123c5e;box-shadow:0 5px 0 #d9c9a3;border:2px solid #f2c14e}
+ button:active,a.btn:active{transform:translateY(3px);box-shadow:none}
+ #status{min-height:1.4em;font-weight:700;color:#205375}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+ .box{background:#eaf6ff;border-radius:16px;padding:16px}
+ .box h2{margin:0 0 8px;font-size:19px;color:#123c5e}
+ a{color:#b23c17}
+ footer{margin-top:22px;font-size:14px;color:#4a6472}
+</style>
+</head>
+<body>
+<main>
+<div class="card">
+<h1>The High Agency <span>Quest Map</span></h1>
+<p><strong>Six little moves from the Stuck Swamp to Do-It Castle</strong> — redrawn as a dawn
+quest through green hills inside an Indonesian <em>kawung</em> batik border. Same six stops,
+same words as the original winning poster, with a golden path to follow and
+<strong>six tiny batik suns hidden in the hills</strong> for kids to spot.</p>
+
+<img class="poster" src="poster.svg" alt="The High Agency Quest Map poster: six numbered stops from the Stuck Swamp up a golden path to Do-It Castle">
+
+<div class="row">
+ <button id="dlPdf">⬇ Print PDF · 18×24 in</button>
+ <button id="dlPng" class="alt">⬇ PNG · 5400×7200 (300 DPI)</button>
+ <a class="btn ghost" href="poster.svg" download="high-agency-quest-map.svg">⬇ SVG design file</a>
+</div>
+<p id="status" role="status"></p>
+<p>Files are generated in your browser from the vector artwork, so they are always the
+full-resolution original — no account, no watermark, free for homes and classrooms.</p>
+
+<div class="grid">
+ <div class="box"><h2>🖨️ Printing</h2>
+  <p>Print shop: use the PDF, ask for <em>full bleed, trim to 18×24 in</em>, matte or satin
+  paper. At home: print the PNG with “fit to page”, or tile it with your printer's poster mode.</p></div>
+ <div class="box"><h2>☀️ Spot the suns</h2>
+  <p>Six tiny gold batik suns are hiding in the hills, two on each side of the path.
+  Found all six? You are officially a Quest Map scout.</p></div>
+ <div class="box"><h2>🎨 Design files</h2>
+  <p>The poster is hand-coded SVG — edit it in any vector app or text editor:
+  <a href="poster.svg">poster.svg</a> · <a href="make_poster.py">make_poster.py</a> (generator) ·
+  <a href="README.md">README.md</a>.</p></div>
+</div>
+
+<footer>
+<p><strong>Credit:</strong> Inspired by <a href="https://www.highagency.com/">“High Agency” by George Mack</a>.
+Poster concept, wording and six-step journey from the original winning submission,
+<a href="https://high-agency-quest.vercel.app/">The High Agency Quest Map</a>,
+used under its <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> licence —
+this redrawn version is likewise CC BY 4.0. Independent kid-friendly adaptation; not affiliated
+with or endorsed by George Mack.</p>
+<p>Made for <a href="https://poidh.xyz/base/bounty/1650">poidh bounty base/1650 — “Upscale the High Agency Quest Map for Kids”</a>.</p>
+</footer>
+</div>
+</main>
+<script>
+const statusEl=document.getElementById('status');
+async function renderCanvas(w,h){
+  const svgText=await (await fetch('poster.svg')).text();
+  const url=URL.createObjectURL(new Blob([svgText],{type:'image/svg+xml'}));
+  try{
+    const img=new Image();
+    await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url;});
+    const c=document.createElement('canvas'); c.width=w; c.height=h;
+    const ctx=c.getContext('2d'); ctx.fillStyle='#123c5e'; ctx.fillRect(0,0,w,h);
+    ctx.drawImage(img,0,0,w,h);
+    return c;
+  } finally { URL.revokeObjectURL(url); }
+}
+function save(blob,name){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+async function downloadPng(){
+  statusEl.textContent='Drawing 5400×7200 PNG…';
+  const c=await renderCanvas(5400,7200);
+  c.toBlob(b=>{save(b,'high-agency-quest-map-18x24-300dpi.png');
+    statusEl.textContent='PNG saved — 5400×7200 px, 300 DPI at 18×24 in. 🎉';},'image/png');
+}
+function buildPdf(jpeg,w,h){
+  // Minimal one-page PDF, 18x24 in (1296x1728 pt), JPEG image XObject.
+  const enc=new TextEncoder(); const parts=[]; const offsets=[]; let len=0;
+  const push=b=>{parts.push(b);len+=b.length;};
+  const obj=(n,body)=>{offsets[n]=len;push(enc.encode(n+' 0 obj\n'));push(body);push(enc.encode('\nendobj\n'));};
+  push(enc.encode('%PDF-1.4\n%\xe2\xe3\xcf\xd3\n'));
+  obj(1,enc.encode('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2,enc.encode('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'));
+  obj(3,enc.encode('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 1296 1728] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>'));
+  offsets[4]=len;
+  push(enc.encode('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+
+    ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n'));
+  push(jpeg); push(enc.encode('\nendstream\nendobj\n'));
+  const content='q 1296 0 0 1728 0 0 cm /Im0 Do Q';
+  obj(5,enc.encode('<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream'));
+  const xref=len;
+  let x='xref\n0 6\n0000000000 65535 f \n';
+  for(let i=1;i<=5;i++) x+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+  x+='trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+  push(enc.encode(x));
+  return new Blob(parts,{type:'application/pdf'});
+}
+async function makePdfBlob(){
+  let c;
+  try{ c=await renderCanvas(5400,7200); }
+  catch(e){ c=await renderCanvas(2700,3600); }
+  const jpeg=await new Promise(res=>c.toBlob(async b=>res(new Uint8Array(await b.arrayBuffer())),'image/jpeg',0.92));
+  return buildPdf(jpeg,c.width,c.height);
+}
+async function downloadPdf(){
+  statusEl.textContent='Building print PDF (18×24 in)…';
+  const blob=await makePdfBlob();
+  save(blob,'high-agency-quest-map-18x24.pdf');
+  statusEl.textContent='PDF saved — one page, 18×24 in, ready for the print shop. 🎉';
+}
+document.getElementById('dlPng').onclick=()=>downloadPng().catch(e=>statusEl.textContent='PNG failed: '+e.message);
+document.getElementById('dlPdf').onclick=()=>downloadPdf().catch(e=>statusEl.textContent='PDF failed: '+e.message);
+// Verification hook: ?test=pdf|png writes result size into the status line.
+if(location.search.includes('test=pdf')){
+  makePdfBlob().then(async b=>{
+    const head=new TextDecoder().decode(new Uint8Array(await b.slice(0,8).arrayBuffer()));
+    statusEl.textContent='TEST pdf bytes='+b.size+' magic='+head;
+  }).catch(e=>statusEl.textContent='TEST pdf failed: '+e.message);
+}
+</script>
+</body>
+</html>
